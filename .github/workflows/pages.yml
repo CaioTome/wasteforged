@@ -1,4 +1,4 @@
-name: Deploy Stargazer to Pages
+name: Deploy Wasteforged to Pages
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
       - run: yarn install && npx quasar build -m pwa
         working-directory: stargazer
         env:
-          PUBLIC_PATH: /stargazer-ptbr/
+          PUBLIC_PATH: /wasteforged/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: stargazer/dist/pwa
