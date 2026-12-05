@@ -23,6 +23,7 @@ import {
 import { getActiveLocale } from 'src/lib/dataforged';
 import * as oracle from 'src/lib/oracles';
 import { d } from 'src/lib/roll';
+import { resolveTag } from 'src/lib/structures';
 import { NewProgressTrack } from 'src/lib/tracks';
 import { translateKey } from 'src/i18n';
 
@@ -96,20 +97,30 @@ export const generateFaction = (colour = 'red'): IFaction => {
   const typeLabel = cleanOracleLabel(typeRoll.result);
   const sphereTarget = typeRoll.linkTarget || resolveFactionSphereTarget(typeLabel);
   const dominion = sphereTarget === 'Starforged/Oracles/Factions/Dominion';
+  const isPt = getActiveLocale() === 'pt-BR';
+  const enclaveProject = isPt
+    ? `${cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects'))} (${resolveTag('[ashes-inspired/enclaves-e-crises#crises-imediatas-do-enclave]').text})`
+    : cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects'));
+  const leaderText = dominion
+    ? isPt
+      ? `${cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership'))} — ${resolveTag('[ashes-inspired/enclaves-e-crises#lideranca-local]').text}`
+      : cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership'))
+    : '';
 
   return {
     id: uuid(),
     name: generateFactionName(),
     type: typeLabel,
     influence: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Influence')),
-    leadership: dominion ? cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Leadership')) : '',
+    leadership: leaderText,
     sphere: cleanOracleLabel(oracle.roll(sphereTarget)),
-    projects: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Projects')),
+    projects: enclaveProject,
     relationships: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Relationships')),
     quirks: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Quirks')),
     rumors: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Rumors')),
     notes: '',
     colour,
+    standing: 0,
   };
 };
 
@@ -201,6 +212,14 @@ export const generateRelationship = (): IRelationship => {
 // --- Sector & POI Generators ---
 
 export const generateStar = (): IStar => {
+  if (getActiveLocale() === 'pt-BR') {
+    const landmark = resolveTag('[ashes-inspired/lugares-tags-e-ruinas#tags-de-local-ruina]').text;
+    const climate = resolveTag('[ironsworn-base/biomas-planetside#perigo-com-vida]').text;
+    return {
+      name: landmark,
+      description: climate,
+    };
+  }
   return {
     name: oracle.star(),
     description: cleanOracleLabel(oracle.roll('Starforged/Oracles/Space/Stellar_Object')),
@@ -441,6 +460,18 @@ export const generateStarSystem = (region?: ERegion | string): IGeneratedStarSys
   const planet = generatePlanet(reg);
   const npc = generateNPC();
   const hook = generateMissionHook(reg);
+
+  if (getActiveLocale() === 'pt-BR') {
+    const biome = resolveTag('[ironsworn-base/biomas-planetside#classe]').text;
+    const place = resolveTag('[ashes-inspired/lugares-tabela-mestra]').text;
+    const peril = resolveTag('[ashes-inspired/lugares-tags-e-ruinas#perigos-ambientais-no-local]').text;
+    planet.description = `${biome} — ${place}`;
+    planet.feature = peril;
+    if (reg === ERegion.Expanse) {
+      const weird = resolveTag('[ironsworn-base/bizarrices-cursed-die]').text;
+      planet.notes = `☢ Zona Zero: ${weird}`;
+    }
+  }
 
   const roll = d(100);
   const out: IGeneratedStarSystem = { star, planet, npc, hook };

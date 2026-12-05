@@ -7,8 +7,8 @@
       unelevated
       dense
       :options="opts"
-      v-model="data.value"
-      @update:modelValue="updateValue"
+      :model-value="data.value"
+      @update:model-value="onSelectValue"
     />
     <q-btn class="col-shrink c-btn" v-if="variable" icon="mdi-numeric-positive-1" @click="increment" dense />
   </div>
@@ -16,7 +16,13 @@
 
 <script lang="ts">
 import { defineComponent, PropType, ref, watch, computed } from 'vue';
-import { IMomentum, ISelectOpt, ITrack } from 'src/components/models';
+import { IMomentum, ITrack } from 'src/components/models';
+
+interface ITrackOpt {
+  label: string | number;
+  value: number;
+  disable?: boolean;
+}
 
 export default defineComponent({
   name: 'ResourceTrack',
@@ -31,6 +37,10 @@ export default defineComponent({
     variable: {
       type: Boolean,
     },
+    blockedRight: {
+      type: Number,
+      default: 0,
+    },
   },
   emits: ['update:modelValue'],
   setup(props, ctx) {
@@ -41,12 +51,35 @@ export default defineComponent({
       { deep: true }
     );
 
-    const updateValue = () => ctx.emit('update:modelValue', data);
+    const effectiveMax = computed(() => Math.max(data.value.min, data.value.max - (props.blockedRight || 0)));
 
-    const opts = computed((): ISelectOpt[] => {
-      const out: ISelectOpt[] = [];
+    watch(
+      () => props.blockedRight,
+      () => {
+        if (data.value.value > effectiveMax.value) {
+          data.value.value = effectiveMax.value;
+          ctx.emit('update:modelValue', data.value);
+        }
+      },
+      { immediate: true }
+    );
+
+    const onSelectValue = (val: number) => {
+      const clamped = Math.min(val, effectiveMax.value);
+      data.value.value = clamped;
+      ctx.emit('update:modelValue', data.value);
+    };
+
+    const opts = computed((): ITrackOpt[] => {
+      const out: ITrackOpt[] = [];
+      const blocked = props.blockedRight || 0;
       for (let i = data.value.min; i <= data.value.max; i++) {
-        const o: ISelectOpt = { label: i, value: i };
+        const isBlocked = blocked > 0 && i > data.value.max - blocked;
+        const o: ITrackOpt = {
+          label: isBlocked ? '✕' : i,
+          value: i,
+          disable: isBlocked,
+        };
         if (props.reverse) {
           out.push(o);
         } else {
@@ -69,7 +102,7 @@ export default defineComponent({
       opts,
       increment,
       decrement,
-      updateValue,
+      onSelectValue,
     };
   },
 });
@@ -85,6 +118,14 @@ export default defineComponent({
   max-width: 100%;
   min-width: 0;
   overflow-x: auto;
+
+  :deep(.q-btn.disabled) {
+    color: var(--wf-hazard-color, #8bc34a) !important;
+    background: rgba(216, 67, 21, 0.18) !important;
+    border: 1px dashed rgba(216, 67, 21, 0.75);
+    opacity: 0.9 !important;
+    font-weight: 700;
+  }
 
   @media (max-width: 599px) {
     :deep(.q-btn) {

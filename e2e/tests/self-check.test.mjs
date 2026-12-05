@@ -201,7 +201,7 @@ function makeValidSyntheticPair() {
 }
 
 test('paths.mjs resolves expected repository directories and chrome binary', () => {
-  assert.equal(path.basename(ROOT_DIR), 'starforged-solo-rpg');
+  assert.equal(path.basename(ROOT_DIR), 'wasteforged');
   assert.equal(E2E_DIR, path.join(ROOT_DIR, 'e2e'));
   assert.equal(DATAFORGED_DIR, path.join(ROOT_DIR, 'dataforged'));
   assert.equal(STARGAZER_DIR, path.join(ROOT_DIR, 'stargazer'));
@@ -284,7 +284,7 @@ test('browser.mjs launches Chrome via playwright-core, isolates IndexedDB across
     const sess2 = await openIsolatedPage(browser, srv.url);
 
     try {
-      // Seed StargazerDB only in context 1
+      // Seed WasteforgedDB only in context 1
       await seedIdb(sess1.page, {
         config: { id: 1, current: 'camp-1', locale: 'pt-BR' },
         campaign: { id: 'camp-1', name: 'Campanha Teste' },

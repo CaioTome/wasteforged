@@ -88,6 +88,7 @@ export interface ISufferMoveDef {
 export const SUFFER_MOVES: ISufferMoveDef[] = [
   { id: 'endureHarm', icon: 'mdi-heart-broken', meterLabel: 'character.health', stat: 'iron', rolls: true },
   { id: 'endureStress', icon: 'mdi-head-flash', meterLabel: 'character.spirit', stat: 'heart', rolls: true },
+  { id: 'endureContamination', icon: 'mdi-radioactive', meterLabel: 'character.contamination', rolls: false },
   { id: 'sacrificeResources', icon: 'mdi-package-down', meterLabel: 'character.supply', rolls: false },
   { id: 'loseMomentum', icon: 'mdi-trending-down', meterLabel: 'character.momentum', rolls: false },
   {

@@ -13,6 +13,7 @@ import {
   IVault,
 } from 'components/models';
 import { NewCampaign, NewCombatState, NewWealthTrack } from 'src/lib/campaign';
+import { NewChemState, NewContaminationTrack, NewScrapLedger } from 'src/lib/wasteforgedHelpers';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
 import { db } from 'src/lib/db';
@@ -114,7 +115,7 @@ export const useCampaign = defineStore({
       });
 
       const text = new XMLSerializer().serializeToString(doc);
-      const status = exportFile(`Starforged-journal-${now()}.html`, text, {
+      const status = exportFile(`Wasteforged-journal-${now()}.html`, text, {
         mimeType: 'text/html',
       });
       if (status != true) alert(status);
@@ -191,6 +192,15 @@ export const useCampaign = defineStore({
           if (!campaign.character.wealth) {
             campaign.character.wealth = NewWealthTrack();
           }
+          if (!campaign.character.contamination) {
+            campaign.character.contamination = NewContaminationTrack();
+          }
+          if (!campaign.character.scrapLedger) {
+            campaign.character.scrapLedger = NewScrapLedger();
+          }
+          if (!campaign.character.chems) {
+            campaign.character.chems = NewChemState();
+          }
           if (!campaign.combat) {
             campaign.combat = NewCombatState();
           } else {
@@ -232,7 +242,7 @@ export const useCampaign = defineStore({
 
     async exportData() {
       const data = JSON.stringify(await db.campaign.toArray());
-      const status = exportFile(`Starforged-campaign-${now()}.json`, data, {
+      const status = exportFile(`Wasteforged-campaign-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);

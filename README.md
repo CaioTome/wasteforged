@@ -1,26 +1,23 @@
-# Starforged Solo RPG (PT-BR & Multi-Idioma)
+# Wasteforged — Crônicas do Ermo
 
-Este repositório reúne uma adaptação do **Stargazer** e do **Dataforged** com foco em **suporte multi-idioma (`en-US` e `pt-BR`)**, tradução completa para **Português Brasileiro (PT-BR)**, melhorias de usabilidade e deploy estático no GitHub Pages para jogar *Ironsworn: Starforged* solo ou em grupo.
+Aplicação web offline-first (PWA) e coleção modular de regras, ativos, Estruturas e oráculos para **Wasteforged**, um RPG solo, cooperativo ou guiado de sobrevivência pós-apocalíptica construído sobre ***Ironsworn: Starforged*** e ***Sundered Isles*** (Shawn Tomkin — **CC BY 4.0**) e uma adaptação do **Stargazer** + **Dataforged**.
 
 ---
 
-## O que estamos fazendo neste repositório
+## Principais Funcionalidades
 
-1. **Suporte Multi-Idioma no `stargazer/` (`vue-i18n@^9`):**
-   - Troca de idioma ao vivo (`EN` ↔ `PT-BR`) diretamente na interface, com persistência da preferência em `IndexedDB` (`IConfig.locale`) e sincronização com o pacote de idioma do Quasar.
-   - Desacoplamento de `$id`s internos, slugs de ícones e chaves canônicas salvas no `IndexedDB` em relação aos textos exibidos na tela (garantindo compatibilidade com saves antigos).
-   - Tradução completa da interface do `stargazer` (`src/i18n/en-US.ts` e `src/i18n/pt-BR.ts`) + script de paridade `npm run test:i18n`.
-
-2. **Por que fizemos um fork/adaptação local do `dataforged/`:**
-   - O pacote oficial `dataforged` (`^1.5.3` no npm, mantido em [`rsek/dataforged`](https://github.com/rsek/dataforged)) contém apenas os dados do jogo em inglês e não exporta múltiplos idiomas nem uma API de seleção de locale.
-   - Para traduzir **Ativos (Assets)**, **Movimentos (Moves)**, **Verdades do Cenário (Setting Truths)** e as **13 categorias de Oráculos** consumidas pelo `stargazer` sem quebrar referências internas (`$id`s e links Markdown `[Label](Starforged/...)`), mantemos o `dataforged/` neste workspace com o arquivo `dataforged/src/starforged/dataforged.pt-br.json`, as exportações `starforgedPtBr`, `starforgedLocales` e `getStarforgedData(locale)`, e o validador de paridade estrutural `scripts/verify-parity.mjs`.
-   - O `stargazer/package.json` deste repositório aponta para `"dataforged": "file:../dataforged"` para consumir diretamente essa versão multi-idioma durante o build.
-
-3. **Melhorias incorporadas e correções:**
-   - **PRs puxados do repositório original [`nboughton/stargazer`](https://github.com/nboughton/stargazer)** (créditos a **Peter Csaki — [`@csakip`](https://github.com/csakip)**):
-     - [PR #33 — Switch to non bold text after inserting texts to journal](https://github.com/nboughton/stargazer/pull/33): adiciona `&nbsp;` após `</b>` ao inserir rolagens e registros no Diário, evitando que o texto digitado em seguida continue em negrito.
-     - [PR #34 — Change/progress icons as in starforged](https://github.com/nboughton/stargazer/pull/34): substitui os ícones genéricos das caixas de progresso por SVGs fiéis aos traços oficiais do livro de *Starforged* (`public/icons/progress-icons.svg`).
-   - **Correção nas Trilhas de Legado (`LegacyTrack.vue`):** permite marcar/desmarcar o checkbox `+10` diretamente (mantendo a limpeza automática das 10 caixas quando todas já estiverem completas).
+- **Ficha Pós-Apocalíptica Completa (`stargazer/`):**
+  - Atributos adaptados (**Agilidade, Carisma, Corpo, Sombra, Mente**), **Ímpeto**, **Propósitos** e 5 paletas temáticas (*Ferrugem & Âmbar*, *Fósforo de Bunker*, *Quarentena Noturna*, *Terra Renascida*, *Cinzas & Alerta*) + modo CRT suave opcional.
+  - **Trilha de Contaminação (`10 caixas / 40 marcas`):** escala inversa (`1m` a `3c`), proteção (`-2` / `-3` ranques), bloqueios `X` na ponta direita da Saúde Máxima, suporte automático ao ativo **Ghoul** (*2X ignorados* + *Metabolismo Irradiado 1×/cena*) e alerta de *Colapso Celular / Surto Feral*.
+  - **Registro de Sucata & Manutenção (`ScrapLedger`):** lotes `Valor 1–5`, tags `[Mecânica]` / `[Eletrônica/Nuclear]` / `[Química/Médica]` (`+1 Ímpeto`), liquidação `-1 passo`, `Upkeep` e compra limitada `1×/Estadia`.
+  - **Fármacos (*Chems*) & Assistente `Estadiar no Enclave`:** atalhos para *Stimpak*, *RadAway*, *Rad-X*, *Fármaco de Combate* e fluxo guiado de Estadia.
+- **Catálogo de Ativos Embutido:**
+  - **16 ativos nativos de Wasteforged** com controles táticos diretos na ficha + toggle **`Somente Recomendados`** para ativos de *Starforged* e *Sundered Isles* + renomeação livre in-place.
+- **Motor de Estruturas, Rádio do Ermo & Verdades Vivas:**
+  - Compilador [`scripts/build_structures_json.py`](scripts/build_structures_json.py) + [`scripts/build_wasteforged_core.py`](scripts/build_wasteforged_core.py) gerando dados estáticos validados para Missões, Exploração, Interação Social, Encontros Combinatórios, **Rádio do Ermo** e **Dado de Bizarrices** sem cascata (`depth === 0`).
+  - **13 Verdades do Ermo** + 4 predefinições de cenário (*Fallout*, *Dying Light*, *Horizon*, *Realismo Sombrio*) e termômetro de **Reputação de Facções (`-2` a `+2`)**.
+- **Mapa Hexagonal do Ermo & PWA Offline:**
+  - Grade topográfica/radar, ícones locais offline (sem requisições externas) e banco `IndexedDB` isolado (`WasteforgedDB`).
 
 ---
 
@@ -32,35 +29,31 @@ cd dataforged
 npm install
 npm run build
 
-# 2. Rodar o stargazer em modo desenvolvimento ou build
-cd ../stargazer
+# 2. Compilar Estruturas, Oráculos e Verdades/Movimentos de Wasteforged
+cd ..
+python3 scripts/build_structures_json.py
+python3 scripts/build_wasteforged_core.py
+
+# 3. Rodar o app web em modo dev ou PWA offline
+cd stargazer
 npm install
-npm run dev      # servidor local de desenvolvimento
+npm run dev       # servidor local de desenvolvimento
 # ou:
-npx quasar build # gera dist/spa para hospedagem estática
+npm run build:pwa # gera dist/pwa offline-first
+```
+
+### Verificações locais
+
+```bash
+./verify-pr.sh
 ```
 
 ---
 
-## Como contribuir
+## Licença e Créditos (CC BY 4.0)
 
-Este repositório é **público** e aberto a contribuições! Você pode ajudar com:
-- Revisões ou melhorias na tradução PT-BR (`dataforged/src/starforged/dataforged.pt-br.json` e `stargazer/src/i18n/pt-BR.ts`);
-- Adição de novos idiomas ao `stargazer` e `dataforged`;
-- Correções de bugs e novas funcionalidades.
-
-Para contribuir:
-1. Leia o [Guia de Contribuição](CONTRIBUTING.md).
-2. Faça um **fork** deste repositório (`CaioTome/starforged`) e crie uma branch para sua alteração (`git checkout -b feat/minha-contribuicao`).
-3. Garanta que os validadores locais passam executando `./verify-pr.sh` na raiz do projeto.
-4. Abra um **Pull Request** preenchendo o template (ou abra uma **Issue** para relatar bugs e sugerir ideias).
-
----
-
-## Créditos
-
-- ***Ironsworn: Starforged*** criado por **Shawn Tomkin** ([ironswornrpg.com](https://www.ironswornrpg.com/)).
+- ***Ironsworn: Starforged*** e ***Sundered Isles*** criados por **Shawn Tomkin** ([ironswornrpg.com](https://www.ironswornrpg.com/)) — licenciados sob **CC BY 4.0**.
 - **Stargazer** criado originalmente por **Nick Boughton** ([`nboughton/stargazer`](https://github.com/nboughton/stargazer) / `@tiberianpun`).
 - **Dataforged** criado originalmente por **rsek** ([`rsek/dataforged`](https://github.com/rsek/dataforged)).
-- **PRs #33 e #34** (texto normal após inserção no Diário e ícones oficiais de caixas de progresso) por **Peter Csaki** ([`@csakip`](https://github.com/csakip)).
-
+- **PRs #33 e #34** por **Peter Csaki** ([`@csakip`](https://github.com/csakip)).
+- Inspiração estrutural de geração procedural por *Ashes Without Number* (sem cópia literal de texto protegido).

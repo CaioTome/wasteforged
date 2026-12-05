@@ -30,6 +30,12 @@
 
         <q-drawer side="left" v-model="showList" bordered :breakpoint="400" persistent :width="250">
           <div class="q-pa-xs q-gutter-y-xs">
+            <q-toggle
+              v-model="recommendedOnly"
+              dense
+              color="primary"
+              :label="$t('assets.filters.recommendedOnly')"
+            />
             <q-select
               v-model="selectedCategory"
               :options="categoryOptions"
@@ -70,6 +76,12 @@
                 <q-item-label caption class="row items-center q-gutter-xs">
                   <span>{{ displayAssetType(a) }}</span>
                   <q-badge
+                    v-if="isWasteforged(a)"
+                    color="primary"
+                    text-color="dark"
+                    label="WF"
+                  />
+                  <q-badge
                     v-if="isSunderedIsles(a)"
                     color="amber-9"
                     text-color="dark"
@@ -87,7 +99,7 @@
               <div class="row items-center q-gutter-xs">
                 <q-btn
                   class="col-shrink"
-                  v-if="ca.id"
+                  v-if="ca.id && !isWasteforged(ca)"
                   icon="edit"
                   flat
                   dense
@@ -98,6 +110,12 @@
                 />
                 <div class="col-shrink text-h5 sf-header">{{ displayAssetType(ca) }}</div>
                 <div class="col-shrink sf-header text-h4">::{{ ca.title }}</div>
+                <q-badge
+                  v-if="isWasteforged(ca)"
+                  color="primary"
+                  text-color="dark"
+                  :label="$t('assets.wasteforgedTag')"
+                />
                 <q-badge
                   v-if="isSunderedIsles(ca)"
                   color="amber-9"
@@ -120,7 +138,7 @@
 
               <div class="row full-width justify-between">
                 <q-btn
-                  v-if="config.data.edit && ca.id"
+                  v-if="config.data.edit && ca.id && !isWasteforged(ca)"
                   class="q-ma-md"
                   outline
                   :label="$t('common.delete')"
@@ -152,13 +170,18 @@ import { useCampaign } from 'src/store/campaign';
 
 import { ASSET_CATEGORIES, AssetCategoryKey, convertDFAsset, getAssetCategory } from 'src/lib/assets';
 import { currentStarforged, starforgedEN } from 'src/lib/dataforged';
+import {
+  WASTEFORGED_ASSETS,
+  isRecommendedAsset,
+  isWasteforgedNativeAsset,
+} from 'src/data/wasteforgedAssets';
 import { icon } from 'src/lib/icons';
 import { translateKey } from 'src/i18n';
 
 import AssetEditor from './AssetEditor.vue';
 import Hexbox from '../Widgets/Hexbox.vue';
 
-type SourceFilter = 'all' | 'starforged' | 'sundered' | 'custom';
+type SourceFilter = 'all' | 'wasteforged' | 'starforged' | 'sundered' | 'custom';
 
 export default defineComponent({
   name: 'Assets',
@@ -181,6 +204,7 @@ export default defineComponent({
     const showDialog = ref(props.modelValue);
     const selectedCategory = ref<string>(props.initialCategory || 'All');
     const selectedSource = ref<SourceFilter>('all');
+    const recommendedOnly = ref<boolean>(true);
 
     watch(
       () => props.modelValue,
@@ -224,6 +248,7 @@ export default defineComponent({
 
     const sourceOptions = computed(() => [
       { label: translateKey('assets.filters.all'), value: 'all' },
+      { label: 'WF', value: 'wasteforged' },
       { label: 'SF', value: 'starforged' },
       { label: 'SI', value: 'sundered' },
       { label: translateKey('assets.filters.customShort'), value: 'custom' },
@@ -244,9 +269,12 @@ export default defineComponent({
     };
 
     const assetIcon = (asset: ISGAsset): string => {
+      if (isWasteforgedNativeAsset(asset)) return icon.asset(asset.title, false);
       if (asset.id) return icon.asset(asset.title, true);
       return icon.asset(enNameByDfId(asset.dfId) || asset.title, false);
     };
+
+    const isWasteforged = (asset: ISGAsset): boolean => isWasteforgedNativeAsset(asset);
 
     const displayAssetType = (asset: ISGAsset): string => {
       if (asset.assetTypeId) {
@@ -268,7 +296,12 @@ export default defineComponent({
         return false;
       }
 
-      if (selectedSource.value === 'custom' && !asset.id) return false;
+      if (recommendedOnly.value && !isRecommendedAsset(asset)) {
+        return false;
+      }
+
+      if (selectedSource.value === 'wasteforged' && !isWasteforged(asset)) return false;
+      if (selectedSource.value === 'custom' && (!asset.id || isWasteforged(asset))) return false;
       if (selectedSource.value === 'sundered' && !isSunderedIsles(asset)) return false;
       if (selectedSource.value === 'starforged' && (Boolean(asset.id) || isSunderedIsles(asset))) return false;
 
@@ -309,6 +342,10 @@ export default defineComponent({
 
     const cards = computed((): { [index: string]: ISGAsset } => {
       const out: { [index: string]: ISGAsset } = {};
+      WASTEFORGED_ASSETS.forEach((a) => {
+        if (show(a)) out[a.id || a.title] = a;
+      });
+
       customAssets.data.forEach((a) => {
         if (show(a)) out[a.id || a.title] = a;
       });
@@ -384,6 +421,8 @@ export default defineComponent({
       assetIcon,
       displayAssetType,
       isSunderedIsles,
+      isWasteforged,
+      recommendedOnly,
       selectedCategory,
       selectedSource,
       categoryOptions,

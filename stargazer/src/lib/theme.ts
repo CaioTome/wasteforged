@@ -2,40 +2,52 @@ import { setCssVar } from 'quasar';
 import { IThemeConfig } from 'src/components/models';
 
 export const THEME_PRESETS: Record<string, Omit<IThemeConfig, 'preset'>> = {
-  nord: {
-    primary: '#81a1c1',
-    secondary: '#4c566a',
-    dark: '#2e3440',
-    card: '#3b4252',
+  rustAmber: {
+    primary: '#e69f38',
+    secondary: '#4a3325',
+    dark: '#181411',
+    card: '#241e19',
+    text: '#f2eadf',
+    hazard: '#8bc34a',
+  },
+  pipPhosphor: {
+    primary: '#3ddc84',
+    secondary: '#1e3a26',
+    dark: '#0c140e',
+    card: '#132217',
+    text: '#d7f9df',
+    hazard: '#c6ff00',
+  },
+  uvQuarantine: {
+    primary: '#ff7043',
+    secondary: '#39325a',
+    dark: '#12131a',
+    card: '#1c1f2b',
     text: '#eceff4',
+    hazard: '#b388ff',
   },
-  amber: {
-    primary: '#ebcb8b',
-    secondary: '#5c4b37',
-    dark: '#1f1a14',
-    card: '#2d261e',
-    text: '#f5efe6',
-  },
-  emerald: {
-    primary: '#a3be8c',
-    secondary: '#3b4d44',
-    dark: '#182420',
-    card: '#24342f',
+  chippedEarth: {
+    primary: '#26c6da',
+    secondary: '#6d4230',
+    dark: '#121c19',
+    card: '#1d2b27',
     text: '#e8f3ee',
+    hazard: '#ff5252',
   },
-  highContrast: {
-    primary: '#4fc3f7',
-    secondary: '#263238',
-    dark: '#000000',
-    card: '#121212',
+  ashContrast: {
+    primary: '#ffd54f',
+    secondary: '#33383e',
+    dark: '#0f0f0f',
+    card: '#1b1b1b',
     text: '#ffffff',
+    hazard: '#76ff03',
   },
 };
 
 export function defaultTheme(): IThemeConfig {
   return {
-    preset: 'nord',
-    ...THEME_PRESETS.nord,
+    preset: 'rustAmber',
+    ...THEME_PRESETS.rustAmber,
   };
 }
 
@@ -51,6 +63,7 @@ export function applyTheme(theme?: IThemeConfig): void {
     root.setProperty('--sf-card-bg', t.card);
     root.setProperty('--sf-text-color', t.text);
     root.setProperty('--sf-dark-bg', t.dark);
+    root.setProperty('--wf-hazard-color', t.hazard || '#8bc34a');
   }
 }
 

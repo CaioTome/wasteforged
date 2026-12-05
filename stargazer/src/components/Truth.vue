@@ -55,7 +55,7 @@ import { useCampaign } from 'src/store/campaign';
 
 import { icon } from 'src/lib/icons';
 import { translateKey } from 'src/i18n';
-import { currentStarforged, starforgedEN } from 'src/lib/dataforged';
+import { currentStarforged, starforgedEN, wasteforgedTruths } from 'src/lib/dataforged';
 import * as oracle from 'src/lib/oracles';
 
 export default defineComponent({
@@ -78,15 +78,17 @@ export default defineComponent({
     const campaign = useCampaign();
     const $q = useQuasar();
 
-    const enTruth = starforgedEN['Setting Truths'].find((t) =>
-      props.truthId ? t.$id === props.truthId : t.Name === props.label
-    );
+    const enTruth =
+      wasteforgedTruths.find((t) => (props.truthId ? t.$id === props.truthId : t.Name === props.label)) ||
+      starforgedEN['Setting Truths'].find((t) => (props.truthId ? t.$id === props.truthId : t.Name === props.label));
     const resolvedTruthId = props.truthId || enTruth?.$id || '';
 
     const truth = computed(() => {
-      const found = currentStarforged.value['Setting Truths'].find((t) =>
-        resolvedTruthId ? t.$id === resolvedTruthId : t.Name === props.label
-      );
+      const found =
+        currentStarforged.value['Setting Truths'].find((t) =>
+          resolvedTruthId ? t.$id === resolvedTruthId : t.Name === props.label
+        ) ||
+        wasteforgedTruths.find((t) => (resolvedTruthId ? t.$id === resolvedTruthId : t.Name === props.label));
       return found || enTruth;
     });
     if (!truth.value) alert(translateKey('campaign.noTruthFound', { label: props.label }));

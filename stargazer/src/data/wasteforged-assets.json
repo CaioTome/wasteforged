@@ -1,0 +1,423 @@
+[
+  {
+    "id": "wasteforged-path-morador-de-vault",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Morador de Vault (Vault Dweller)",
+    "subtitle": "Caminho de Origem",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Educação de Vault-Tec:** Você cresceu sob luzes fluorescentes e manuais pré-guerra (e carrega um *Pip-Boy* funcional). Ao usar *Coletar Informações* ou operar terminais e sistemas de *Vault* com `+mente`, some `+1` e receba `+1` de ímpeto em um acerto.",
+        "marked": true
+      },
+      {
+        "text": "**Boa-Fé do Subsolo:** Ao *Estadiar* ou *Compelir* moradores do Ermo apelando para cooperação ou troca justa com `+carisma`, você pode rerrolar `1` dado.",
+        "marked": false
+      },
+      {
+        "text": "**Kit de Emergência do Vault:** Uma vez por expedição, ao usar *Conferir Equipamento*, some `+1`; em um **sucesso forte**, você encontra um item técnico ou médico pré-guerra preservado (*Stimpak*, *RadAway*, *Holotape*) e ganha `+1` de ímpeto.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Número do Vault",
+      "text": ""
+    }
+  },
+  {
+    "id": "wasteforged-path-ghoul-filho-da-radiacao",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Ghoul (Filho da Contaminação)",
+    "subtitle": "Caminho de Mutação / Origem",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Metabolismo Irradiado:** Seus **2 primeiros Bloqueios (`X`)** de Contaminação não reduzem sua Saúde Máxima (sua Saúde só começa a ser bloqueada a partir do 3º `X`, caindo para `4` com `3X`, `3` com `4X` e `2` com `5X`). Além disso, **uma vez por cena**, ao completar a 10ª caixa da Trilha de Contaminação (exceto em *Surto Feral*), **zere a barra normalmente** e escolha recuperar `+1` de Saúde (até o teto efetivo) em vez de marcar um Bloqueio (`X`).",
+        "marked": true
+      },
+      {
+        "text": "**Presença Macabra:** Ao *Compelir* pela intimidação ou resistir ao horror do Ermo em *Suportar Estresse*, some `+1`.",
+        "marked": false
+      },
+      {
+        "text": "**Brilho Regenerativo:** Uma vez por cena, ao entrar em uma área altamente contaminada (*Formidável* ou maior) ou enfrentar *Glowing Ones* / mutantes irradiados, recupere `+1` de Saúde ou receba `+1` de ímpeto.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-path-mutante-adaptado",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Mutante Adaptado",
+    "subtitle": "Caminho de Mutação",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Fisiologia do Ermo:** Escolha um atributo físico (`+corpo` ou `+agilidade`) ligado à sua mutação. Ao usá-lo em *Enfrentar o Perigo* aproveitando essa característica, some `+1` e receba `+1` de ímpeto em um **sucesso forte**.",
+        "marked": true
+      },
+      {
+        "text": "**Estômago de Chumbo:** Você reduz em **2 ranques para baixo** toda exposição à Contaminação vinda de água não-tratada, comida pré-guerra ou carne mutante, e pode ingerir provisões que fariam um humano comum adoecer.",
+        "marked": false
+      },
+      {
+        "text": "**Surto Evolutivo:** Ao tirar um **sucesso forte** em *Suportar Ferimentos* ou *Suportar Contaminação*, receba `+2` de ímpeto.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Traço Físico Visível",
+      "text": ""
+    }
+  },
+  {
+    "id": "wasteforged-path-vats-mira-assistida",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "V.A.T.S. (Mira Assistida)",
+    "subtitle": "Caminho de Combate",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Disparo Localizado:** Ao *Garantir uma Vantagem* travando mira em um ponto fraco antes de atirar com `+agilidade` ou `+mente`, some `+1`. Em um acerto, seu próximo *Atacar* soma `+1` e, se acertar, marca **`+2 marcas` extras**.",
+        "marked": true
+      },
+      {
+        "text": "**Cadência Calculada:** Quando estiver *No Controle* e usar *Atacar* contra múltiplos inimigos, você pode dividir o progresso causado entre dois alvos na mesma cena.",
+        "marked": false
+      },
+      {
+        "text": "**Acerto Crítico:** Em um **sucesso crítico** (ou ao queimar ímpeto para obter **sucesso forte**) em um ataque, você causa um efeito tático imediato (desarmar, cegar, quebrar armadura ou imobilizar o alvo).",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-path-armamento-pesado-fat-man",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "tacticalSupplyCost": 1,
+    "title": "Armamento Pesado (Fat Man & Explosivos)",
+    "subtitle": "Caminho de Consumo Tático",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Disparo Devastador:** Antes de rolar *Atacar* (ou *Enfrentar o Perigo* para demolir uma barreira), você pode usar **`Sacrificar Recursos (-1)`** para disparar munição pesada ou *Mini-Nuke*. Em um acerto de *Atacar*, **marque progresso mais uma vez** (totalizando 3× o ranque do combate; contra um alvo *Problemático*, elimine-o imediatamente). Em uma **falha**, além de *Pagar o Preço*, o disparo causa dano colateral na área.",
+        "marked": true
+      },
+      {
+        "text": "**Carga Experimental:** Quando usar `Sacrificar Recursos (-1)` para disparar, o impacto ignora blindagem pesada e atinge todos os alvos próximos na área.",
+        "marked": false
+      },
+      {
+        "text": "**Saqueador de Paiol:** Ao saquear depósitos militares ou bunkers pré-guerra com **sucesso forte**, recupere `+1` de Suprimentos automaticamente.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-path-stealth-boy",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "tacticalSupplyCost": 1,
+    "title": "Stealth Boy (Infiltração Óptica)",
+    "subtitle": "Caminho de Consumo Tático",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Campo Óptico:** Ao iniciar uma infiltração ou fuga furtiva, você pode usar **`Sacrificar Recursos (-1)`** para ativar a camuflagem óptica **até o fim da cena** (ou até você *Atacar* / *Confrontar*). Enquanto ativa, some **`+1`** em movimentos com `+sombra` (`+2` na primeira rolagem após ativar) e ignore cobertura visual comum.",
+        "marked": true
+      },
+      {
+        "text": "**Fantasma do Ermo:** Ao tirar um **sucesso fraco** enquanto estiver sob camuflagem óptica, você não é detectado — o custo se manifesta apenas como atraso, desvio de rota ou desgaste da bateria.",
+        "marked": false
+      },
+      {
+        "text": "**Célula Auxiliar:** Na primeira vez em cada sessão que ativar o *Stealth Boy*, o custo de Suprimentos é `0`.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-path-quimico-do-ermo-chems",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Químico do Ermo (Chems)",
+    "subtitle": "Caminho Técnico",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Destilaria de Campo:** **Uma vez por Estadia** (ou ao usar uma bancada química equipada em segurança), você pode gastar `1` ponto de Valor em Sucata para preparar **`+2` Doses** no seu *Estoque de Doses* (`0–4`) de fármacos (*Stimpak*, *RadAway*, *Rad-X* ou *Fármaco de Combate*). *(Se gastar Sucata com tag `[Química/Médica]`, receba também `+1` de ímpeto.)*",
+        "marked": true
+      },
+      {
+        "text": "**Tolerância Química:** Ao usar um *Fármaco de Combate*, você ignora a penalidade de *Suportar Estresse (-1)* em falhas comuns (mantendo apenas o rebote de fim de cena ou de Falha Crítica) e soma `+1` ao resistir ao estresse ou ao impacto *Atormentado* causado por fármacos.",
+        "marked": false
+      },
+      {
+        "text": "**Fórmula Potencializada:** Seus *RadAways* removem `+1` caixa adicional na Trilha de Contaminação (ou `+1` Bloqueio `X` adicional em um *sucesso crítico* de *Curar*); seus *Stimpaks* concedem `+1` de ímpeto além da cura.",
+        "marked": false
+      }
+    ],
+    "track": {
+      "value": 2,
+      "max": 4,
+      "min": 0
+    }
+  },
+  {
+    "id": "wasteforged-path-devoto-da-contaminacao",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Devoto da Contaminação (Cultista Irradiado)",
+    "subtitle": "Caminho de Fé e Resiliência",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Abraço do Brilho:** Enquanto possuir pelo menos `1` Bloqueio (`X`) de Contaminação ou `5+` caixas marcadas na Trilha de Contaminação, some `+1` ao rolar `+carisma` para inspirar, pregar, *Compelir* pela fé ou resistir ao desespero em *Suportar Estresse*.",
+        "marked": true
+      },
+      {
+        "text": "**Zelo Fanático:** Uma vez por cena, quando sofrer exposição em *Suportar Contaminação* de ranque *Perigoso* ou maior, receba `+1` de Espírito ou `+2` de ímpeto.",
+        "marked": false
+      },
+      {
+        "text": "**Mártir do Ermo:** Ao realizar *Encarar a Morte*, *Encarar a Desolação* ou o teste de *Colapso Celular* em *Suportar Contaminação*, some `+1` e, em um **sucesso forte**, receba `+2` de ímpeto.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-path-bionico-de-sucata",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Biônico de Sucata (Ciborgue)",
+    "subtitle": "Caminho Cibernético",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Implante Improvisado:** Ao *Enfrentar o Perigo* ou *Ganhar Terreno* forçando sua prótese ou implante além do limite humano, você pode escolher sofrer *Suportar Ferimentos (-1)* (ou *Sacrificar Recursos (-1)* em baterias) para somar `+2` na rolagem.",
+        "marked": true
+      },
+      {
+        "text": "**Interface Direta:** Ao *Coletar Informações* ou invadir terminais, drones e fechaduras eletrônicas conectando seu implante com `+mente`, some `+1` e receba `+1` de ímpeto em um acerto.",
+        "marked": false
+      },
+      {
+        "text": "**Recalibração de Campo:** Você pode acionar *Reparar* sobre seus próprios implantes (como equipamento) para recuperar `+1` de Saúde por `2` pontos de reparo ou apagar o impacto *Ferido* por `3` pontos.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Tipo de Implante",
+      "text": ""
+    }
+  },
+  {
+    "id": "wasteforged-path-voz-do-ermo",
+    "assetTypeId": "Starforged/Assets/Path",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Voz do Ermo (Operador de Rádio)",
+    "subtitle": "Caminho de Comunicação e Inteligência",
+    "type": "Path",
+    "items": [
+      {
+        "text": "**Frequência Aberta:** Ao *Coletar Informações* interceptando transmissões, coordenando aliados ou sintonizando a Rádio do Ermo com `+mente` ou `+carisma`, some `+1`; em um acerto, descubra também a intenção ou posição aproximada de um grupo próximo.",
+        "marked": true
+      },
+      {
+        "text": "**Guerra Psicológica:** Ao *Compelir* ou *Garantir uma Vantagem* transmitindo alertas falsos, interferência eletrônica ou boatos pelo rádio com `+sombra` ou `+carisma`, some `+1` e receba `+1` de ímpeto em um **sucesso forte**.",
+        "marked": false
+      },
+      {
+        "text": "**Sinal de Socorro:** Uma vez por sessão, ao transmitir um pedido de apoio para suas Conexões ou aliados distantes em uma crise, role `+carisma`: em um **sucesso forte**, reforços, cobertura ou suprimentos chegam a tempo; em um **sucesso fraco**, a ajuda vem com atraso ou custo; em uma **falha**, alguém indesejado intercepta sua localização (*Pagar o Preço*).",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-support-vehicle-power-armor",
+    "assetTypeId": "Starforged/Assets/Support_Vehicle",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "tacticalSupplyCost": 1,
+    "title": "Power Armor (Armadura Motorizada)",
+    "subtitle": "Armadura Motorizada",
+    "type": "Support Vehicle",
+    "items": [
+      {
+        "text": "**Chassi & Fusion Core:** Ao iniciar uma expedição (ou ativar a armadura em combate caso esteja desligada), use **`Sacrificar Recursos (-1)`** para energizá-la até o fim da expedição (ou da cena, se ativada apenas para um combate isolado). Enquanto energizada, some `+1` ao rolar `+corpo` em força bruta ou intimidação; além disso, quando sofrer dano físico, você pode absorver o impacto no chassi acionando **`Resistir a Danos`** (somando `+1`) em vez de *Suportar Ferimentos*. *(Sem carga, o peso morto impõe `-1` em rolagens de `+agilidade` e impede o uso das demais habilidades da carta.)*",
+        "marked": true
+      },
+      {
+        "text": "**Revestimento de Chumbo & Servo-Braços:** Enquanto energizada, reduz fontes de Contaminação em **2 ranques para baixo** (*Perigoso/Problemático* = `0`) e permite operar armas pesadas sem penalidade.",
+        "marked": false
+      },
+      {
+        "text": "**Jetpack / Sobrecarga:** Uma vez por combate, enquanto energizada, você pode usar **`Sacrificar Recursos (-1)`** para obter um **sucesso forte automático** em *Ganhar Terreno* ou *Reagir Sob Fogo* saltando sobre o campo de batalha; se aterrissar esmagando inimigos próximos, marque também **`+2 marcas`** no objetivo.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Modelo (T-45 / T-51 / T-60 / X-01)",
+      "text": ""
+    },
+    "track": {
+      "value": 5,
+      "max": 5,
+      "min": 0
+    },
+    "battered": false,
+    "cursed": false
+  },
+  {
+    "id": "wasteforged-companion-cao-do-ermo",
+    "assetTypeId": "Starforged/Assets/Companion",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Cão do Ermo (Dogmeat)",
+    "subtitle": "Companheiro Animal",
+    "type": "Companion",
+    "items": [
+      {
+        "text": "**Farejador Leal:** Ao *Coletar Informações* rastreando pegadas, emboscadas ou saques escondidos, some `+1` e receba `+1` de ímpeto em um acerto.",
+        "marked": true
+      },
+      {
+        "text": "**Presas de Guarda:** Quando estiver *No Controle*, o cão pode segurar ou distrair um alvo humanoide/pequeno; ao *Atacar* ou *Garantir uma Vantagem* contra esse alvo, some `+1`.",
+        "marked": false
+      },
+      {
+        "text": "**Sacrifício Protetor:** Uma vez por cena, o cão pode absorver `1` ponto de dano físico direcionado a você (marcando na trilha de Saúde dele via *Companheiro Sofre Dano*).",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Nome",
+      "text": ""
+    },
+    "track": {
+      "value": 4,
+      "max": 4,
+      "min": 0
+    }
+  },
+  {
+    "id": "wasteforged-companion-domador-de-mutantes",
+    "assetTypeId": "Starforged/Assets/Companion",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Domador de Mutantes (Fera Mutada)",
+    "subtitle": "Companheiro Selvagem",
+    "type": "Companion",
+    "items": [
+      {
+        "text": "**Vínculo Selvagem:** Sua fera fareja zonas contaminadas e predadores antes de você. Ao *Empreender uma Expedição* ou *Enfrentar o Perigo* em terreno selvagem ou contaminado com a ajuda dela, some `+1` e receba `+1` de ímpeto em um **sucesso forte**.",
+        "marked": true
+      },
+      {
+        "text": "**Instinto Predador:** Quando você *Atacar* ou *Confrontar* em conjunto com sua fera, some `+1`; em um acerto, marque **`+1 marca` extra** no objetivo de combate.",
+        "marked": false
+      },
+      {
+        "text": "**Pele Adaptada:** Sua fera é imune a Contaminação ambiental (*Problemático* a *Formidável*) e, ao acionar *Companheiro Sofre Dano* contra ataques físicos ou tóxicos, soma `+1`.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Nome e Espécie (Réptil / Inseto / Mamífero)",
+      "text": ""
+    },
+    "track": {
+      "value": 4,
+      "max": 4,
+      "min": 0
+    }
+  },
+  {
+    "id": "wasteforged-module-arco-de-descontaminacao",
+    "assetTypeId": "Starforged/Assets/Module",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Arco de Descontaminação",
+    "subtitle": "Módulo de Veículo de Comando ou Base",
+    "type": "Module",
+    "items": [
+      {
+        "text": "**Limpeza de Base:** Quando você e seus aliados retornarem ao veículo/base, podem usar **`Curar`** para tratar Contaminação sem pagar custo de Sucata em assentamentos e somando **`+1`** na rolagem; em um **sucesso forte**, remove `1` Bloqueio (`X`) **e** `2` caixas da Trilha de Contaminação (ou `2` Bloqueios `X`).",
+        "marked": true
+      },
+      {
+        "text": "**Filtros Selados:** Enquanto estiverem abrigados dentro do veículo/base, ignoram completamente tempestades radioativas, nuvens tóxicas e esporos externos.",
+        "marked": false
+      },
+      {
+        "text": "**Purificação de Estoque:** Ao *Reabastecer* água ou comida contaminada usando o veículo/base, remova a contaminação dos suprimentos sem custo adicional.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-module-bancada-de-armeiro",
+    "assetTypeId": "Starforged/Assets/Module",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Bancada de Armeiro",
+    "subtitle": "Módulo de Veículo de Comando ou Base",
+    "type": "Module",
+    "items": [
+      {
+        "text": "**Manutenção em Estrada:** Você pode realizar *Reparar* escolhendo *\"Em uma Instalação\"* mesmo longe de assentamentos, além de desmontar Sucata em campo.",
+        "marked": true
+      },
+      {
+        "text": "**Modificação de Armas:** Ao gastar `1` ponto de Valor em Sucata na bancada antes de uma expedição, prepare uma arma principal com ajuste tático (`+1` de ímpeto em acertos de *Atacar* durante a expedição; se a Sucata tiver tag `[Mecânica]`, receba `+1` de ímpeto imediato).",
+        "marked": false
+      },
+      {
+        "text": "**Forja de Relíquias:** Ao gastar `2` pontos de Valor em Sucata rara, você pode restaurar equipamentos pré-guerra danificados ou remover o estado *Avariado* de uma *Power Armor* com `+1` na rolagem.",
+        "marked": false
+      }
+    ]
+  },
+  {
+    "id": "wasteforged-deed-lider-de-assentamento",
+    "assetTypeId": "Starforged/Assets/Deed",
+    "sourceTitle": "Wasteforged",
+    "recommended": true,
+    "title": "Líder de Assentamento",
+    "subtitle": "Requisito — Fundar ou assumir a proteção de um Enclave",
+    "type": "Deed",
+    "items": [
+      {
+        "text": "**Rede de Suprimentos:** Ao *Estadiar* no seu enclave, some `+1` em *Reabastecer* e *Curar*, e reduza o custo de Manutenção (*Upkeep*) em `1` (mínimo `0`).",
+        "marked": true
+      },
+      {
+        "text": "**Linha de Produção:** Toda vez que você cumprir um *Propósito* relevante para a região, seu enclave gera `1` lote de Sucata (Valor `1` ou `2`) ou `+1` de Suprimentos.",
+        "marked": false
+      },
+      {
+        "text": "**Milícia Organizada:** Ao defender o enclave em *Entrar em Combate* ou *Batalhar*, some `+2` na rolagem.",
+        "marked": false
+      }
+    ],
+    "input": {
+      "label": "Nome do Enclave",
+      "text": ""
+    }
+  }
+]

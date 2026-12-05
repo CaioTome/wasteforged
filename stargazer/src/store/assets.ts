@@ -1,8 +1,18 @@
 import { defineStore } from 'pinia';
 import { ISGAsset } from 'components/models';
 import { db } from 'src/lib/db';
-import { now, stripTags } from 'src/lib/util';
+import { mdToHtml, now, stripTags } from 'src/lib/util';
 import { exportFile } from 'quasar';
+
+const formatItemText = (raw: string): string => {
+  const cleaned = stripTags(raw);
+  const looksHtml = /<(p|b|strong|em|i|ul|ol|li|br)\b/i.test(cleaned);
+  const hasMarkdown = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/.test(cleaned);
+  if (!looksHtml && hasMarkdown) {
+    return mdToHtml(cleaned);
+  }
+  return cleaned;
+};
 
 export const useAssets = defineStore({
   id: 'assets',
@@ -21,7 +31,7 @@ export const useAssets = defineStore({
           const assets = await db.assets.toArray();
           // strip script tags
           assets.forEach((a, i) => {
-            assets[i].items.forEach((item, index) => (assets[i].items[index].text = stripTags(item.text)));
+            assets[i].items.forEach((item, index) => (assets[i].items[index].text = formatItemText(item.text)));
           });
 
           this.data = assets;
@@ -32,8 +42,8 @@ export const useAssets = defineStore({
     },
 
     async save(asset: ISGAsset) {
-      // Strip script tags from item texts
-      asset.items.forEach((a, i) => (asset.items[i].text = stripTags(a.text)));
+      // Strip script tags and convert raw Markdown if present
+      asset.items.forEach((a, i) => (asset.items[i].text = formatItemText(a.text)));
 
       const storeCopy = JSON.parse(JSON.stringify(asset)) as ISGAsset;
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -61,7 +71,7 @@ export const useAssets = defineStore({
       });
 
       const data = JSON.stringify(assets);
-      const status = exportFile(`Starforged-assets-${now()}.json`, data, {
+      const status = exportFile(`Wasteforged-assets-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);
@@ -73,7 +83,7 @@ export const useAssets = defineStore({
         const assets = JSON.parse(ev.target?.result as string) as ISGAsset[];
         // Strip script tags
         assets.forEach((a, i) => {
-          assets[i].items.forEach((item, index) => (assets[i].items[index].text = stripTags(item.text)));
+          assets[i].items.forEach((item, index) => (assets[i].items[index].text = formatItemText(item.text)));
         });
 
         try {

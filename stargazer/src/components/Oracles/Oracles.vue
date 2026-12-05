@@ -4,6 +4,15 @@
       class="shadow-1 overflow-hidden oracles q-mb-sm"
       style="border-radius: 4px"
       header-class="text-h6"
+      :label="$t('oracles.categories.wasteforged')"
+    >
+      <o-wasteforged class="q-pa-xs" />
+    </q-expansion-item>
+
+    <q-expansion-item
+      class="shadow-1 overflow-hidden oracles q-mb-sm"
+      style="border-radius: 4px"
+      header-class="text-h6"
       :label="$t('oracles.categories.core')"
     >
       <o-core />
@@ -148,10 +157,12 @@ import OLocationTheme from './OLocationTheme.vue';
 import OMisc from './OMisc.vue';
 import OCustom from './OCustom.vue';
 import OEditor from './OEditor.vue';
+import OWasteforged from './OWasteforged.vue';
 
 export default defineComponent({
   name: 'Oracles',
   components: {
+    OWasteforged,
     OSpace,
     OCore,
     OCreature,
@@ -193,5 +204,5 @@ export default defineComponent({
 
 <style lang="sass">
 .oracles
-  background: #604d6966
+  background: rgba(74, 51, 37, 0.55)
 </style>

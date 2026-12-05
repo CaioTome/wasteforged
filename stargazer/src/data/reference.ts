@@ -20,19 +20,19 @@ const REFERENCE_EN: IReferenceSection[] = [
     icon: 'mdi-account-details',
     items: [
       {
-        title: 'Edge',
-        summary: 'Quickness, agility, and prowess when acting at speed or from a distance.',
-        details: 'Used for dodging hazards, piloting under pressure, ranged attacks, and swift maneuvers.',
+        title: 'Agility (Edge)',
+        summary: 'Quickness, mobility, and prowess at speed or from a distance.',
+        details: 'Used for dodging hazards, driving under pressure, ranged attacks, and swift maneuvers.',
       },
       {
-        title: 'Heart',
+        title: 'Charisma (Heart)',
         summary: 'Courage, willpower, empathy, and sociability.',
         details: 'Used for inspiring allies, forging bonds, resisting fear, and standing resolute.',
       },
       {
-        title: 'Iron',
-        summary: 'Physical strength, endurance, aggressiveness, and mastery of close combat.',
-        details: 'Used for melee strikes, forcing barriers, enduring physical harm, and intimidation.',
+        title: 'Body (Iron)',
+        summary: 'Physical strength, endurance, toughness, and close combat.',
+        details: 'Used for melee strikes, forcing barriers, enduring harm, and intimidation.',
       },
       {
         title: 'Shadow',
@@ -40,9 +40,39 @@ const REFERENCE_EN: IReferenceSection[] = [
         details: 'Used for sneaking, disguises, sleight of hand, ambushes, and misleading others.',
       },
       {
-        title: 'Wits',
+        title: 'Mind (Wits)',
         summary: 'Expertise, knowledge, perception, and technical skill.',
-        details: 'Used for investigating clues, repairing systems, navigating space, and gathering information.',
+        details: 'Used for investigating clues, repairing systems, navigating the wasteland, and gathering info.',
+      },
+    ],
+  },
+  {
+    id: 'wasteforged',
+    title: 'Wasteforged Survival Mechanics',
+    icon: 'mdi-radioactive',
+    items: [
+      {
+        title: 'Contamination Track (10 boxes / 40 ticks)',
+        summary: 'Tracks radiation, mutant viruses, spores, or toxins using the inverted rank scale.',
+        details:
+          'Troublesome = 1 tick, Dangerous = 2 ticks, Formidable = 1 box (4), Extreme = 2 boxes (8), Epic = 3 boxes (12). Reaching 40 ticks adds +1 Block (X) to max Health and carries over excess ticks.',
+      },
+      {
+        title: 'Health Blocks (X) & Ghoul',
+        summary: 'Each Contamination Block (X) locks 1 point on the right end of Health.',
+        details:
+          'Ghouls ignore the first 2 Blocks (X) and can once per scene clear the bar on overflow to recover +1 Health instead of marking a Block.',
+      },
+      {
+        title: 'Scrap Ledger & Upkeep',
+        summary: 'Tracks Salvage/Caps lots (Value 1–5) with optional tags and maintenance cost.',
+        details:
+          'Tags [Mechanics], [Electronics/Nuclear], and [Chemistry/Medical] grant +1 Momentum when matched. Buying 1 Supply for 1 Value is capped at 1x per Sojourn.',
+      },
+      {
+        title: 'Weirdness Die (1d10)',
+        summary: 'Extra d10 rolled on root Structures/Oracles (depth === 0).',
+        details: 'Triggers an anomalous/mutant twist according to the campaign Weirdness Truth (e.g. 10 = 10%, 9–10 = 20%).',
       },
     ],
   },
@@ -57,54 +87,20 @@ const REFERENCE_EN: IReferenceSection[] = [
         details: '1 marked impact lowers Momentum Reset to +1. 2 or more marked impacts lower Momentum Reset to 0.',
       },
       {
-        title: 'Wounded (Misfortune)',
-        summary: 'You have suffered serious physical injury or trauma.',
-        details: 'Suffered via Endure Harm. Cleared with the Heal move or medical recovery.',
+        title: 'Wounded / Shaken / Unprepared',
+        summary: 'Core Misfortunes cleared via Heal, Hearten, or Resupply.',
       },
       {
-        title: 'Shaken (Misfortune)',
-        summary: 'You are rattled, panicked, or emotionally overwhelmed.',
-        details: 'Suffered via Endure Stress. Cleared with the Hearten move or comforting rest.',
+        title: 'Permanently Harmed / Traumatized',
+        summary: 'Lasting Effects (also used for severe radiation/mutation sequelae).',
       },
       {
-        title: 'Unprepared (Misfortune)',
-        summary: 'You lack critical gear, rations, fuel, or power.',
-        details: 'Suffered via Sacrifice Resources at 0 Supply. Cleared with the Resupply move.',
+        title: 'Tormented / Doomed / Indebted',
+        summary: 'Burdens (Tormented covers chem addiction).',
       },
       {
-        title: 'Permanently Harmed (Lasting Effect)',
-        summary: 'A lasting physical disability, scar, or chronic impairment.',
-        details: 'Suffered when facing death/0 Health. Cannot be cleared through normal healing.',
-      },
-      {
-        title: 'Traumatized (Lasting Effect)',
-        summary: 'A deep psychological scar or lingering mental fracture.',
-        details: 'Suffered when facing desolation/0 Spirit. Cannot be cleared through normal recovery.',
-      },
-      {
-        title: 'Doomed (Burden)',
-        summary: 'A grim fate, curse, or looming threat hangs over your life.',
-        details: 'Cleared only by resolving or overcoming the narrative doom.',
-      },
-      {
-        title: 'Tormented (Burden)',
-        summary: 'You are haunted by guilt, nightmares, or an obsessive memory.',
-        details: 'Cleared only by confronting or finding peace with the source of torment.',
-      },
-      {
-        title: 'Indebted (Burden)',
-        summary: 'You owe a heavy, dangerous debt or sworn obligation to someone powerful.',
-        details: 'Cleared only by repaying or breaking free of the obligation in the fiction.',
-      },
-      {
-        title: 'Battered (Vehicle Impact)',
-        summary: 'Your starship or command vehicle has suffered structural damage.',
-        details: 'Suffered via Withstand Damage at 0 Integrity. Cleared through Repair.',
-      },
-      {
-        title: 'Cursed (Vehicle Impact)',
-        summary: 'Your vehicle is plagued by an uncanny flaw, ghost, or grim reputation.',
-        details: 'Lasting narrative mark on your vehicle until resolved in the fiction.',
+        title: 'Battered / Irreparable (Vehicle)',
+        summary: 'Structural vehicle conditions cleared via Repair or fiction.',
       },
     ],
   },
@@ -116,14 +112,12 @@ const REFERENCE_EN: IReferenceSection[] = [
       {
         title: 'In Control',
         summary: 'You hold the initiative and dictate the pace of the fight.',
-        details:
-          'Available proactive moves: Strike (attack), Gain Ground (maneuver/advantage), Take Decisive Action (progress roll to end the fight).',
+        details: 'Proactive moves: Strike, Gain Ground, Take Decisive Action.',
       },
       {
         title: 'In a Bad Spot',
         summary: 'You are on the defensive, pinned, or reacting to an imminent threat.',
-        details:
-          'Available reactive moves: Clash (counterattack), React Under Fire (evade/endure), Endure Harm / Endure Stress.',
+        details: 'Reactive moves: Clash, React Under Fire, Suffer Moves.',
       },
     ],
   },
@@ -132,55 +126,11 @@ const REFERENCE_EN: IReferenceSection[] = [
     title: 'Challenge Ranks',
     icon: 'mdi-chart-timeline-variant',
     items: [
-      {
-        title: 'Troublesome',
-        summary: 'A minor obstacle, local skirmish, or short-term task.',
-        details: 'Progress: 3 boxes (12 ticks) per mark. Harm/Stress inflicted: 1.',
-      },
-      {
-        title: 'Dangerous',
-        summary: 'A notable threat, capable foe, or multi-step objective.',
-        details: 'Progress: 2 boxes (8 ticks) per mark. Harm/Stress inflicted: 2.',
-      },
-      {
-        title: 'Formidable',
-        summary: 'A serious undertaking, elite enemy, or major personal vow.',
-        details: 'Progress: 1 box (4 ticks) per mark. Harm/Stress inflicted: 3.',
-      },
-      {
-        title: 'Extreme',
-        summary: 'A daunting, sector-scale crisis or overwhelming adversary.',
-        details: 'Progress: 2 ticks (1/2 box) per mark. Harm/Stress inflicted: 4.',
-      },
-      {
-        title: 'Epic',
-        summary: 'A legendary, life-defining quest or catastrophic cosmic threat.',
-        details: 'Progress: 1 tick (1/4 box) per mark. Harm/Stress inflicted: 5.',
-      },
-    ],
-  },
-  {
-    id: 'rules',
-    title: 'Key Rules',
-    icon: 'mdi-book-open-variant',
-    items: [
-      {
-        title: 'Burn Momentum',
-        summary: 'Cancel any Challenge Die strictly lower than your current Momentum.',
-        details:
-          'If your Momentum beats one challenge die, upgrade a Miss to a Weak Hit or a Weak Hit to a Strong Hit. If it beats both, it becomes a Strong Hit. Then reset Momentum to your Reset value.',
-      },
-      {
-        title: 'Match (Doubles on Challenge Dice)',
-        summary: 'When both d10 Challenge Dice show the exact same number.',
-        details:
-          'Strong Hit + Match: an unexpected twist or major opportunity. Miss + Match: a dramatic complication or sudden peril.',
-      },
-      {
-        title: 'Action Roll Formula',
-        summary: 'Action Score = d6 + Stat + Adds (capped at 10) vs two d10 Challenge Dice.',
-        details: 'Strong Hit: beats both d10s. Weak Hit: beats one d10. Miss: beats neither.',
-      },
+      { title: 'Troublesome', summary: '3 boxes (12 ticks) per mark. Harm/Stress: 1.' },
+      { title: 'Dangerous', summary: '2 boxes (8 ticks) per mark. Harm/Stress: 2.' },
+      { title: 'Formidable', summary: '1 box (4 ticks) per mark. Harm/Stress: 3.' },
+      { title: 'Extreme', summary: '2 ticks (1/2 box) per mark. Harm/Stress: 4.' },
+      { title: 'Epic', summary: '1 tick (1/4 box) per mark. Harm/Stress: 5.' },
     ],
   },
 ];
@@ -188,95 +138,128 @@ const REFERENCE_EN: IReferenceSection[] = [
 const REFERENCE_PT: IReferenceSection[] = [
   {
     id: 'stats',
-    title: 'Atributos',
+    title: 'Atributos do Sobrevivente',
     icon: 'mdi-account-details',
     items: [
       {
-        title: 'Gume (Edge)',
-        summary: 'Rapidez, agilidade e destreza ao agir em alta velocidade ou à distância.',
-        details: 'Usado para esquivar de perigos, pilotar sob pressão, ataques à distância e manobras rápidas.',
+        title: 'Agilidade',
+        summary: 'Rapidez, mobilidade, reflexos e destreza à distância ou em direção tática.',
+        details: 'Usado para esquivar de perigos, dirigir sob pressão, ataques à distância e manobras rápidas.',
       },
       {
-        title: 'Coração (Heart)',
-        summary: 'Coragem, força de vontade, empatia e sociabilidade.',
-        details: 'Usado para inspirar aliados, forjar vínculos, resistir ao medo e manter a firmeza.',
+        title: 'Carisma',
+        summary: 'Coragem, força de vontade, empatia, liderança e sociabilidade.',
+        details: 'Usado para Estadiar, inspirar aliados, forjar vínculos, resistir ao desespero e manter a humanidade.',
       },
       {
-        title: 'Ferro (Iron)',
-        summary: 'Força física, resistência, agressividade e domínio do combate corpo a corpo.',
-        details: 'Usado para ataques corpo a corpo, forçar barreiras, suportar dano físico e intimidar.',
+        title: 'Corpo',
+        summary: 'Força física, resistência biológica, brutalidade e combate corpo a corpo.',
+        details: 'Usado para ataques corpo a corpo, forçar barreiras, Suportar Ferimentos/Contaminação e intimidar.',
       },
       {
-        title: 'Sombra (Shadow)',
-        summary: 'Furtividade, enganação, astúcia e truques.',
-        details: 'Usado para se esgueirar, disfarces, prestidigitação, emboscadas e blefes.',
+        title: 'Sombra',
+        summary: 'Furtividade, enganação, astúcia, infiltração e trapaças.',
+        details: 'Usado para esgueirar-se por ruínas, disfarces, emboscadas, blefes e sabotagens.',
       },
       {
-        title: 'Centelha (Wits)',
-        summary: 'Conhecimento, percepção, perícia técnica e raciocínio.',
-        details: 'Usado para investigar pistas, reparar sistemas, navegar pelo espaço e coletar informações.',
+        title: 'Mente',
+        summary: 'Conhecimento técnico, percepção, perícia médica/mecânica e raciocínio.',
+        details: 'Usado para investigar pistas, hackear terminais, reparar equipamentos, Curar e navegar pelo Ermo.',
+      },
+    ],
+  },
+  {
+    id: 'contamination',
+    title: 'Contaminação, Bloqueios X e Fármacos',
+    icon: 'mdi-radioactive',
+    items: [
+      {
+        title: 'Trilha de Contaminação (10 caixas / 40 marcas)',
+        summary: 'Mede radiação, vírus mutante, esporos ou toxinas na escala inversa dos Propósitos.',
+        details:
+          'Problemático = 1 marca (¼ caixa) · Perigoso = 2 marcas (½) · Formidável = 1 caixa (4m) · Extremo = 2 caixas (8m) · Épico = 3 caixas (12m).',
+      },
+      {
+        title: 'Bloqueios (X) na Saúde Máxima',
+        summary: 'Ao atingir 40 marcas, soma +1 Bloqueio (X) na ponta direita da Saúde e reinicia mantendo o excedente.',
+        details:
+          'Cada Bloqueio X reduz o teto efetivo da Saúde em 1 ponto. Ao atingir 5 Bloqueios, aciona Colapso Celular (ou Surto Feral no caso de Ghoul).',
+      },
+      {
+        title: 'Proteção (-2 Ranques) & Ghoul',
+        summary: 'Power Armor energizada, traje hermético ou Rad-X reduzem a exposição em 2 ranques para baixo.',
+        details:
+          'Ghouls ignoram os 2 primeiros Bloqueios (X) na Saúde e, 1×/cena ao encher 40 marcas, podem zerar a barra para recuperar +1 Saúde em vez de marcar X.',
+      },
+      {
+        title: 'Tratamento & Descontaminação',
+        summary: 'Curar remove 1 Bloqueio (X) ou 1 caixa (4 marcas) sem zerar o progresso acumulado restante.',
+        details:
+          'RadAway remove +1 caixa extra imediatamente. Fármacos de Combate dão +1 em 1 atributo na cena, mas impõem Suportar Estresse (-1) ao encerrar a cena ou na 1ª Falha.',
+      },
+    ],
+  },
+  {
+    id: 'scrap',
+    title: 'Sucata, Tags e Manutenção (Upkeep)',
+    icon: 'mdi-wrench',
+    items: [
+      {
+        title: 'Lotes de Sucata (Valor 1–5)',
+        summary: 'Substitui Riquezas: cada achado tem Valor 1–5, flag Divisível/Item Único e Tag opcional.',
+        details:
+          'Itens únicos podem ser liquidados (-1 passo de Valor) para virar Caps/sucata divisível.',
+      },
+      {
+        title: 'Tags de Componente (+1 Ímpeto)',
+        summary: 'Tags opcionais: [Mecânica], [Eletrônica/Nuclear] e [Química/Médica].',
+        details: 'Sempre que gastar um lote cuja tag combine com a ação ou reparo, receba +1 de Ímpeto.',
+      },
+      {
+        title: 'Manutenção (Upkeep) & Compra 1×/Estadia',
+        summary: 'Ao Estadiar, pague seu Upkeep em Sucata (ex.: Power Armor = 1, Comboio = 2–3).',
+        details: 'Você pode converter 1 Valor de Sucata em +1 Suprimento apenas 1× por Estadia.',
+      },
+    ],
+  },
+  {
+    id: 'weirdness',
+    title: 'Dado de Bizarrices & Estruturas',
+    icon: 'mdi-biohazard',
+    items: [
+      {
+        title: 'Dado de Bizarrices (1d10 sem cascata)',
+        summary: 'Rolado apenas uma vez na geração raiz (depth === 0) conforme a Verdade 13.',
+        details:
+          'Desligado (0%) · Sombrio (5% em 20) · Padrão (10% em 10) · Ermo Insólito (20% em 9–10) · Anômalo (25% em 4 no d4).',
       },
     ],
   },
   {
     id: 'impacts',
-    title: 'Condições e Impactos',
+    title: 'Condições, Impactos e Veículos',
     icon: 'mdi-alert-circle-outline',
     items: [
       {
         title: 'Penalidade no Ímpeto (Regra Geral)',
         summary: 'Cada impacto marcado reduz o Ímpeto Máximo em 1 (10 - impactos).',
-        details: '1 impacto marcado reduz o Reinício de Ímpeto para +1. 2 ou mais impactos reduzem o Reinício para 0.',
+        details: '1 impacto reduz o Reinício de Ímpeto para +1. 2 ou mais impactos reduzem o Reinício para 0.',
       },
       {
-        title: 'Ferido (Infortúnio)',
-        summary: 'Você sofreu um ferimento físico grave que limita seus movimentos e resistência.',
-        details: 'Recebido ao Suportar Dano. Removido com o movimento Curar ou cuidados médicos.',
+        title: 'Ferido / Abalado / Despreparado (Infortúnios)',
+        summary: 'Condições temporárias removidas com Curar, Reconfortar ou Reabastecer.',
       },
       {
-        title: 'Abalado (Infortúnio)',
-        summary: 'Você está emocionalmente abalado, em pânico ou mentalmente exausto.',
-        details: 'Recebido ao Suportar Estresse. Removido com o movimento Encorajar ou descanso.',
+        title: 'Permanentemente Ferido / Traumatizado (Duradouros)',
+        summary: 'Sequelas permanentes de combate, mutações severas ou colapsos mentais.',
       },
       {
-        title: 'Despreparado (Infortúnio)',
-        summary: 'Faltam equipamentos essenciais, rações, combustível ou energia.',
-        details: 'Recebido ao Sacrificar Recursos com 0 de Suprimentos. Removido com Reabastecer.',
+        title: 'Condenado / Atormentado / Endividado (Fardos)',
+        summary: 'Fardos narrativos graves (dependência química severa usa Atormentado).',
       },
       {
-        title: 'Permanentemente Ferido (Efeito Duradouro)',
-        summary: 'Uma sequela física permanente, cicatriz profunda ou deficiência crônica.',
-        details: 'Sofrido ao enfrentar a morte com 0 de Saúde. Não pode ser curado normalmente.',
-      },
-      {
-        title: 'Traumatizado (Efeito Duradouro)',
-        summary: 'Uma cicatriz psicológica profunda ou fratura mental duradoura.',
-        details: 'Sofrido ao enfrentar a desolação com 0 de Espírito. Não pode ser removido normalmente.',
-      },
-      {
-        title: 'Condenado (Fardo)',
-        summary: 'Um destino sombrio, maldição ou ameaça inevitável paira sobre você.',
-        details: 'Removido apenas ao resolver ou superar essa condenação na narrativa.',
-      },
-      {
-        title: 'Atormentado (Fardo)',
-        summary: 'Você é assombrado por culpa, pesadelos ou uma lembrança obsessiva.',
-        details: 'Removido apenas ao confrontar ou fazer as pazes com a origem do tormento.',
-      },
-      {
-        title: 'Endividado (Fardo)',
-        summary: 'Você deve um favor perigoso, dívida impagável ou obrigação jurada a alguém poderoso.',
-        details: 'Removido apenas ao quitar a dívida ou se libertar da obrigação na ficção.',
-      },
-      {
-        title: 'Avariado (Impacto de Veículo)',
-        summary: 'Sua nave ou veículo de comando sofreu danos estruturais graves.',
-        details: 'Recebido em Resistir a Dano com 0 de Integridade. Removido com Reparar.',
-      },
-      {
-        title: 'Amaldiçoado (Impacto de Veículo)',
-        summary: 'Seu veículo carrega uma falha inexplicável, má fama ou presença sinistra.',
-        details: 'Marca narrativa duradoura no veículo até ser resolvida na ficção.',
+        title: 'Avariado / Irreparável (Impactos de Veículo)',
+        summary: 'Avariado é removido com Reparar. Irreparável (substitui Amaldiçoado) exige reconstrução ou troca.',
       },
     ],
   },
@@ -286,77 +269,48 @@ const REFERENCE_PT: IReferenceSection[] = [
     icon: 'mdi-sword-cross',
     items: [
       {
-        title: 'Em Controle',
+        title: 'No Controle',
         summary: 'Você detém a iniciativa e dita o ritmo do confronto.',
         details:
-          'Movimentos proativos disponíveis: Investir (atacar), Ganhar Terreno (manobrar/vantagem), Tomar Ação Decisiva (rolagem de progresso para encerrar o combate).',
+          'Movimentos proativos: Atacar, Ganhar Terreno, Tomar Ação Decisiva (rolagem de progresso para encerrar).',
       },
       {
-        title: 'Em Maus Lençóis',
+        title: 'Em Apuros',
         summary: 'Você está na defensiva, encurralado ou reagindo a uma ameaça imediata.',
         details:
-          'Movimentos reativos disponíveis: Confrontar (contra-atacar), Reagir Sob Fogo (esquivar/resistir), Suportar Dano / Estresse.',
+          'Movimentos reativos: Confrontar, Reagir Sob Fogo, Suportar Ferimentos / Estresse / Contaminação.',
       },
     ],
   },
   {
     id: 'ranks',
-    title: 'Níveis de Desafio (Ranks)',
+    title: 'Ranques de Propósito, Combate e Contaminação',
     icon: 'mdi-chart-timeline-variant',
     items: [
       {
         title: 'Problemático',
-        summary: 'Um obstáculo menor, escaramuça rápida ou tarefa de curto prazo.',
-        details: 'Progresso: 3 caixas (12 traços) por marcação. Dano/Estresse causado: 1.',
+        summary: 'Propósito/Combate: 3 caixas (12 marcas) | Dano: 1 | Contaminação: 1 marca.',
       },
       {
         title: 'Perigoso',
-        summary: 'Uma ameaça notável, inimigo capaz ou objetivo com várias etapas.',
-        details: 'Progresso: 2 caixas (8 traços) por marcação. Dano/Estresse causado: 2.',
+        summary: 'Propósito/Combate: 2 caixas (8 marcas) | Dano: 2 | Contaminação: 2 marcas.',
       },
       {
         title: 'Formidável',
-        summary: 'Um desafio sério, adversário de elite ou juramento pessoal importante.',
-        details: 'Progresso: 1 caixa (4 traços) por marcação. Dano/Estresse causado: 3.',
+        summary: 'Propósito/Combate: 1 caixa (4 marcas) | Dano: 3 | Contaminação: 1 caixa (4m).',
       },
       {
         title: 'Extremo',
-        summary: 'Uma crise de grande escala no setor ou um oponente avassalador.',
-        details: 'Progresso: 2 traços (1/2 caixa) por marcação. Dano/Estresse causado: 4.',
+        summary: 'Propósito/Combate: 2 marcas (½ caixa) | Dano: 4 | Contaminação: 2 caixas (8m).',
       },
       {
         title: 'Épico',
-        summary: 'Uma jornada lendária que define uma vida ou uma ameaça cósmica catastrófica.',
-        details: 'Progresso: 1 traço (1/4 de caixa) por marcação. Dano/Estresse causado: 5.',
-      },
-    ],
-  },
-  {
-    id: 'rules',
-    title: 'Regras-Chave',
-    icon: 'mdi-book-open-variant',
-    items: [
-      {
-        title: 'Queimar Ímpeto (Burn Momentum)',
-        summary: 'Cancela qualquer Dado de Desafio estritamente menor que seu Ímpeto atual.',
-        details:
-          'Se superar um dado de desafio, transforma Falha em Acerto Parcial ou Acerto Parcial em Acerto Forte. Se superar ambos, vira Acerto Forte. Depois, reinicia o Ímpeto.',
-      },
-      {
-        title: 'Match (Dados Iguais)',
-        summary: 'Quando os dois d10 de Desafio mostram exatamente o mesmo número.',
-        details:
-          'Acerto Forte + Match: reviravolta positiva ou oportunidade inesperada. Falha + Match: complicação dramática ou perigo súbito.',
-      },
-      {
-        title: 'Fórmula da Rolagem de Ação',
-        summary: 'Pontuação de Ação = d6 + Atributo + Bônus (máximo 10) contra dois d10 de Desafio.',
-        details: 'Acerto Forte: supera ambos d10. Acerto Parcial: supera um d10. Falha: não supera nenhum.',
+        summary: 'Propósito/Combate: 1 marca (¼ caixa) | Dano: 5 | Contaminação: 3 caixas (12m).',
       },
     ],
   },
 ];
 
 export function getReferenceSections(locale?: AppLocale): IReferenceSection[] {
-  return locale === 'pt-BR' ? REFERENCE_PT : REFERENCE_EN;
+  return locale === 'en-US' ? REFERENCE_EN : REFERENCE_PT;
 }

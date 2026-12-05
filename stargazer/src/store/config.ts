@@ -28,8 +28,12 @@ export const useConfig = defineStore({
               width: 800,
               hexSize: 20,
               animations: false,
-              starfield: true,
+              starfield: false,
+              topoGrid: true,
             };
+          }
+          if (this.data.map.topoGrid === undefined) {
+            this.data.map.topoGrid = true;
           }
           if (this.data.map.showLabels === undefined) {
             this.data.map.showLabels = true;
@@ -37,8 +41,11 @@ export const useConfig = defineStore({
           if (this.data.wealthTrack === undefined) {
             this.data.wealthTrack = true;
           }
+          if (this.data.crtMode === undefined) {
+            this.data.crtMode = false;
+          }
           if (!isAppLocale(this.data.locale)) {
-            this.data.locale = 'en-US';
+            this.data.locale = 'pt-BR';
           }
           if (!this.data.theme) {
             this.data.theme = defaultTheme();

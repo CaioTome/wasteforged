@@ -35,7 +35,8 @@ export function NewConfig(): IConfig {
     saving: false,
     skipBoot: false,
     wealthTrack: true,
-    locale: 'en-US',
+    crtMode: false,
+    locale: 'pt-BR',
     theme: defaultTheme(),
     regions: defaultRegions(),
     map: {
@@ -43,7 +44,8 @@ export function NewConfig(): IConfig {
       width: 800,
       hexSize: 20,
       animations: false,
-      starfield: true,
+      starfield: false,
+      topoGrid: true,
       showLabels: true,
     },
   };

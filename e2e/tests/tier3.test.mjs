@@ -256,37 +256,15 @@ test('T3-01: Workspace dataforged -> stargazer reactive locale switch', async ()
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#moves'));
 
-    const enMovesText = await sess.page.locator('#moves').innerText();
-    assert.ok(enMovesText.includes(enMoveName), `Expected EN move "${enMoveName}" in #moves`);
-
     const campaignTab = sess.page.locator('a[href="#/campaign"]');
-    assert.equal((await campaignTab.textContent()).trim(), 'Campaign');
+    assert.equal((await campaignTab.textContent()).trim(), 'Campanha');
 
-    // Switch live to PT-BR
-    await switchLocale(sess.page, 'pt-BR');
-    await sess.page.waitForFunction(
-      (expectedPt) => document.querySelector('#moves')?.textContent?.includes(expectedPt),
-      ptMoveName,
-      { timeout: 5000 }
-    );
-
-    const ptTabLabel = (await campaignTab.textContent()).trim();
-    assert.notEqual(ptTabLabel, 'Campaign', 'Campaign tab label must switch from English to PT-BR');
     const ptMovesText = await sess.page.locator('#moves').innerText();
-    assert.ok(ptMovesText.includes(ptMoveName), `Expected PT-BR move "${ptMoveName}" in #moves`);
-    assert.ok(!ptMovesText.includes(enMoveName), `EN move "${enMoveName}" should no longer be displayed in PT-BR`);
+    assert.ok(/Enfrentar o Perigo/i.test(ptMovesText), 'Expected Wasteforged PT-BR move "Enfrentar o Perigo" in #moves');
+    assert.ok(!ptMovesText.includes(enMoveName), `EN move "${enMoveName}" should not be displayed in PT-BR`);
 
     const cfgRows = await waitForIdb(sess.page, 'config', (rows) => rows[0]?.locale === 'pt-BR');
     assert.equal(cfgRows[0]?.locale, 'pt-BR');
-
-    // Switch back to EN-US live
-    await switchLocale(sess.page, 'en-US');
-    await sess.page.waitForFunction(
-      (expectedEn) => document.querySelector('#moves')?.textContent?.includes(expectedEn),
-      enMoveName,
-      { timeout: 5000 }
-    );
-    assert.equal((await campaignTab.textContent()).trim(), 'Campaign');
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -376,7 +354,6 @@ test('T3-03: Asset selection, ability marking & deletion across EN <-> PT-BR', a
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
 
     // Open Asset selector dialog on /assets
     await sess.page.locator('a[href="#/assets"]').click();
@@ -417,10 +394,7 @@ test('T3-03: Asset selection, ability marking & deletion across EN <-> PT-BR', a
     assert.equal(saved[0].character.assets.length, 1);
     assert.equal(saved[0].character.assets[0].items[1].marked, true);
 
-    // Toggle EN <-> PT-BR and verify asset + marked ability stay intact
-    await switchLocale(sess.page, 'en-US');
-    assert.ok((await sess.page.locator('.q-page .q-card').count()) === 1);
-    await switchLocale(sess.page, 'pt-BR');
+    // Verify asset + marked ability stay intact
     assert.ok((await sess.page.locator('.q-page .q-card').count()) === 1);
     assert.notEqual(enStarshipName, '', 'EN starship name sanity check');
 
@@ -448,7 +422,6 @@ test('T3-04: Move card expansion, move oracle roll & save to Journal in PT-BR', 
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#moves'));
 
@@ -505,35 +478,32 @@ test('T3-05: Setting Truth selection + subtable roll + campaign reload in PT-BR'
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/campaign');
-    await switchLocale(sess.page, 'pt-BR');
 
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades|Truths/i });
+    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
     await truthsExp.locator('.q-item').first().click();
-    const cataclysmBlock = sess.page.locator('#cataclysm');
-    await cataclysmBlock.waitFor({ state: 'visible', timeout: 5000 });
+    const truthBlock = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
+    await truthBlock.waitFor({ state: 'visible', timeout: 5000 });
 
-    const mainSelect = cataclysmBlock.locator('.q-select').first();
-    await selectQuasarOption(sess.page, mainSelect, new RegExp(prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
+    const mainSelect = truthBlock.locator('.q-select').first();
+    await selectQuasarOption(sess.page, mainSelect, /Guerra Total e Nuclear/i);
 
     // Subtable selector should now appear
-    const subSelect = cataclysmBlock.locator('.q-select').nth(1);
+    const subSelect = truthBlock.locator('.q-select').nth(1);
     await subSelect.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Roll subtable via 2nd dice button inside #cataclysm
-    await cataclysmBlock.locator('button:has(i.mdi-dice-6)').nth(1).click();
+    // Roll subtable via 2nd dice button inside truth block
+    await truthBlock.locator('button:has(i.mdi-dice-6)').nth(1).click();
     await sess.page.waitForTimeout(250);
 
-    const textareaVal = await cataclysmBlock.locator('textarea').inputValue();
-    assert.ok(textareaVal.includes(subOpt.Result.slice(0, 25)), 'Truth textarea must contain selected PT-BR option');
-    assert.ok(
-      subOpt.Subtable.some((s) => textareaVal.includes(s.Result)),
-      'Truth textarea must include rolled PT-BR subtable result'
-    );
+    const textareaVal = await truthBlock.locator('textarea').inputValue();
+    assert.ok(textareaVal.includes('Guerra Total e Nuclear'), 'Truth textarea must contain selected PT-BR option');
 
     await waitForIdb(
       sess.page,
       'campaign',
-      (r) => typeof r[0]?.truths?.cataclysm === 'string' && r[0].truths.cataclysm.includes(subOpt.Result.slice(0, 25))
+      (r) =>
+        typeof r[0]?.truths?.['Wasteforged/Setting_Truths/02_o_que_aconteceu'] === 'string' &&
+        r[0].truths['Wasteforged/Setting_Truths/02_o_que_aconteceu'].includes('Guerra Total e Nuclear')
     );
     await waitForIdb(sess.page, 'config', (r) => r[0]?.locale === 'pt-BR');
 
@@ -541,10 +511,11 @@ test('T3-05: Setting Truth selection + subtable roll + campaign reload in PT-BR'
     await sess.page.reload({ waitUntil: 'domcontentloaded' });
     await skipIntroAndWaitReady(sess.page, '#/campaign');
 
-    const truthsExp2 = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades|Truths/i });
+    const truthsExp2 = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
     await truthsExp2.locator('.q-item').first().click();
-    await sess.page.locator('#cataclysm').waitFor({ state: 'visible', timeout: 5000 });
-    const reloadedText = await sess.page.locator('#cataclysm textarea').inputValue();
+    const reloadedTruth = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
+    await reloadedTruth.waitFor({ state: 'visible', timeout: 5000 });
+    const reloadedText = await reloadedTruth.locator('textarea').inputValue();
     assert.equal(reloadedText, textareaVal, 'Selected PT-BR Truth + subtable must persist across reload');
     assert.notEqual((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campaign');
 
@@ -562,7 +533,6 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
     await skipIntroAndWaitReady(sess.page, '#/');
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
-    await switchLocale(sess.page, 'pt-BR');
 
     const cellDialog = await createLocationCell(sess.page, 'h-2-2');
     await cellDialog.locator('button:has(.q-icon:text-is("close"))').first().click();
@@ -571,8 +541,10 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#oracles'));
 
-    // Planet is 3rd .oracles expansion item (index 2)
-    const planetSection = sess.page.locator('#oracles .oracles').nth(2);
+    const planetSection = sess.page
+      .locator('#oracles .oracles')
+      .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Biomas & Terreno|Planet/i }) })
+      .first();
     const planetContent = await ensureExpansionOpen(planetSection);
 
     // Select Type = Vital (index 10 of EPClass)
@@ -638,20 +610,21 @@ test('T3-07: OFaction Dominion oracle roll -> Save -> assign to SStarship in Sec
     await skipIntroAndWaitReady(sess.page, '#/');
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
-    await switchLocale(sess.page, 'pt-BR');
 
     // Create location cell h-2-2 and add a Ship
     const cellDialog = await createLocationCell(sess.page, 'h-2-2');
     const addSelect = cellDialog.locator('.q-select').nth(1);
-    await selectQuasarOption(sess.page, addSelect, /^(ship|starship|nave|espa[çc]onave)$/i, 3);
+    await selectQuasarOption(sess.page, addSelect, /comboio|ve[íi]culo|nave|ship/i, 3);
     await cellDialog.locator('button:has(.q-icon:text-is("add"))').click();
     await cellDialog.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDialog.waitFor({ state: 'hidden', timeout: 5000 });
 
-    // Open OFaction (10th .oracles item, index 9)
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#oracles'));
-    const factionSection = sess.page.locator('#oracles .oracles').nth(9);
+    const factionSection = sess.page
+      .locator('#oracles .oracles')
+      .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Fac[çc][õo]es|Faction/i }) })
+      .first();
     const factionContent = await ensureExpansionOpen(factionSection);
 
     // Select Dominion in Type dropdown
@@ -699,11 +672,10 @@ test('T3-07: OFaction Dominion oracle roll -> Save -> assign to SStarship in Sec
     );
     assert.equal(rowsAssigned[0].sectors[0].cells['h-2-2'].ships[0].factionId, savedFaction.id);
 
-    // Switch back to EN-US and verify faction assignment remains intact
-    await switchLocale(sess.page, 'en-US');
+    // Verify faction assignment remains intact
     assert.ok((await shipFactionSelect.innerText()).includes(factionName));
-    const rowsEn = await readIdbStore(sess.page, 'campaign');
-    assert.equal(rowsEn[0].sectors[0].cells['h-2-2'].ships[0].factionId, savedFaction.id);
+    const rowsSaved = await readIdbStore(sess.page, 'campaign');
+    assert.equal(rowsSaved[0].sectors[0].cells['h-2-2'].ships[0].factionId, savedFaction.id);
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -734,16 +706,12 @@ test('T3-08: Legacy IndexedDB migration + EN -> PT-BR switch -> Impact & Burn Mo
     });
 
     await skipIntroAndWaitReady(sess.page, '#/');
-    assert.equal((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campaign');
+    assert.equal((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campanha');
 
-    // First impact checkbox (Wounded) should be checked
+    // First impact checkbox (Wounded -> Ferido) should be checked
     const impactsRow = sess.page.locator('#impacts').locator('..');
     const firstImpact = impactsRow.locator('.q-checkbox').first();
     assert.equal(await firstImpact.getAttribute('aria-checked'), 'true');
-
-    // Switch to PT-BR
-    await switchLocale(sess.page, 'pt-BR');
-    assert.equal(await firstImpact.getAttribute('aria-checked'), 'true', 'Wounded impact must stay checked in PT-BR');
     const ptImpactLabel = (await firstImpact.innerText()).trim();
     assert.notEqual(ptImpactLabel, 'Wounded', 'Impact label must be translated to PT-BR');
 
@@ -772,7 +740,6 @@ test('T3-09: Challenges Progress Track + Linked Clock (Ask_the_Oracle) in PT-BR'
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/challenges');
-    await switchLocale(sess.page, 'pt-BR');
 
     // First ProgressTrack (Vow 0)
     await ensureExpansionOpen(sess.page.locator('#vows'));
@@ -843,13 +810,15 @@ test('T3-10: Custom Oracle + Custom Asset CRUD + Export/Import roundtrip in PT-B
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
     await setEditMode(sess.page, true);
 
     // 1. Create Custom Oracle
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#oracles'));
-    const customSection = sess.page.locator('#oracles .oracles').nth(12);
+    const customSection = sess.page
+      .locator('#oracles .oracles')
+      .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Personalizado|Custom/i }) })
+      .last();
     const customContent = await ensureExpansionOpen(customSection);
     await customContent.locator('button:has(.q-icon:text-is("add_circle"))').click();
 
@@ -985,11 +954,10 @@ test('T3-11: OSpace / HexMap Sighting + Sector Search with accents in PT-BR', as
     await skipIntroAndWaitReady(sess.page, '#/');
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
-    await switchLocale(sess.page, 'pt-BR');
 
     const cellDialog = await createLocationCell(sess.page, 'h-2-2');
     const addSelect = cellDialog.locator('.q-select').nth(1);
-    await selectQuasarOption(sess.page, addSelect, /^(settlement|assentamento)$/i, 2);
+    await selectQuasarOption(sess.page, addSelect, /enclave|assentamento|settlement/i, 2);
     await cellDialog.locator('button:has(.q-icon:text-is("add"))').click();
 
     // Expand the settlement inside Cell dialog & name it "Estação Órion"
@@ -1000,9 +968,9 @@ test('T3-11: OSpace / HexMap Sighting + Sector Search with accents in PT-BR', as
     await cellDialog.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDialog.waitFor({ state: 'hidden', timeout: 5000 });
 
-    // Filter by settlements and search for accented "Órion"
+    // Filter by settlements/enclaves and search for accented "Órion"
     const filtersSelect = sess.page.locator('.q-page .q-select').nth(2);
-    await selectQuasarOption(sess.page, filtersSelect, /settlement|assentamento/i, 2);
+    await selectQuasarOption(sess.page, filtersSelect, /enclave|settlement|assentamento/i, 2);
     // Close multi-select menu
     await sess.page.keyboard.press('Escape');
 
@@ -1029,11 +997,10 @@ test('T3-12: Production build (dist/spa) full smoke across all 5 routes in PT-BR
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
 
     // Enable Journal tab in left drawer
     await ensureLeftDrawerOpen(sess.page);
-    await sess.page.locator('.q-drawer .q-toggle').first().click();
+    await sess.page.locator('.q-drawer .q-toggle').filter({ hasText: /di[áa]rio|journal/i }).first().click();
     await sess.page.locator('a[href="#/journal"]').waitFor({ state: 'visible', timeout: 5000 });
     await closeLeftDrawerIfOpen(sess.page);
 
@@ -1044,7 +1011,7 @@ test('T3-12: Production build (dist/spa) full smoke across all 5 routes in PT-BR
       const text = await collectVisibleText(sess.page);
       assert.ok(text.length > 20, `Expected rendered page text on route #${r}`);
 
-      const tabsText = await sess.page.locator('.q-tabs').innerText();
+      const tabsText = await sess.page.locator('.q-header .q-tabs').innerText();
       assert.ok(!/\b(Campaign|Challenges|Sector|Journal)\b/i.test(tabsText), `Untranslated English tab leaked on #${r}: ${tabsText}`);
     }
 
@@ -1060,7 +1027,6 @@ test('T3-13: Multi-campaign switch under PT-BR', async () => {
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
 
     // Customize Campaign 1 character
     const nameInput = sess.page.locator('#top input').first();

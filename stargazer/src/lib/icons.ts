@@ -1,8 +1,4 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
-//const basePath = '../assets'
-
-const baseUrl =
-  'https://raw.githubusercontent.com/aureyia/roll20-character-sheets/starforged-ui-components/Ironsworn-Starforged/assets/icons/';
 
 const normalizeForMatch = (value: string): string => {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -23,13 +19,13 @@ const VALID_PLANET_TYPES = new Set([
 ]);
 
 const SIGHTING_PATTERNS: ReadonlyArray<[RegExp, string]> = [
-  [/(debris|detrito|destro[cs]o)/, 'debris'],
-  [/(asteroid|asteroide)/, 'asteroid'],
+  [/(debris|detrito|destro[cs]o|sucata|bloqueio)/, 'debris'],
+  [/(asteroid|asteroide|cratera)/, 'asteroid'],
   [/(comet|cometa)/, 'comet'],
   [/(meteor|meteoro)/, 'meteor'],
-  [/(nebula|nebulosa)/, 'nebula'],
-  [/(wave|onda)/, 'wave'],
-  [/(storm|tempestade)/, 'storm'],
+  [/(nebula|nebulosa|nuvem|esporo)/, 'nebula'],
+  [/(wave|onda|sinal|radio|torre)/, 'wave'],
+  [/(storm|tempestade|acida|radioativ)/, 'storm'],
 ];
 
 const STAR_PATTERNS: ReadonlyArray<[RegExp, string]> = [
@@ -54,43 +50,188 @@ const CREATURE_PATTERNS: ReadonlyArray<[RegExp, string]> = [
   [/(amoeba|ameba)/, 'amoeba'],
   [/(amorphous|amorf|elemental)/, 'amorphous'],
   [/(avian|aviari|\bave\b|alado|alada)/, 'avian'],
-  [/(beast|besta|fera|mamifer)/, 'beast'],
+  [/(beast|besta|fera|mamifer|cao|lobo)/, 'beast'],
   [/(crustacean|crustace|carapaca|concha)/, 'crustacean'],
   [/(fish|peixe)/, 'fish'],
-  [/(humanoid|humanoide|bipede)/, 'humanoid'],
-  [/(insectoid|insetoide|exoesquelet)/, 'insectoid'],
+  [/(humanoid|humanoide|bipede|ghoul|carnical|infectad)/, 'humanoid'],
+  [/(insectoid|insetoide|exoesquelet|inseto)/, 'insectoid'],
   [/(lizard|lagarto|reptil)/, 'lizard'],
   [/(octopoid|octopoide|tentacul|polvo)/, 'octopoid'],
-  [/(plant|planta|fungo)/, 'plant'],
+  [/(plant|planta|fungo|esporo)/, 'plant'],
   [/\b(ray|arraia|raia)\b/, 'ray'],
   [/(snake|serpente|cobra|enguia)/, 'snake'],
   [/(spider|aranha|aracnide|teia)/, 'spider'],
   [/(worm|verme|lesma|larva)/, 'worm'],
 ];
 
-const ASSET_FALLBACK_ICONS: Record<string, string> = {
+const WASTEFORGED_ASSET_ICONS: Record<string, string> = {
+  'morador de vault': 'mdi-bunker',
+  'ghoul': 'mdi-radioactive',
+  'mutante adaptado': 'mdi-dna',
+  'v.a.t.s.': 'mdi-crosshairs-gps',
+  'armamento pesado': 'mdi-rocket-launch',
+  'stealth boy': 'mdi-incognito',
+  'quimico do ermo': 'mdi-flask',
+  'devoto da contaminacao': 'mdi-atom',
+  'bionico de sucata': 'mdi-arm-flex',
+  'voz do ermo': 'mdi-radio-tower',
+  'power armor': 'mdi-shield-account',
+  'cao do ermo': 'mdi-dog-side',
+  'domador de mutantes': 'mdi-paw',
+  'arco de descontaminacao': 'mdi-biohazard',
+  'bancada de armeiro': 'mdi-wrench',
+  'lider de assentamento': 'mdi-home-group',
+};
+
+const ASSET_LOCAL_ICONS: Record<string, string> = {
+  // Command & Support Vehicles
+  starship: 'mdi-truck-cargo-container',
+  exosuit: 'mdi-robot-industrial',
+  hoverbike: 'mdi-motorbike',
+  rover: 'mdi-car-estate',
+  skiff: 'mdi-ferry',
+  shuttle: 'mdi-van-utility',
+  'service pod': 'mdi-wrench-clock',
+  'snub fighter': 'mdi-airplane',
+  overlander: 'mdi-compass',
+
+  // Modules
+  'engine upgrade': 'mdi-engine',
+  'expanded hold': 'mdi-package-variant-closed',
+  'heavy cannons': 'mdi-ammunition',
+  medbay: 'mdi-medical-bag',
+  'missile array': 'mdi-missile',
+  'reinforced hull': 'mdi-shield-check',
+  'research lab': 'mdi-microscope',
+  'sensor array': 'mdi-radar',
+  'stealth tech': 'mdi-eye-off',
+  'vehicle bay': 'mdi-garage',
+  workshop: 'mdi-hammer-wrench',
+  shields: 'mdi-shield-star',
+  grappler: 'mdi-hook',
+  'internal refit': 'mdi-cog',
+  overseer: 'mdi-cctv',
   'gilded adornments': 'mdi-crown',
   'improved armory': 'mdi-pistol',
   'improved galley': 'mdi-silverware-fork-knife',
   'map room': 'mdi-map',
   'trophy vault': 'mdi-trophy',
+
+  // Companions
+  'combat bot': 'mdi-robot-angry',
+  'protocol bot': 'mdi-robot-happy',
+  'survey bot': 'mdi-drone',
+  'utility bot': 'mdi-robot',
+  sidekick: 'mdi-account-heart',
+  banshee: 'mdi-bird',
+  glowcat: 'mdi-cat',
+  rockhorn: 'mdi-cow',
+  sprite: 'mdi-sparkles',
+  symbiote: 'mdi-virus',
+  voidglider: 'mdi-bat',
+
+  // Paths & Deeds
+  ace: 'mdi-steering',
+  archer: 'mdi-bow-arrow',
+  armored: 'mdi-shield',
+  artist: 'mdi-palette',
+  augmented: 'mdi-chip',
+  bannersworn: 'mdi-flag',
+  blademaster: 'mdi-sword',
+  'bounty hunter': 'mdi-target-account',
+  brawler: 'mdi-boxing-glove',
   construct: 'mdi-robot',
+  courier: 'mdi-run-fast',
   'crew commander': 'mdi-account-group',
   cutthroat: 'mdi-knife-military',
+  demolitionist: 'mdi-bomb',
+  devotant: 'mdi-candelabra',
+  diplomat: 'mdi-handshake',
   duelist: 'mdi-fencing',
+  empath: 'mdi-head-heart',
+  explorer: 'mdi-compass-rose',
+  fated: 'mdi-star-four-points',
+  firebrand: 'mdi-fire',
+  fugitive: 'mdi-account-alert',
+  gearhead: 'mdi-cog-outline',
+  gunner: 'mdi-target',
+  gunslinger: 'mdi-pistol',
+  haunted: 'mdi-ghost',
+  healer: 'mdi-hospital-box',
+  infiltrator: 'mdi-ninja',
   jinx: 'mdi-clover',
+  kinetic: 'mdi-hand-wave',
+  leader: 'mdi-account-tie',
+  looper: 'mdi-history',
+  'lore hunter': 'mdi-book-open-page-variant',
+  loyalist: 'mdi-shield-account',
+  mercenary: 'mdi-cash-multiple',
+  naturalist: 'mdi-leaf',
+  navigator: 'mdi-map-marker-path',
   necromancer: 'mdi-skull',
-  overlander: 'mdi-compass',
+  outcast: 'mdi-account-off',
   'pirate captain': 'mdi-pirate',
+  scavenger: 'mdi-sack',
+  scoundrel: 'mdi-cards-playing-outline',
+  seer: 'mdi-eye',
+  shade: 'mdi-incognito',
   shapechanger: 'mdi-paw',
+  slayer: 'mdi-axe-battle',
+  sleuth: 'mdi-magnify',
+  sniper: 'mdi-crosshairs',
   socialite: 'mdi-glass-cocktail',
   sorcerer: 'mdi-auto-fix',
   swashbuckler: 'mdi-sword-cross',
+  tech: 'mdi-laptop',
+  trader: 'mdi-scale-balance',
   urchin: 'mdi-run-fast',
+  vestige: 'mdi-timer-sand',
+  veteran: 'mdi-medal',
+  voidborn: 'mdi-orbit',
+  'weapon master': 'mdi-sword-cross',
+  bonded: 'mdi-link-variant',
   cohort: 'mdi-account-supervisor',
   damned: 'mdi-fire',
   'fleet commander': 'mdi-ferry',
+  homesteader: 'mdi-home-city',
+  marked: 'mdi-scarf',
+  oathbreaker: 'mdi-link-variant-off',
+  revenant: 'mdi-skull-outline',
+  survivor: 'mdi-heart-pulse',
   undead: 'mdi-ghost',
+  vanguard: 'mdi-shield-half-full',
+};
+
+const TRUTH_ICONS: Record<string, string> = {
+  // 13 Verdades do Ermo (Wasteforged)
+  'como era antes': 'mdi-city-variant',
+  'o que aconteceu': 'mdi-nuke',
+  'perigos e estado do mundo': 'mdi-biohazard',
+  refugios: 'mdi-shield-home',
+  tecnologia: 'mdi-memory',
+  governos: 'mdi-bank',
+  religiao: 'mdi-atom-variant',
+  'fauna e flora': 'mdi-sprout',
+  civilizacoes: 'mdi-home-group',
+  'magia e sobrenatural': 'mdi-auto-fix',
+  militar: 'mdi-tank',
+  recursos: 'mdi-water-pump',
+  bizarrices: 'mdi-radioactive',
+  // Starforged fallback
+  cataclysm: 'mdi-nuke',
+  exodus: 'mdi-rocket-launch',
+  communities: 'mdi-home-group',
+  iron: 'mdi-anvil',
+  laws: 'mdi-gavel',
+  religion: 'mdi-candelabra',
+  magic: 'mdi-auto-fix',
+  'communication and data': 'mdi-radio-tower',
+  medicine: 'mdi-medical-bag',
+  'artificial intelligence': 'mdi-robot',
+  war: 'mdi-sword-cross',
+  lifeforms: 'mdi-paw',
+  precursors: 'mdi-pillar',
+  horrors: 'mdi-skull',
 };
 
 const matchFirst = (value: string, patterns: ReadonlyArray<[RegExp, string]>): string | null => {
@@ -109,7 +250,7 @@ export const icon = {
   },
 
   player: (): string => {
-    return require('../assets/space/player-ship.svg') as string;
+    return require('../assets/wasteland/player-pin.svg') as string;
   },
 
   sighting: (name: string): string => {
@@ -163,17 +304,24 @@ export const icon = {
   },
 
   asset: (name: string, isCustom = false): string => {
-    if (isCustom || /custom/i.test(name)) {
+    const norm = normalizeForMatch(name.trim());
+    for (const [prefix, iconName] of Object.entries(WASTEFORGED_ASSET_ICONS)) {
+      if (norm.startsWith(prefix) || norm.includes(prefix)) {
+        return iconName;
+      }
+    }
+    const localIcon = ASSET_LOCAL_ICONS[norm] || ASSET_LOCAL_ICONS[name.trim().toLowerCase()];
+    if (localIcon) {
+      return localIcon;
+    }
+    if (isCustom || /custom|personalizad/i.test(name)) {
       return 'mdi-crosshairs-question';
     }
-    const fallback = ASSET_FALLBACK_ICONS[name.trim().toLowerCase()];
-    if (fallback) {
-      return fallback;
-    }
-    return `img:${baseUrl}asset-${name.toLowerCase().replace(/ /gi, '-')}.svg`;
+    return 'mdi-card-bulleted-outline';
   },
 
   truth: (name: string): string => {
-    return `img:${baseUrl}setting-truth-${name.toLowerCase().replace(/ /gi, '-')}.svg`;
+    const norm = normalizeForMatch(name.trim());
+    return TRUTH_ICONS[norm] || 'mdi-book-open-variant';
   },
 };

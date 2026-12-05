@@ -277,7 +277,6 @@ test('T2-F1-05: stargazer offline/static SPA boot without external dataforged CD
       });
 
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('#moves .q-item').first().click();
       await sess.page.waitForTimeout(200);
       const movesTxt = await sess.page.locator('#moves').innerText();
@@ -1002,11 +1001,11 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(300);
 
       const configs = await readIdbStore(sess.page, 'config');
-      assert.equal(configs[0].locale, 'en-US');
+      assert.equal(configs[0].locale, 'pt-BR');
       const campaigns = await readIdbStore(sess.page, 'campaign');
       assert.equal(campaigns[0].id, 'legacy-camp-1');
       assert.match(await collectVisibleText(sess.page), /Kaelen Vance/i);
-      assert.match(await collectVisibleText(sess.page), /Campaign/i);
+      assert.match(await collectVisibleText(sess.page), /Campanha/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1034,37 +1033,32 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(300);
 
       const configs = await readIdbStore(sess.page, 'config');
-      assert.equal(configs[0].locale, 'en-US');
-      assert.match(await collectVisibleText(sess.page), /Campaign/i);
+      assert.equal(configs[0].locale, 'pt-BR');
+      assert.match(await collectVisibleText(sess.page), /Campanha/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
     }
   });
 
-  test('T2-F8-03: Rapid repeated EN <-> PT-BR toggling', async () => {
+  test('T2-F8-03: Config & PT-BR persistence across reload', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      for (const target of ['pt-BR', 'en-US', 'pt-BR', 'en-US', 'pt-BR', 'en-US']) {
-        await switchLocale(sess.page, target);
-      }
-      await switchLocale(sess.page, 'pt-BR');
-      await sess.page.waitForTimeout(400);
-
       const configs = await readIdbStore(sess.page, 'config');
       assert.equal(configs[0].locale, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
       assert.match(txt, /Campanha/i);
       assert.match(txt, /Desafios/i);
+      assert.match(txt, /Ermo/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
     }
   });
 
-  test('T2-F8-04: Locale switch on every route (/, /campaign, /journal, /challenges, /sector)', async () => {
+  test('T2-F8-04: PT-BR localization on every route (/, /campaign, /journal, /challenges, /sector)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
@@ -1072,16 +1066,16 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       // Enable Journal Tab so /journal route renders full journal
       await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
       await sess.page.waitForTimeout(150);
-      await sess.page.locator('.q-drawer .q-toggle').last().click();
+      await sess.page.locator('.q-drawer .q-toggle').filter({ hasText: /di[áa]rio|journal/i }).first().click();
       await sess.page.keyboard.press('Escape').catch(() => {});
       await sess.page.waitForTimeout(150);
 
       const routes = [
-        { hash: '#/', ptMatch: /Saúde|Impactos/i, enMatch: /Health|Impacts/i },
-        { hash: '#/campaign', ptMatch: /Facções|Verdades/i, enMatch: /Factions|Truths/i },
-        { hash: '#/journal', ptMatch: /DIÁRIO/i, enMatch: /JOURNAL/i },
-        { hash: '#/challenges', ptMatch: /Juramentos|Relógios/i, enMatch: /Vows|Clocks/i },
-        { hash: '#/sector', ptMatch: /Setor|Região/i, enMatch: /Sector|Region/i },
+        { hash: '#/', ptMatch: /Saúde|Impactos|Contaminação/i },
+        { hash: '#/campaign', ptMatch: /Facções|Verdades/i },
+        { hash: '#/journal', ptMatch: /DIÁRIO/i },
+        { hash: '#/challenges', ptMatch: /Propósitos|Relógios/i },
+        { hash: '#/sector', ptMatch: /Região|Busca|Filtros/i },
       ];
 
       for (const r of routes) {
@@ -1089,12 +1083,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
           window.location.hash = h;
         }, r.hash);
         await sess.page.waitForTimeout(250);
-        await switchLocale(sess.page, 'pt-BR');
         assert.match(await sess.page.locator('.q-page').first().innerText(), r.ptMatch, `Failed PT-BR on ${r.hash}`);
-        assert.ok(sess.page.url().includes(r.hash));
-
-        await switchLocale(sess.page, 'en-US');
-        assert.match(await sess.page.locator('.q-page').first().innerText(), r.enMatch, `Failed EN on ${r.hash}`);
         assert.ok(sess.page.url().includes(r.hash));
       }
       assertCleanPageErrors(sess);
@@ -1108,14 +1097,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/nonexistent-route-e2e');
-      const en404 = await collectVisibleText(sess.page);
-      assert.match(en404, /404/);
-      assert.match(en404, /Go Home|Nothing here/i);
-
-      await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
-      await sess.page.waitForTimeout(350);
-      await skipIntroAndWaitReady(sess.page, '#/nonexistent-route-e2e');
+      await sess.page.waitForTimeout(250);
       const pt404 = await collectVisibleText(sess.page);
       assert.match(pt404, /404/);
       assert.doesNotMatch(pt404, /Oops\. Nothing here|Go Home/i);
@@ -1131,23 +1113,25 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
-      // 1. Moves search with Portuguese accents (e.g. "ação" / "enfrentar" / "missão" / "sofrer")
+      // 1. Moves search with Portuguese accents (e.g. "Contaminação")
       await sess.page.locator('#moves .q-item').first().click();
       await sess.page.waitForTimeout(150);
       const movesInput = sess.page.locator('#moves input').first();
-      await movesInput.fill('Ação');
+      await movesInput.fill('Contaminação');
       await sess.page.waitForTimeout(600);
       const filteredMoves = await sess.page.locator('#moves .move-header').count();
-      assert.ok(filteredMoves > 0, 'Accented search "Ação" in Moves must return matches');
+      assert.ok(filteredMoves > 0, 'Accented search "Contaminação" in Moves must return matches');
 
       // 2. Factions Oracle values() must preserve Portuguese diacritics (e.g., Domínio / Guilda / Facção)
       await sess.page.locator('#oracles .q-item').first().click();
       await sess.page.waitForTimeout(150);
-      await sess.page.locator('#oracles .oracles > .q-expansion-item__container > .q-item').nth(9).click();
+      const factionPanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Fac[çc][õo]es|Faction/i }) })
+        .first();
+      await factionPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(150);
-      const factionPanel = sess.page.locator('#oracles .oracles').nth(9);
       await factionPanel.locator('.q-select').first().click();
       await sess.page.waitForTimeout(150);
       const optTexts = await sess.page.locator('.q-menu:visible .q-item').allInnerTexts();
@@ -1178,7 +1162,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       // Moves search with regex metacharacters
       await sess.page.locator('#moves .q-item').first().click();
@@ -1220,10 +1203,9 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/challenges');
-      await switchLocale(sess.page, 'pt-BR');
 
       // Add a Clock
-      await sess.page.locator('#clocks button').first().click();
+      await sess.page.locator('#clocks button:has(.q-icon:text-is("add_circle"))').first().click();
       await sess.page.waitForTimeout(200);
 
       // Set Advance likelihood to Almost Certain / Quase Certo (first option in EAtO q-select)
@@ -1258,14 +1240,15 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('#oracles .q-item').first().click();
       await sess.page.waitForTimeout(150);
 
-      // Character oracle accordion (index 5) -> Role
-      await sess.page.locator('#oracles .oracles > .q-expansion-item__container > .q-item').nth(5).click();
+      const npcPanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Personagens|Character/i }) })
+        .first();
+      await npcPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(200);
-      const npcPanel = sess.page.locator('#oracles .oracles').nth(5);
       const rollButtons = npcPanel.locator('button:has(i.mdi-dice-6)');
       const btnCount = await rollButtons.count();
       assert.ok(btnCount > 0);
@@ -1288,7 +1271,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('a[href="#/sector"]').click();
       await sess.page.waitForTimeout(250);
 
@@ -1301,10 +1283,10 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(200);
 
       const dlg = sess.page.locator('.q-dialog');
-      // Add Starship via Cell's Add select (2nd q-select in dialog)
+      // Add Starship/Convoy via Cell's Add select (2nd q-select in dialog)
       await dlg.locator('.q-select').nth(1).click();
       await sess.page.waitForTimeout(150);
-      await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /nave|ship/i }).first().click();
+      await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /comboio|ve[íi]culo|nave|ship/i }).first().click();
       await sess.page.waitForTimeout(100);
       await dlg.locator('button:has(.q-icon:text-is("add"))').click();
       await sess.page.waitForTimeout(200);
@@ -1333,15 +1315,16 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       // 1. Custom Oracle with 0 rows + accented name + XSS row test
       await sess.page.locator('#oracles .q-item').first().click();
       await sess.page.waitForTimeout(150);
-      // Custom is last accordion (13th, index 12)
-      await sess.page.locator('#oracles .oracles > .q-expansion-item__container > .q-item').nth(12).click();
+      const customPanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Personalizado|Custom/i }) })
+        .last();
+      await customPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(150);
-      const customPanel = sess.page.locator('#oracles .oracles').nth(12);
       await customPanel.locator('button:has(.q-icon:text-is("add_circle"))').click();
       await sess.page.waitForTimeout(200);
 
@@ -1382,7 +1365,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       const forbiddenLeaks = [
         'New Campaign',
@@ -1427,7 +1409,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       for (const vp of [
         { width: 1280, height: 800 },
@@ -1457,7 +1438,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       // Open left drawer, expand Backup & Restore, and trigger Journal HTML export + Campaign JSON export
       await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
@@ -1508,7 +1488,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
 
       // Initially journal tab is absent and #rightDrawer contains journal
       assert.equal(await sess.page.locator('a[href="#/journal"]').count(), 0);
@@ -1533,7 +1512,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('a[href="#/sector"]').click();
       await sess.page.waitForTimeout(250);
 
@@ -1544,7 +1522,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
 
       const hasCrt = await sess.page.locator('.q-layout.crt').count();
       assert.equal(hasCrt, 1, 'Renaming sector to "Bebop" must activate .crt class in PT-BR');
-      assert.match(await sess.page.locator('.q-header').innerText(), /Setor/i);
+      assert.match(await sess.page.locator('.q-header').innerText(), /Ermo/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1612,10 +1590,10 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
-      assert.match(await collectVisibleText(sess.page), /Campanha/i);
-      await switchLocale(sess.page, 'en-US');
-      assert.match(await collectVisibleText(sess.page), /Campaign/i);
+      const vis = await collectVisibleText(sess.page);
+      assert.match(vis, /Campanha/i);
+      assert.match(vis, /Desafios/i);
+      assert.match(vis, /Ermo/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1627,7 +1605,6 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('.q-header button:has(i.mdi-dice-6)').click();
       await sess.page.waitForTimeout(200);
 

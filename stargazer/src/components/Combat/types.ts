@@ -17,6 +17,7 @@ export type CombatMoveId = 'enterTheFray' | 'strike' | 'gainGround' | 'clash' | 
 export type SufferMoveId =
   | 'endureHarm'
   | 'endureStress'
+  | 'endureContamination'
   | 'sacrificeResources'
   | 'loseMomentum'
   | 'withstandDamage'
@@ -126,6 +127,10 @@ export interface ICombatAlert {
   /** Optional table that can be rolled from the alert (Pay the Price, Take Decisive Action…). */
   oracle?: OracleKey;
   oracleResult?: IOracleResult;
+  structureTwist?: {
+    narrative: string;
+    weirdness?: string;
+  };
   resolved: boolean;
   resolvedBy?: ILabel;
 }

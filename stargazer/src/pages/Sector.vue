@@ -236,7 +236,8 @@
           <q-btn class="col-shrink" flat dense icon="close" @click="showMapConfig = false" />
         </q-card-section>
 
-        <q-card-section>
+        <q-card-section class="column q-gutter-xs">
+          <q-toggle :label="$t('sector.topoGrid')" v-model="config.data.map.topoGrid" />
           <q-toggle :label="$t('sector.stars')" v-model="config.data.map.starfield" />
           <q-toggle :label="$t('sector.animations')" v-model="config.data.map.animations" />
           <q-toggle :label="$t('sector.showLabels')" v-model="config.data.map.showLabels" />

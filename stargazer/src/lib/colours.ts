@@ -1,14 +1,14 @@
 import { ESectorOpts } from 'src/components/models';
 
 export const colours: { [index: string]: string } = {
-  [ESectorOpts.Stars]: '#6d72a4ff',
-  [ESectorOpts.Planets]: '#7368b0ff',
-  [ESectorOpts.Settlements]: '#9d5a9fff',
-  [ESectorOpts.Ships]: '#ad6398ff',
-  [ESectorOpts.Derelicts]: '#427a99ff',
-  [ESectorOpts.Vaults]: '#427074ff',
-  [ESectorOpts.Creatures]: '#3c8ab5ff',
-  [ESectorOpts.NPCs]: '#9e708fff',
-  [ESectorOpts.Sightings]: '#25827Eff',
-  Passage: '#393B61',
+  [ESectorOpts.Stars]: '#ffd54fff',
+  [ESectorOpts.Planets]: '#8d6e63ff',
+  [ESectorOpts.Settlements]: '#d49b27ff',
+  [ESectorOpts.Ships]: '#ff7043ff',
+  [ESectorOpts.Derelicts]: '#78909cff',
+  [ESectorOpts.Vaults]: '#29b6f6ff',
+  [ESectorOpts.Creatures]: '#8bc34aff',
+  [ESectorOpts.NPCs]: '#a1887fff',
+  [ESectorOpts.Sightings]: '#ab47bcff',
+  Passage: '#3e3227',
 };

@@ -5,12 +5,7 @@
         <q-btn dense flat icon="menu" @click="toggleLeftDrawer" />
 
         <q-toolbar-title class="sf-header text-h6" :class="{ ellipsis: $q.screen.lt.sm }">
-          <template v-if="activeLocale === 'en-US'">
-            IRON JOURNAL <span class="title-pipe">|</span> STARFORGED
-          </template>
-          <template v-else>
-            {{ $t('nav.appTitle') }}
-          </template>
+          WASTEFORGED <span class="title-pipe">|</span> CRÔNICAS DO ERMO
         </q-toolbar-title>
 
         <q-btn v-if="config.data.saving" icon="save" flat dense disable />
@@ -25,22 +20,24 @@
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
 
-        <q-btn-toggle
-          v-if="$q.screen.gt.xs"
-          :model-value="activeLocale"
-          @update:model-value="onLocaleChange"
-          :options="localeToggleOptions"
+        <q-btn
+          v-if="livingTruths.nightPredatorsActive"
           dense
           flat
           no-caps
-          toggle-color="primary"
-          data-testid="locale-switcher"
-          :aria-label="$t('language.label')"
+          size="sm"
+          :icon="campaign.data.nightTime ? 'mdi-weather-night' : 'mdi-weather-sunny'"
+          :color="campaign.data.nightTime ? 'deep-purple-3' : 'amber-4'"
+          :label="campaign.data.nightTime ? 'Noite' : 'Dia'"
+          @click="campaign.data.nightTime = !campaign.data.nightTime"
         >
-          <q-tooltip>{{ $t('language.tooltip') }}</q-tooltip>
-        </q-btn-toggle>
+          <q-tooltip>Indicador Dia / Noite (Verdade 2: Predadores da Escuridão)</q-tooltip>
+        </q-btn>
 
         <template v-if="$q.screen.gt.xs">
+          <q-btn dense flat icon="mdi-sitemap" @click="jumpToRightSection('structures')">
+            <q-tooltip>{{ $t('nav.structuresHeader') }} (Alt+E)</q-tooltip>
+          </q-btn>
           <q-btn dense flat icon="mdi-dice-multiple" @click="jumpToRightSection('oracles')">
             <q-tooltip>{{ $t('nav.oraclesHeader') }} (Alt+O)</q-tooltip>
           </q-btn>
@@ -236,6 +233,8 @@
               </div>
             </div>
 
+            <q-toggle v-model="config.data.crtMode" :label="$t('nav.crtMode')" dense />
+
             <q-btn
               flat
               dense
@@ -313,26 +312,6 @@
           </q-item-section>
         </q-item>
 
-        <q-item>
-          <q-item-section avatar>
-            <q-icon name="translate" />
-          </q-item-section>
-          <q-item-section>
-            <q-item-label>{{ $t('language.label') }}</q-item-label>
-            <q-btn-toggle
-              class="q-mt-xs"
-              :model-value="activeLocale"
-              @update:model-value="onLocaleChange"
-              :options="localeToggleOptions"
-              dense
-              unelevated
-              no-caps
-              toggle-color="primary"
-              data-testid="locale-toggle"
-            />
-          </q-item-section>
-        </q-item>
-
         <q-separator size="lg" />
 
         <q-item clickable v-ripple @click="showAbout = true">
@@ -358,6 +337,16 @@
     >
       <!-- right drawer sticky quick switcher -->
       <div class="right-drawer-nav bg-secondary row items-center justify-around q-pa-xs q-gutter-xs">
+        <q-btn
+          dense
+          flat
+          no-caps
+          size="sm"
+          icon="mdi-sitemap"
+          :label="$t('nav.structuresHeader')"
+          :color="activeRightSection === 'structures' ? 'primary' : 'white'"
+          @click="jumpToRightSection('structures')"
+        />
         <q-btn
           dense
           flat
@@ -403,6 +392,15 @@
 
       <!-- right drawer content -->
       <div class="row">
+        <q-expansion-item v-model="structuresOpen" class="col-12" id="structures">
+          <template v-slot:header>
+            <div class="text-h4 sf-header col-grow">{{ $t('nav.structuresHeader') }}</div>
+          </template>
+          <wasteforged-structures class="q-pl-sm q-pr-sm" />
+        </q-expansion-item>
+      </div>
+
+      <div class="row">
         <q-expansion-item v-model="oraclesOpen" class="col-12" id="oracles">
           <template v-slot:header>
             <div class="text-h4 sf-header col-grow">{{ $t('nav.oraclesHeader') }}</div>
@@ -433,6 +431,9 @@
       <journal v-if="!config.data.journalTab" />
 
       <q-fab color="primary" icon="keyboard_arrow_left" direction="left" class="journal-to-top">
+        <q-fab-action color="primary" @click="jumpToRightSection('structures')" icon="mdi-sitemap">
+          <q-tooltip>{{ $t('nav.structuresHeader') }}</q-tooltip>
+        </q-fab-action>
         <q-fab-action color="primary" @click="jumpToRightSection('oracles')" icon="mdi-dice-multiple">
           <q-tooltip>{{ $t('nav.scrollToOracles') }}</q-tooltip>
         </q-fab-action>
@@ -571,8 +572,12 @@
 
         <q-card-section class="about-text text-justify">
           <div class="q-my-sm">
+            <b>Wasteforged — Crônicas do Ermo</b> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+          </div>
+
+          <div class="q-my-sm">
             {{ $t('nav.aboutCopyrightSf') }}
-            <a href="https://www.ironswornrpg.com">Shawn Tomkin</a>
+            <a href="https://www.ironswornrpg.com" target="_blank" rel="noopener noreferrer">Shawn Tomkin</a>
           </div>
 
           <div class="q-my-sm">
@@ -649,8 +654,7 @@
 import { ref, defineComponent, computed, nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
-import { AppLocale, ERegion, IThemeConfig, isAppLocale } from 'src/components/models';
-import { setLocale } from 'src/lib/locale';
+import { ERegion, IThemeConfig } from 'src/components/models';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
 import {
   activeRightSection,
@@ -667,17 +671,20 @@ import { useAssets } from 'src/store/assets';
 import { useQuasar, scroll } from 'quasar';
 
 import Oracles from 'src/components/Oracles/Oracles.vue';
+import WasteforgedStructures from 'src/components/Oracles/WasteforgedStructures.vue';
 import Moves from 'src/components/Moves/Moves.vue';
 import Roller from 'src/components/Widgets/Roller.vue';
 import Journal from 'src/components/Journal/Journal.vue';
 import ReferenceDictionary from 'src/components/Reference/ReferenceDictionary.vue';
 import QuickSearchModal from 'src/components/Widgets/QuickSearchModal.vue';
 import { useOracles } from 'src/store/oracles';
+import { evaluateLivingTruths } from 'src/lib/livingTruths';
 
 export default defineComponent({
-  components: { Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal },
+  components: { WasteforgedStructures, Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal },
   setup() {
     const leftDrawerOpen = ref(false);
+    const structuresOpen = ref(true);
     const oraclesOpen = ref(false);
     const movesOpen = ref(false);
     const referenceOpen = ref(false);
@@ -759,7 +766,10 @@ export default defineComponent({
       }
 
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
-        if (lower === 'o') {
+        if (lower === 'e') {
+          e.preventDefault();
+          jumpToRightSection('structures');
+        } else if (lower === 'o') {
           e.preventDefault();
           jumpToRightSection('oracles');
         } else if (lower === 'm') {
@@ -782,26 +792,13 @@ export default defineComponent({
       window.removeEventListener('keydown', onKeyDown);
     });
     const crt = computed((): boolean => {
-      return /bebop/i.test(campaign.data.sectors[config.data.sector].name);
+      const sectorName = campaign.data.sectors[config.data.sector]?.name || '';
+      return Boolean(config.data.crtMode) || /bebop|vault|pip/i.test(sectorName);
     });
 
+    const livingTruths = computed(() => evaluateLivingTruths(campaign.data));
+
     const { t } = useI18n();
-    const localeToggleOptions = computed((): Array<{ label: string; value: AppLocale }> => [
-      { label: t('language.shortEn'), value: 'en-US' },
-      { label: t('language.shortPt'), value: 'pt-BR' },
-    ]);
-    const localeMenuOptions = computed((): Array<{ label: string; value: AppLocale }> => [
-      { label: t('language.enUS'), value: 'en-US' },
-      { label: t('language.ptBR'), value: 'pt-BR' },
-    ]);
-    const activeLocale = computed<AppLocale>(() =>
-      isAppLocale(config.data.locale) ? config.data.locale : 'en-US'
-    );
-    const onLocaleChange = (val: unknown): void => {
-      if (isAppLocale(val)) {
-        setLocale(val);
-      }
-    };
     const formatCampaignIndexName = (name?: string): string => {
       if (!name) return t('nav.unnamedCampaign');
       const prefix = t('campaign.defaults.newCampaignPrefix');
@@ -821,6 +818,7 @@ export default defineComponent({
 
     watch(rightSectionTrigger, () => {
       const sec = activeRightSection.value;
+      if (sec === 'structures') structuresOpen.value = true;
       if (sec === 'oracles') oraclesOpen.value = true;
       if (sec === 'moves') movesOpen.value = true;
       if (sec === 'reference') referenceOpen.value = true;
@@ -830,14 +828,15 @@ export default defineComponent({
     });
 
     const themePresetOptions = computed(() => [
-      { label: t('nav.themePresets.nord'), value: 'nord' },
-      { label: t('nav.themePresets.amber'), value: 'amber' },
-      { label: t('nav.themePresets.emerald'), value: 'emerald' },
-      { label: t('nav.themePresets.highContrast'), value: 'highContrast' },
+      { label: t('nav.themePresets.rustAmber'), value: 'rustAmber' },
+      { label: t('nav.themePresets.pipPhosphor'), value: 'pipPhosphor' },
+      { label: t('nav.themePresets.uvQuarantine'), value: 'uvQuarantine' },
+      { label: t('nav.themePresets.chippedEarth'), value: 'chippedEarth' },
+      { label: t('nav.themePresets.ashContrast'), value: 'ashContrast' },
       { label: t('nav.themePresets.custom'), value: 'custom' },
     ]);
 
-    const themeColorFields: Array<{ key: keyof Omit<IThemeConfig, 'preset'>; labelKey: string }> = [
+    const themeColorFields: Array<{ key: keyof Omit<IThemeConfig, 'preset' | 'hazard'>; labelKey: string }> = [
       { key: 'primary', labelKey: 'nav.themePrimary' },
       { key: 'secondary', labelKey: 'nav.themeSecondary' },
       { key: 'dark', labelKey: 'nav.themeDark' },
@@ -852,7 +851,7 @@ export default defineComponent({
       }
     };
 
-    const updateThemeColor = (key: keyof Omit<IThemeConfig, 'preset'>, value: string) => {
+    const updateThemeColor = (key: keyof Omit<IThemeConfig, 'preset' | 'hazard'>, value: string) => {
       if (!config.data.theme) config.data.theme = defaultTheme();
       config.data.theme[key] = value;
       config.data.theme.preset = 'custom';
@@ -894,6 +893,7 @@ export default defineComponent({
 
       rightDrawerOpen,
       activeRightSection,
+      structuresOpen,
       oraclesOpen,
       movesOpen,
       referenceOpen,
@@ -931,11 +931,8 @@ export default defineComponent({
       showAbout,
       btnSize,
       crt,
+      livingTruths,
       scrollTo,
-      localeToggleOptions,
-      localeMenuOptions,
-      activeLocale,
-      onLocaleChange,
       formatCampaignIndexName,
       themePresetOptions,
       themeColorFields,

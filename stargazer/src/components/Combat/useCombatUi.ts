@@ -16,6 +16,13 @@ import { Difficulty, NewProgressTrack, recalculateMomentumLimits } from 'src/lib
 import { d, moveRoll, updateResults } from 'src/lib/roll';
 import * as oracle from 'src/lib/oracles';
 import {
+  CONTAMINATION_TICKS,
+  NewContaminationTrack,
+  addContaminationTicks,
+} from 'src/lib/wasteforgedHelpers';
+import { evaluateLivingTruths } from 'src/lib/livingTruths';
+import { runStructure } from 'src/lib/structures';
+import {
   buildCombatOutcome,
   buildDecisiveOutcome,
   buildDecisiveTableFollowUp,
@@ -1025,6 +1032,89 @@ export function useCombatUi() {
     writeJournal(`<div class="note oracle"><b>[d100 (${num}): ${res.result}]</b>&nbsp;</div>`);
   };
 
+  const triggerContaminationSuffer = (rank: 1 | 2 | 3 | 4 | 5, protectedSteps = 0): void => {
+    const char = campaign.data.character;
+    if (!char.contamination) char.contamination = NewContaminationTrack();
+    char.contamination.difficulty = rank;
+    char.contamination.protectedSteps = protectedSteps as 0 | 2 | 3;
+
+    const effRank =
+      protectedSteps > 0 ? (rank === 5 ? Math.max(1, rank - protectedSteps) : Math.max(0, rank - protectedSteps)) : rank;
+    const ticks = effRank === 0 ? 0 : CONTAMINATION_TICKS[effRank] || 1;
+    const res = addContaminationTicks(char, ticks);
+
+    if (activeSufferAlert.value) {
+      activeSufferAlert.value.resolved = true;
+      activeSufferAlert.value.resolvedBy = { key: 'combat.moveTitles.endureContamination' };
+    }
+
+    const notes: INote[] = [];
+    if (ticks === 0) {
+      notes.push({
+        label: { key: 'combat.suffer.acceptedNoRollNote' },
+        tone: 'positive',
+        icon: 'mdi-shield-check',
+      });
+    }
+
+    const alerts: ICombatAlert[] = [];
+    if (res.cellularCollapseTriggered) {
+      alerts.push({
+        id: uid(),
+        type: 'warning',
+        message: { key: 'combat.alerts.suffer', params: { n: 5 } },
+        resolved: false,
+      });
+    }
+
+    preOutcomeSnapshot.value = captureSnapshot();
+    pushEntry({
+      id: uid(),
+      kind: 'suffer',
+      moveId: 'endureContamination',
+      createdAt: Date.now(),
+      adds: ticks,
+      targetName: `${t(`tracks.difficulty.${rank}`)} (+${ticks}m${res.overflowCount > 0 ? `, +${res.overflowCount}X` : ''})`,
+      burnt: false,
+      costEffects: [],
+      autoEffects: [],
+      choices: [],
+      alerts,
+      notes,
+    });
+
+    writeJournal(
+      `<div class="note roll"><b>[${t('combat.moveTitles.endureContamination')} (${t(`tracks.difficulty.${rank}`)}): +${ticks} marca(s)${
+        res.overflowCount > 0 ? `, +${res.overflowCount} Bloqueio(s) X` : ''
+      }]</b>&nbsp;</div>`
+    );
+  };
+
+  const triggerPayThePriceTwist = (alertId: string): void => {
+    const entry = currentEntry.value;
+    if (!entry) return;
+    const alert = entry.alerts.find((a) => a.id === alertId);
+    if (!alert) return;
+
+    const livingTruths = evaluateLivingTruths(campaign.data);
+    const res = runStructure('estruturas/exploracao/reviravolta-pagar-o-preco', { livingTruths });
+    if (!res) return;
+
+    const weirdnessTxt =
+      res.weirdness?.triggered && res.weirdness.text ? `☢ BIZARRICE (d10: ${res.weirdness.roll}): ${res.weirdness.text}` : undefined;
+    alert.structureTwist = {
+      narrative: res.narrative,
+      weirdness: weirdnessTxt,
+    };
+    alert.resolved = true;
+
+    writeJournal(
+      `<div class="note oracle"><b>[⚡ Reviravolta — Pagar o Preço]</b> ${res.narrative}${
+        weirdnessTxt ? `<br/><i>${weirdnessTxt}</i>` : ''
+      }</div>`
+    );
+  };
+
   const burnMomentum = (): void => {
     const entry = currentEntry.value;
     if (!entry || !entry.roll || !burnPreview.value) return;
@@ -1127,6 +1217,8 @@ export function useCombatUi() {
     adjustAssetTrack,
     rollCombatMove,
     triggerSufferMove,
+    triggerContaminationSuffer,
+    triggerPayThePriceTwist,
     triggerThresholdMove,
     markVehicleCursed,
     takeDecisiveAction,

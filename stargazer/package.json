@@ -1,8 +1,8 @@
 {
-  "name": "stargazer",
-  "version": "1.1.0",
-  "description": "An app for journaling solo Ironsworn: Starforged campaigns",
-  "productName": "Stargazer",
+  "name": "wasteforged",
+  "version": "1.0.0",
+  "description": "Aplicativo web solo/coop para campanhas de Wasteforged (pós-apocalipse sobre Ironsworn: Starforged)",
+  "productName": "Wasteforged — Crônicas do Ermo",
   "author": "Nick Boughton <nicholasboughton@gmail.com>",
   "private": true,
   "scripts": {

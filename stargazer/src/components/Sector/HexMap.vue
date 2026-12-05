@@ -189,6 +189,7 @@ export default defineComponent({
     const fullRender = () => {
       if (!map) return;
       renderMap();
+      renderTopoGrid();
       renderStarfield();
       renderFills();
       renderIcons();
@@ -284,6 +285,38 @@ export default defineComponent({
 
       // Move the ship icon to the front just in case
       map.find('.ship').forEach((s) => s.front());
+    };
+
+    const renderTopoGrid = () => {
+      if (!map) return;
+      map.find('.topo-grid').forEach((i) => i.remove());
+      if (config.data.map.topoGrid === false) return;
+
+      const topo = SVG().group().addClass('topo-grid');
+      const w = config.data.map.width;
+      const hVal = config.data.map.height;
+      const cx = w / 2;
+      const cy = hVal / 2;
+
+      // Retícula radar / coordenadas topográficas sutis
+      [0.22, 0.44, 0.68].forEach((scale) => {
+        SVG()
+          .circle(Math.min(w, hVal) * scale)
+          .center(cx, cy)
+          .fill('none')
+          .stroke({ color: '#e69f38', width: 0.75, opacity: 0.14, dasharray: '4,6' })
+          .addTo(topo);
+      });
+      SVG()
+        .line(0, cy, w, cy)
+        .stroke({ color: '#e69f38', width: 0.6, opacity: 0.12 })
+        .addTo(topo);
+      SVG()
+        .line(cx, 0, cx, hVal)
+        .stroke({ color: '#e69f38', width: 0.6, opacity: 0.12 })
+        .addTo(topo);
+
+      topo.addTo(map).back();
     };
 
     const renderStarfield = () => {
@@ -508,7 +541,10 @@ export default defineComponent({
     /* RENDER TRIGGERS */
     watch(
       () => config.data.map,
-      () => renderStarfield(),
+      () => {
+        renderTopoGrid();
+        renderStarfield();
+      },
       { deep: true }
     );
 

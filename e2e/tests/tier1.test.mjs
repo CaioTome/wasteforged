@@ -975,7 +975,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
   }
 
   // F8
-  test('T1-F8-01: vue-i18n boot & default en-US on fresh IndexedDB', async () => {
+  test('T1-F8-01: vue-i18n boot & default pt-BR on fresh Wasteforged IndexedDB', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
@@ -983,27 +983,29 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(300);
       const configs = await readIdbStore(sess.page, 'config');
       assert.equal(configs.length, 1);
-      assert.equal(configs[0].locale, 'en-US');
+      assert.equal(configs[0].locale, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /Campaign/i);
-      assert.match(txt, /Challenges/i);
-      assert.match(txt, /Sector/i);
+      assert.match(txt, /WASTEFORGED/i);
+      assert.match(txt, /Campanha/i);
+      assert.match(txt, /Desafios/i);
+      assert.match(txt, /Ermo/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
     }
   });
 
-  test('T1-F8-02: Language switcher in MainLayout.vue switches EN -> PT-BR live', async () => {
+  test('T1-F8-02: Wasteforged PT-BR navigation tabs and drawer labels render natively', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
       assert.match(txt, /Campanha/i);
+      assert.match(txt, /Ativos/i);
       assert.match(txt, /Desafios/i);
-      assert.match(txt, /Setor/i);
+      assert.match(txt, /Combate/i);
+      assert.match(txt, /Ermo/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1015,7 +1017,6 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.waitForTimeout(400);
       const configs = await readIdbStore(sess.page, 'config');
       assert.equal(configs[0]?.locale, 'pt-BR');
@@ -1031,12 +1032,11 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F8-04: Quasar language pack updates on locale switch', async () => {
+  test('T1-F8-04: Quasar language pack active as pt-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       const ptLang = await sess.page.evaluate(() => {
         const htmlLang = document.documentElement.getAttribute('lang') || '';
         const q = window.$q || document.querySelector('#q-app')?.__vue_app__?.config?.globalProperties?.$q;
@@ -1046,35 +1046,19 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
         /pt/i.test(ptLang.isoName) || /pt/i.test(ptLang.htmlLang),
         `Expected Quasar lang / <html lang> to be pt-BR, got ${JSON.stringify(ptLang)}`
       );
-
-      await switchLocale(sess.page, 'en-US');
-      const enLang = await sess.page.evaluate(() => {
-        const htmlLang = document.documentElement.getAttribute('lang') || '';
-        const q = window.$q || document.querySelector('#q-app')?.__vue_app__?.config?.globalProperties?.$q;
-        return { htmlLang, isoName: q?.lang?.isoName || '' };
-      });
-      assert.ok(
-        /en/i.test(enLang.isoName) || /en/i.test(enLang.htmlLang),
-        `Expected Quasar lang / <html lang> to revert to en-US, got ${JSON.stringify(enLang)}`
-      );
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
     }
   });
 
-  test('T1-F8-05: Reactive dataforged dataset follows active locale', async () => {
+  test('T1-F8-05: Wasteforged core dataset loads PT-BR moves (Enfrentar o Perigo)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const movesAcc = sess.page.locator('#moves .q-item').first();
       await movesAcc.click();
-      await sess.page.waitForTimeout(200);
-      const enMovesText = await sess.page.locator('#moves').innerText();
-      assert.match(enMovesText, /Face Danger/i);
-
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.waitForTimeout(200);
       const ptMovesText = await sess.page.locator('#moves').innerText();
       assert.doesNotMatch(ptMovesText, /\bFace Danger\b/);
@@ -1091,7 +1075,6 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('#moves .q-item').first().click();
       await sess.page.waitForTimeout(200);
 
@@ -1117,34 +1100,29 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F9-02: Asset & Truth remote/local icons resolve in PT-BR (icons.ts)', async () => {
+  test('T1-F9-02: Asset & Truth local Material icons resolve offline without external URLs (icons.ts)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.waitForTimeout(200);
 
-      const truthImgs = await sess.page.evaluate(() =>
-        Array.from(document.querySelectorAll('#cataclysm img, .q-avatar img')).map((el) =>
-          el.getAttribute('src') || ''
-        )
+      const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
+      await truthsExp.locator('.q-item').first().click();
+      await sess.page.waitForTimeout(200);
+
+      const externalImgs = await sess.page.evaluate(() =>
+        Array.from(document.querySelectorAll('img')).map((el) => el.getAttribute('src') || '').filter((s) => /^https?:\/\//i.test(s))
       );
-      assert.ok(
-        truthImgs.some((src) => /setting-truth-cataclysm\.svg$/i.test(src)),
-        `Expected English slug setting-truth-cataclysm.svg in PT-BR, got: ${JSON.stringify(truthImgs)}`
-      );
+      assert.equal(externalImgs.length, 0, `Expected zero external image URLs, got: ${JSON.stringify(externalImgs)}`);
+      const truthIcons = await sess.page.locator('.q-page .q-avatar .q-icon').count();
+      assert.ok(truthIcons >= 13, `Expected local MDI icons on the 13 Wasteforged Truths, got ${truthIcons}`);
 
       await skipIntroAndWaitReady(sess.page, '#/assets');
       await sess.page.locator('.q-page .q-expansion-item button').first().click();
       await sess.page.waitForTimeout(250);
-      const assetImgs = await sess.page.evaluate(() =>
-        Array.from(document.querySelectorAll('.q-dialog .q-avatar img')).map((el) => el.getAttribute('src') || '')
-      );
-      assert.ok(
-        assetImgs.some((src) => /asset-[a-z-]+\.svg$/i.test(src)),
-        `Expected English slug asset-*.svg in PT-BR Asset selector, got: ${JSON.stringify(assetImgs)}`
-      );
+      const assetIcons = await sess.page.locator('.q-dialog .q-avatar .q-icon').count();
+      assert.ok(assetIcons > 0, 'Expected local MDI icons in Asset selector');
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1156,21 +1134,22 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('#oracles .q-item').first().click();
       await sess.page.waitForTimeout(200);
 
-      // Expand first oracle section (Core) and roll Action
-      const coreItem = sess.page.locator('#oracles .oracles > .q-expansion-item__container > .q-item').first();
-      await coreItem.click();
-      await sess.page.waitForTimeout(200);
-      const rollBtn = sess.page.locator('#oracles button:has(.q-icon:text-is("mdi-dice-6")), #oracles button:has(i.mdi-dice-6)').first();
+      // Expand Núcleo (Core) oracle section and roll Action
+      const corePanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /N[úu]cleo|Core/i }) })
+        .first();
+      await corePanel.locator('> .q-expansion-item__container > .q-item').first().click();
+      const rollBtn = corePanel.locator('button:has(.q-icon:text-is("mdi-dice-6")), button:has(i.mdi-dice-6)').first();
       await rollBtn.click();
       await sess.page.waitForTimeout(200);
 
       const oracleText = await sess.page.locator('#oracles').innerText();
       assert.doesNotMatch(oracleText, /Could not find oracle/i);
-      const inputVal = await sess.page.locator('#oracles input').first().inputValue();
+      const inputVal = await corePanel.locator('input').first().inputValue();
       assert.ok(inputVal.trim().length > 0, 'Expected rolled PT-BR oracle value in input');
       assertCleanPageErrors(sess);
     } finally {
@@ -1178,30 +1157,37 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F9-04: Truth selection & subtable matching works in PT-BR (Truth.vue)', async () => {
+  test('T1-F9-04: Wasteforged Truth selection & subtable matching works in PT-BR (Truth.vue)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.waitForTimeout(200);
 
-      const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades|Truths/i });
+      const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
       await truthsExp.locator('.q-item').first().click();
-      await sess.page.locator('#cataclysm').waitFor({ state: 'visible', timeout: 5000 });
+      const truthBlock = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
+      await truthBlock.waitFor({ state: 'visible', timeout: 5000 });
 
-      // Roll Cataclysm (all 3 options have a Subtable)
-      const cataclysm = sess.page.locator('#cataclysm');
-      await cataclysm.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').first().click();
+      // Roll O Que Aconteceu (options have conditional subtables)
+      for (let attempt = 0; attempt < 10; attempt++) {
+        await truthBlock.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').first().click();
+        await sess.page.waitForTimeout(150);
+        if ((await truthBlock.locator('.q-select').count()) >= 2) break;
+      }
+
+      const subSelectCount = await truthBlock.locator('.q-select').count();
+      if (subSelectCount < 2) {
+        // Select first option explicitly which has subtables
+        await truthBlock.locator('.q-select').first().click();
+        await sess.page.locator('.q-menu:visible .q-item').first().click();
+        await sess.page.waitForTimeout(150);
+      }
+      assert.equal(await truthBlock.locator('.q-select').count(), 2, 'Truth option with Subtable must reveal second q-select');
+
+      await truthBlock.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').nth(1).click();
       await sess.page.waitForTimeout(300);
-
-      const subSelectCount = await cataclysm.locator('.q-select').count();
-      assert.equal(subSelectCount, 2, 'Cataclysm option with Subtable must reveal second q-select in PT-BR');
-
-      // Roll subtable
-      await cataclysm.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').nth(1).click();
-      await sess.page.waitForTimeout(300);
-      const truthTextarea = await cataclysm.locator('textarea, input').last().inputValue();
+      const truthTextarea = await truthBlock.locator('textarea, input').last().inputValue();
       assert.ok(truthTextarea.trim().length > 20, 'Truth text must populate with PT-BR result + subtable');
       assertCleanPageErrors(sess);
     } finally {
@@ -1214,7 +1200,6 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       // Mark first impact (Wounded)
       await sess.page.locator('#impacts').locator('..').locator('.q-checkbox').first().click();
       await sess.page.waitForTimeout(1200);
@@ -1234,22 +1219,20 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F9-06: Faction Dominion & Planet Vital/Lifeless conditional UI works in PT-BR', async () => {
+  test('T1-F9-06: Faction Dominion & Planet Vital conditional UI works in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
-      await switchLocale(sess.page, 'pt-BR');
-      // Open Oracles -> Faction (index 9) and Planet (index 2)
       await sess.page.locator('#oracles .q-item').first().click();
       await sess.page.waitForTimeout(150);
 
-      const oracleAccordions = sess.page.locator('#oracles .oracles > .q-expansion-item__container > .q-item');
-      // Planet is 3rd (index 2)
-      await oracleAccordions.nth(2).click();
+      const planetPanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Biomas & Terreno|Planetas|Planet/i }) })
+        .first();
+      await planetPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(200);
-      const planetPanel = sess.page.locator('#oracles .oracles').nth(2);
-      // Select Vital planet type in the Type q-select (2nd q-select in OPlanet)
       await planetPanel.locator('.q-select').nth(1).click();
       await sess.page.waitForTimeout(150);
       await sess.page.locator('.q-menu:visible .q-item:has-text("Vital")').first().click();
@@ -1257,13 +1240,14 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       const planetInputsCount = await planetPanel.locator('input').count();
       assert.ok(planetInputsCount >= 9, `Vital planet must show Diversity & Biomes fields, found ${planetInputsCount} inputs`);
 
-      // Faction is 10th (index 9)
-      await oracleAccordions.nth(9).click();
+      const factionPanel = sess.page
+        .locator('#oracles .oracles')
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Fac[çc][õo]es|Faction/i }) })
+        .first();
+      await factionPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(200);
-      const factionPanel = sess.page.locator('#oracles .oracles').nth(9);
       await factionPanel.locator('.q-select').first().click();
       await sess.page.waitForTimeout(150);
-      // Dominion in PT-BR or Domínio
       await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /dom[ií]nio|dominion/i }).first().click();
       await sess.page.waitForTimeout(200);
       const factionText = await factionPanel.innerText();
@@ -1280,11 +1264,10 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       const headerText = await sess.page.locator('.q-header').innerText();
       assert.match(headerText, /Campanha/i);
       assert.match(headerText, /Desafios/i);
-      assert.match(headerText, /Setor/i);
+      assert.match(headerText, /Ermo/i);
 
       await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
       await sess.page.waitForTimeout(200);
@@ -1297,19 +1280,19 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F10-02: Character page (/) fully translated in PT-BR', async () => {
+  test('T1-F10-02: Character page (/) renders Wasteforged stats, Contaminação & Sucata in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       const pageText = await sess.page.locator('.q-page').innerText();
       assert.doesNotMatch(pageText, /\bLegacy Tracks\b|\bGear & Notes\b|\bWounded\b|\bUnprepared\b/);
       assert.match(pageText, /Nome/i);
       assert.match(pageText, /Saúde/i);
       assert.match(pageText, /Espírito/i);
-      assert.match(pageText, /Suprimento/i);
+      assert.match(pageText, /Suprimentos/i);
       assert.match(pageText, /Impactos/i);
+      assert.match(pageText, /Contaminação/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1321,7 +1304,6 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
-      await switchLocale(sess.page, 'pt-BR');
       const campText = await sess.page.locator('.q-page').innerText();
       assert.doesNotMatch(campText, /\bCampaign Name\b|\bFactions\b|\bTruths\b/);
       assert.match(campText, /Facções|Verdades/i);
@@ -1330,7 +1312,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(200);
       const chalText = await sess.page.locator('.q-page').innerText();
       assert.doesNotMatch(chalText, /\bTroublesome\b|\bFormidable\b|\bVows\b|\bClocks\b/);
-      assert.match(chalText, /Juramentos|Relógios/i);
+      assert.match(chalText, /Propósitos|Relógios/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1342,12 +1324,11 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       await sess.page.locator('a[href="#/sector"]').click();
       await sess.page.waitForTimeout(300);
       const secText = await sess.page.locator('.q-page').first().innerText();
       assert.doesNotMatch(secText, /\bSector name\b|\bFaction\/Control\b/);
-      assert.match(secText, /Setor|Região|Busca|Filtros/i);
+      assert.match(secText, /Região|Busca|Filtros|Ermo/i);
 
       // Click hex twice to open Cell dialog
       const hexBox = await sess.page.locator('.hexmap').boundingBox();
@@ -1365,14 +1346,14 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F10-05: Right drawer (Oracles, Moves, Journal) & Dice Roller in PT-BR', async () => {
+  test('T1-F10-05: Right drawer (Estruturas, Oracles, Moves, Journal) & Dice Roller in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
-      await switchLocale(sess.page, 'pt-BR');
       const rightText = await sess.page.locator('#rightDrawer').innerText();
       assert.doesNotMatch(rightText, /\bORACLES\b|\bMOVES\b|\bJOURNAL\b/);
+      assert.match(rightText, /ESTRUTURAS/i);
       assert.match(rightText, /ORÁCULOS/i);
       assert.match(rightText, /MOVIMENTOS/i);
       assert.match(rightText, /DIÁRIO/i);

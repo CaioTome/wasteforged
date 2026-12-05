@@ -3,7 +3,7 @@ import { applyRuntimeLocale } from 'src/i18n';
 import { useConfig } from 'src/store/config';
 
 export function setLocale(locale: AppLocale): void {
-  const nextLocale: AppLocale = isAppLocale(locale) ? locale : 'en-US';
+  const nextLocale: AppLocale = isAppLocale(locale) ? locale : 'pt-BR';
   const config = useConfig();
   if (config.data.locale !== nextLocale) {
     config.data.locale = nextLocale;

@@ -61,6 +61,15 @@ textarea {
 // declare a class which applies it
 .sf-header {
   font-family: 'Teko';
+  letter-spacing: 0.04em;
+}
+
+.wf-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+.wf-tactical-card {
+  border-left: 3px solid var(--q-primary);
 }
 
 html {
@@ -74,9 +83,10 @@ body {
 }
 
 :root {
-  --sf-card-bg: #3b4252;
-  --sf-text-color: #eceff4;
-  --sf-dark-bg: #2e3440;
+  --sf-card-bg: #241e19;
+  --sf-text-color: #f2eadf;
+  --sf-dark-bg: #181411;
+  --wf-hazard-color: #8bc34a;
 }
 
 body.body--dark {

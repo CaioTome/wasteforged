@@ -14,8 +14,8 @@ const quasarLangs: Record<AppLocale, QuasarLanguage> = {
 
 export const i18n = createI18n<[MessageSchema], AppLocale, false>({
   legacy: false,
-  locale: 'en-US',
-  fallbackLocale: 'en-US',
+  locale: 'pt-BR',
+  fallbackLocale: 'pt-BR',
   globalInjection: true,
   messages: {
     'en-US': enUS,

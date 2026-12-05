@@ -1,14 +1,14 @@
 import { IConfig, ICampaign, ISGAsset, ICustomOracle } from 'components/models';
 import Dexie from 'dexie';
 
-export class StargazerDB extends Dexie {
+export class WasteforgedDB extends Dexie {
   config: Dexie.Table<IConfig, number>;
   campaign: Dexie.Table<ICampaign, string>;
   assets: Dexie.Table<ISGAsset, string>;
   oracles: Dexie.Table<ICustomOracle, string>;
 
   constructor() {
-    super('StargazerDB');
+    super('WasteforgedDB');
 
     this.version(2).stores({
       config: '&id',
@@ -24,4 +24,4 @@ export class StargazerDB extends Dexie {
   }
 }
 
-export const db = new StargazerDB();
+export const db = new WasteforgedDB();

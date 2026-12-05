@@ -1,10 +1,10 @@
 import { ref } from 'vue';
 
-export type RightDrawerSection = 'oracles' | 'moves' | 'reference' | 'journal';
+export type RightDrawerSection = 'structures' | 'oracles' | 'moves' | 'reference' | 'journal';
 
 export const showRoller = ref(false);
 export const rightDrawerOpen = ref(false);
-export const activeRightSection = ref<RightDrawerSection>('oracles');
+export const activeRightSection = ref<RightDrawerSection>('structures');
 export const rightSectionTrigger = ref(0);
 
 export const openRightDrawer = (section?: RightDrawerSection): void => {

@@ -10,8 +10,17 @@
     <q-card class="column card-bg">
       <q-card-section class="row items-center justify-between q-pa-sm text-h6" v-if="d100Res > 0">
         <div class="col-shrink"><q-icon :name="`img:${icon.d10()}`" /><q-icon :name="`img:${icon.d10()}`" /></div>
-        <div class="col-grow text-center">{{ d100Res }}</div>
-        <q-btn class="col-shrink" dense flat icon="mdi-backspace-outline" @click="d100Res = 0" :size="btnSize" />
+        <div class="col-grow text-center">
+          {{ d100Res }}
+          <q-badge v-if="weirdnessRollRes" :color="weirdnessRollRes.triggered ? 'light-green-7' : 'secondary'" class="q-ml-xs">
+            ☢ {{ weirdnessRollRes.dice }}: {{ weirdnessRollRes.roll }}
+          </q-badge>
+        </div>
+        <q-btn class="col-shrink" dense flat icon="mdi-backspace-outline" @click="d100Res = 0; weirdnessRollRes = null" :size="btnSize" />
+      </q-card-section>
+
+      <q-card-section v-if="weirdnessRollRes?.triggered && weirdnessRollRes.text" class="q-px-sm q-pt-none q-pb-xs text-caption text-light-green-4">
+        <b>☢ BIZARRICE:</b> {{ weirdnessRollRes.text }}
       </q-card-section>
 
       <q-card-section class="row items-center justify-between q-pa-sm text-h6" v-if="d6Res > 0">
@@ -117,11 +126,23 @@
             <q-tooltip>{{ $t('roller.rollD6') }}</q-tooltip>
           </q-btn>
 
-          <q-btn class="col-shrink" dense flat @click="d100" :size="btnSize">
-            <q-icon :name="`img:${icon.d10()}`" />
-            <q-icon :name="`img:${icon.d10()}`" />
-            <q-tooltip>{{ $t('roller.rollD100') }}</q-tooltip>
-          </q-btn>
+          <div class="col-shrink row items-center no-wrap">
+            <q-btn class="col-shrink" dense flat @click="d100" :size="btnSize">
+              <q-icon :name="`img:${icon.d10()}`" />
+              <q-icon :name="`img:${icon.d10()}`" />
+              <q-tooltip>{{ $t('roller.rollD100') }}</q-tooltip>
+            </q-btn>
+            <q-btn
+              dense
+              flat
+              :color="withWeirdness ? 'light-green-5' : 'grey-6'"
+              icon="mdi-radioactive"
+              :size="btnSize"
+              @click="withWeirdness = !withWeirdness"
+            >
+              <q-tooltip>Rolar d100 + Dado de Bizarrices juntos</q-tooltip>
+            </q-btn>
+          </div>
 
           <q-btn class="col-shrink" dense flat icon="save" @click="saveResult" :size="btnSize">
             <q-tooltip>{{ $t('roller.saveResultTip') }}</q-tooltip>
@@ -142,6 +163,8 @@ import { useCampaign } from 'src/store/campaign';
 
 import { d, moveRoll, NewRollData, updateResults } from 'src/lib/roll';
 import { icon } from 'src/lib/icons';
+import { evaluateLivingTruths } from 'src/lib/livingTruths';
+import { IWeirdnessRollResult, rollWeirdnessDie } from 'src/lib/structures';
 
 export default defineComponent({
   name: 'Roller',
@@ -168,6 +191,7 @@ export default defineComponent({
     };
     const clear = () => {
       d100Res.value = 0;
+      weirdnessRollRes.value = null;
       d6Res.value = 0;
       data.value.result = '';
       adds.value = 0;
@@ -237,7 +261,18 @@ export default defineComponent({
     });
 
     const d100Res = ref(0);
-    const d100 = () => (d100Res.value = d(100));
+    const withWeirdness = ref(true);
+    const weirdnessRollRes = ref<IWeirdnessRollResult | null>(null);
+    const d100 = () => {
+      d100Res.value = d(100);
+      if (withWeirdness.value) {
+        const lt = evaluateLivingTruths(campaign.data);
+        const mode = campaign.data.weirdnessMode || lt.weirdnessMode;
+        weirdnessRollRes.value = mode === 'desligado' ? null : rollWeirdnessDie(mode, '[ironsworn-base/bizarrices-cursed-die]', { livingTruths: lt });
+      } else {
+        weirdnessRollRes.value = null;
+      }
+    };
 
     const d6Res = ref(0);
     const d6 = () => (d6Res.value = d(6));
@@ -306,6 +341,8 @@ export default defineComponent({
 
       d100,
       d100Res,
+      withWeirdness,
+      weirdnessRollRes,
 
       d6,
       d6Res,

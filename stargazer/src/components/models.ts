@@ -73,6 +73,7 @@ export interface IThemeConfig {
   dark: string;
   card: string;
   text: string;
+  hazard?: string;
 }
 
 export interface IRegionConfig {
@@ -81,6 +82,8 @@ export interface IRegionConfig {
   baseRegion: ERegion;
   locked?: boolean;
 }
+
+export type WeirdnessMode = 'desligado' | 'sombrio' | 'padrao' | 'wild-wasteland' | 'anomalo';
 
 export interface IConfig {
   id: number;
@@ -92,6 +95,8 @@ export interface IConfig {
   journalTab?: boolean;
   skipBoot?: boolean;
   wealthTrack?: boolean;
+  crtMode?: boolean;
+  weirdnessMode?: WeirdnessMode;
   locale?: AppLocale;
   theme?: IThemeConfig;
   regions?: IRegionConfig[];
@@ -101,6 +106,7 @@ export interface IConfig {
     hexSize: number;
     animations: boolean;
     starfield: boolean;
+    topoGrid?: boolean;
     showLabels?: boolean;
     defaultPassage?: boolean;
     filters?: ESectorOpts[];
@@ -191,6 +197,42 @@ export interface ILegacyTrack {
   boxes: ILegacyBox[];
 }
 
+export type ScrapTag = 'mecanica' | 'eletronica' | 'quimica';
+
+export interface IContaminationTrack {
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  boxes: number[];
+  blocks: number;
+  protectedSteps?: 0 | 2 | 3;
+  notes?: string;
+}
+
+export interface IScrapEntry {
+  id: string;
+  name: string;
+  value: 1 | 2 | 3 | 4 | 5;
+  spent: number;
+  divisible: boolean;
+  tag?: ScrapTag;
+}
+
+export interface IScrapLedger {
+  upkeep: number;
+  entries: IScrapEntry[];
+  cappedBuyUsed?: boolean;
+  detailedMode?: boolean;
+}
+
+export interface IChemState {
+  combatChemActive: boolean;
+  activeStat?: keyof IStats;
+  stimpaks?: number;
+  radAways?: number;
+  radXs?: number;
+}
+
+export type FactionStanding = -2 | -1 | 0 | 1 | 2;
+
 export interface IWealthTrack {
   difficulty: number;
   boxes: number[];
@@ -226,6 +268,14 @@ export interface ISGAsset {
   cursed?: boolean;
   battered?: boolean;
   wrecked?: boolean;
+  // Extensões Wasteforged
+  recommended?: boolean;
+  tacticalSupplyCost?: number;
+  powered?: boolean;
+  ghoulMetabolismUsed?: boolean;
+  sessionCellUsed?: boolean;
+  chemistBrewUsed?: boolean;
+  sessionSignalUsed?: boolean;
 }
 
 // Character
@@ -245,6 +295,9 @@ export interface ICharacter {
   };
   vows: IProgressTrack[];
   wealth?: IWealthTrack;
+  contamination?: IContaminationTrack;
+  scrapLedger?: IScrapLedger;
+  chems?: IChemState;
   clocks: IClock[];
   gear: string;
   assets: ISGAsset[];
@@ -363,6 +416,7 @@ export interface IFaction {
   rumors: string;
   notes: string;
   colour: string;
+  standing?: FactionStanding;
 }
 
 // Relationships (Connections & Specialists)
@@ -427,6 +481,8 @@ export interface ICampaign {
   factions: IFaction[];
   relationships?: IRelationship[];
   combat?: ICombatState;
+  weirdnessMode?: WeirdnessMode;
+  nightTime?: boolean;
 }
 
 // NPCs

@@ -77,24 +77,51 @@
       <template v-slot:header>
         <q-item-section>
           <div class="row items-center q-gutter-xs sf-header text-h4">
-            <span>{{ $t('campaign.truths') }}</span>
+            <span>{{ $t('campaign.truths') }} (13 Verdades do Ermo)</span>
           </div>
         </q-item-section>
       </template>
-      <truth label="Cataclysm" truthId="Starforged/Setting_Truths/Cataclysm" id="cataclysm" />
-      <truth label="Exodus" truthId="Starforged/Setting_Truths/Exodus" id="exodus" />
-      <truth label="Communities" truthId="Starforged/Setting_Truths/Communities" id="communities" />
-      <truth label="Iron" truthId="Starforged/Setting_Truths/Iron" id="iron" />
-      <truth label="Laws" truthId="Starforged/Setting_Truths/Laws" id="laws" />
-      <truth label="Religion" truthId="Starforged/Setting_Truths/Religion" id="religion" />
-      <truth label="Magic" truthId="Starforged/Setting_Truths/Magic" id="magic" />
-      <truth label="Communication and Data" truthId="Starforged/Setting_Truths/Communication_and_Data" id="communication" />
-      <truth label="Medicine" truthId="Starforged/Setting_Truths/Medicine" id="medicine" />
-      <truth label="Artificial Intelligence" truthId="Starforged/Setting_Truths/Artificial_Intelligence" id="ai" />
-      <truth label="War" truthId="Starforged/Setting_Truths/War" id="war" />
-      <truth label="Lifeforms" truthId="Starforged/Setting_Truths/Lifeforms" id="lifeforms" />
-      <truth label="Precursors" truthId="Starforged/Setting_Truths/Precursors" id="precursors" />
-      <truth label="Horrors" truthId="Starforged/Setting_Truths/Horrors" id="horrors" />
+
+      <!-- 4 Predefinições Rápidas + Verdades Vivas -->
+      <div class="q-pa-sm rounded-borders bg-dark q-mb-md q-gutter-y-xs">
+        <div class="text-caption text-weight-bold text-grey-3">Predefinições Rápidas de Cenário:</div>
+        <div class="row q-gutter-xs">
+          <q-btn
+            v-for="preset in truthPresets"
+            :key="preset.id"
+            outline
+            dense
+            no-caps
+            size="sm"
+            color="primary"
+            :label="preset.label"
+            @click="selectTruthPreset(preset.id)"
+          />
+        </div>
+        <div class="row items-center q-gutter-xs q-pt-xs">
+          <q-badge color="secondary" class="wf-mono">Bizarrices: {{ livingTruths.weirdnessMode }}</q-badge>
+          <q-badge v-if="livingTruths.filterMutants" color="info" text-color="dark">
+            Verdade 8: Sem Mutantes
+          </q-badge>
+          <q-badge v-if="livingTruths.nightPredatorsActive" color="deep-purple-4" text-color="dark">
+            🌙 Verdade 2: Predadores Noturnos
+          </q-badge>
+          <q-badge v-if="livingTruths.persistentHazardActive" color="light-green-6" text-color="dark">
+            ☢ Verdade 3: Ameaça Persistente
+          </q-badge>
+          <q-badge v-if="livingTruths.magicMode !== 'none'" color="accent" text-color="dark">
+            ✨ Magia Ativa ({{ livingTruths.magicMode }})
+          </q-badge>
+        </div>
+      </div>
+
+      <truth
+        v-for="tItem in wasteforgedTruths"
+        :key="tItem.$id"
+        :label="tItem.Name"
+        :truthId="tItem.$id"
+        :id="tItem.$id"
+      />
     </q-expansion-item>
 
     <!-- Import NPC from Sector Dialog -->
@@ -145,6 +172,8 @@ import { useCampaign } from 'src/store/campaign';
 
 import { NewFaction, NewRelationship } from 'src/lib/campaign';
 import { generateFaction, generateRelationship } from 'src/lib/generators';
+import { wasteforgedTruths } from 'src/lib/dataforged';
+import { TRUTH_PRESETS, TruthPresetId, applyTruthPreset, evaluateLivingTruths } from 'src/lib/livingTruths';
 import { deepCopy } from 'src/lib/util';
 import { translateKey } from 'src/i18n';
 
@@ -267,6 +296,13 @@ export default defineComponent({
       });
     };
 
+    const livingTruths = computed(() => evaluateLivingTruths(campaign.data));
+
+    const selectTruthPreset = (presetId: TruthPresetId) => {
+      applyTruthPreset(campaign.data, presetId);
+      $q.notify({ message: 'Predefinição de Verdades aplicada!', color: 'positive', timeout: 1500 });
+    };
+
     return {
       campaign,
       factionsOpen,
@@ -283,6 +319,10 @@ export default defineComponent({
       removeRelationship,
       isNpcImported,
       importNpc,
+      wasteforgedTruths,
+      truthPresets: TRUTH_PRESETS,
+      livingTruths,
+      selectTruthPreset,
     };
   },
 });

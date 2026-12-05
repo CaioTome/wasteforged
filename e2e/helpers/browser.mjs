@@ -137,7 +137,7 @@ export async function skipIntroAndWaitReady(page, routeOrBaseUrl = '#/', maybeRo
       break;
     }
 
-    const intro = page.locator('div.crt').first();
+    const intro = page.locator('div.crt, #q-app > div > div').first();
     if (await intro.isVisible().catch(() => false)) {
       await page.mouse.move(10, 10).catch(() => {});
       await intro.click({ force: true }).catch(() => {});
@@ -176,7 +176,7 @@ async function ensureOriginReadyForIdb(page, baseUrl) {
 }
 
 /**
- * Reads all records from a store in `StargazerDB` via `window.indexedDB.open('StargazerDB')`.
+ * Reads all records from a store in `WasteforgedDB` via `window.indexedDB.open('WasteforgedDB')`.
  *
  * @param {import('playwright-core').Page} page
  * @param {'config' | 'campaign' | 'assets' | 'oracles'} storeName
@@ -186,7 +186,7 @@ export async function readIdbStore(page, storeName) {
   return page.evaluate(async (targetStore) => {
     if (typeof indexedDB.databases === 'function') {
       const dbs = await indexedDB.databases();
-      const existing = dbs.find((d) => d.name === 'StargazerDB');
+      const existing = dbs.find((d) => d.name === 'WasteforgedDB');
       if (!existing) {
         return [];
       }
@@ -194,13 +194,13 @@ export async function readIdbStore(page, storeName) {
 
     return new Promise((resolve, reject) => {
       let abortedBecauseMissing = false;
-      const req = indexedDB.open('StargazerDB');
+      const req = indexedDB.open('WasteforgedDB');
       req.onerror = () => {
         if (abortedBecauseMissing) {
           resolve([]);
           return;
         }
-        reject(req.error || new Error('Failed to open StargazerDB'));
+        reject(req.error || new Error('Failed to open WasteforgedDB'));
       };
       req.onupgradeneeded = () => {
         // DB did not exist prior to read; abort creation so we don't leave an empty DB behind.
@@ -234,7 +234,7 @@ export async function readIdbStore(page, storeName) {
 }
 
 /**
- * Seeds records into `StargazerDB` (`config`, `campaign`, `assets`, `oracles`) via `window.indexedDB`.
+ * Seeds records into `WasteforgedDB` (`config`, `campaign`, `assets`, `oracles`) via `window.indexedDB`.
  * Works both pre-boot (before navigating to the SPA) and post-boot (before reloading).
  *
  * @param {import('playwright-core').Page} page
@@ -254,15 +254,15 @@ export async function seedIdb(page, records, options = {}) {
       };
 
       const dbs = typeof indexedDB.databases === 'function' ? await indexedDB.databases() : [];
-      const existing = dbs.find((d) => d.name === 'StargazerDB');
+      const existing = dbs.find((d) => d.name === 'WasteforgedDB');
       // Dexie v2 uses IndexedDB version 20 (version * 10).
       let targetVersion = existing && existing.version ? existing.version : 20;
 
       const openDb = (version) =>
         new Promise((resolve, reject) => {
           const req = version !== undefined
-            ? indexedDB.open('StargazerDB', version)
-            : indexedDB.open('StargazerDB');
+            ? indexedDB.open('WasteforgedDB', version)
+            : indexedDB.open('WasteforgedDB');
 
           req.onupgradeneeded = () => {
             const db = req.result;
@@ -273,7 +273,7 @@ export async function seedIdb(page, records, options = {}) {
             }
           };
 
-          req.onerror = () => reject(req.error || new Error('Failed to open StargazerDB for seeding'));
+          req.onerror = () => reject(req.error || new Error('Failed to open WasteforgedDB for seeding'));
           req.onsuccess = () => resolve(req.result);
         });
 

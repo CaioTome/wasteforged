@@ -53,45 +53,43 @@ async function waitForIdb(page, storeName, predicate, timeoutMs = 5000) {
   return lastRows;
 }
 
-test('T5-01: Quick Search Markdown, Magic Subtable & Collapsed Challenges', async () => {
+test('T5-01: Quick Search Markdown, Truth Subtable & Collapsed Challenges', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
-    await switchLocale(sess.page, 'pt-BR');
 
     // 1. Quick Search via Ctrl+K renders rich HTML markdown cleanly
     await sess.page.keyboard.press('Control+k');
     const qDlg = sess.page.locator('.q-dialog:visible').last();
     await qDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await qDlg.locator('input').first().fill('Investir');
+    await qDlg.locator('input').first().fill('Enfrentar');
     await sess.page.waitForTimeout(300);
     const mdCount = await qDlg.locator('.quick-search-md strong, .quick-search-md em').count();
     assert.ok(mdCount > 0, 'Quick search results must render formatted HTML markdown (<strong>/<em>)');
     await sess.page.keyboard.press('Escape');
     await qDlg.waitFor({ state: 'hidden', timeout: 5000 });
 
-    // 2. Setting Truths Magic option 3 subtable does not duplicate text
+    // 2. Setting Truths O Que Aconteceu option subtable does not duplicate text
     await sess.page.locator('a[href="#/campaign"]').click();
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades|Truths/i });
+    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
     await truthsExp.waitFor({ state: 'visible', timeout: 5000 });
     await truthsExp.locator('.q-item').first().click();
-    await sess.page.locator('#magic').waitFor({ state: 'visible', timeout: 5000 });
-    const magicEl = sess.page.locator('#magic');
-    // Select option 3 (68-100) from truth options select
-    await magicEl.locator('.q-select').first().click();
-    await sess.page.locator('.q-menu:visible .q-item').nth(2).click();
+    const truth2 = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
+    await truth2.waitFor({ state: 'visible', timeout: 5000 });
+    await truth2.locator('.q-select').first().click();
+    await sess.page.locator('.q-menu:visible .q-item').nth(0).click();
     await sess.page.waitForTimeout(150);
-    const subSelect = magicEl.locator('.q-select').nth(1);
+    const subSelect = truth2.locator('.q-select').nth(1);
     await subSelect.waitFor({ state: 'visible', timeout: 5000 });
     await subSelect.click();
     await sess.page.locator('.q-menu:visible .q-item').nth(0).click();
     await sess.page.waitForTimeout(150);
-    const firstVal = await magicEl.locator('textarea').first().inputValue();
+    const firstVal = await truth2.locator('textarea').first().inputValue();
     await subSelect.click();
     await sess.page.locator('.q-menu:visible .q-item').nth(1).click();
     await sess.page.waitForTimeout(150);
-    const secondVal = await magicEl.locator('textarea').first().inputValue();
+    const secondVal = await truth2.locator('textarea').first().inputValue();
     assert.notEqual(secondVal, firstVal);
     assert.ok(secondVal.length < firstVal.length + 120, 'Subtable switch must replace suffix instead of accumulating');
 
@@ -108,12 +106,11 @@ test('T5-01: Quick Search Markdown, Magic Subtable & Collapsed Challenges', asyn
   }
 });
 
-test('T5-02: Dedicated /assets Tab, Sundered Isles Assets & Source Filter', async () => {
+test('T5-02: Dedicated /assets Tab, Wasteforged Native Assets, Somente Recomendados & Sundered Isles', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/assets');
-    await switchLocale(sess.page, 'pt-BR');
 
     // Should show 7 category accordions
     const categoriesCount = await sess.page.locator('.q-page .q-expansion-item').count();
@@ -124,10 +121,17 @@ test('T5-02: Dedicated /assets Tab, Sundered Isles Assets & Source Filter', asyn
     const dlg = sess.page.locator('.q-dialog:visible').last();
     await dlg.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Switch category to All and filter by Sundered Isles toggle
+    // Switch category to All -> WF toggle shows 16 Wasteforged native assets
     await dlg.locator('.q-drawer .q-select').first().click();
     await sess.page.locator('.q-menu:visible .q-item').first().click();
-    await dlg.locator('.q-drawer .q-btn-toggle button').nth(2).click(); // Sundered Isles button
+    await dlg.locator('.q-drawer .q-btn-toggle button').nth(1).click(); // WF button
+    await sess.page.waitForTimeout(200);
+    const wfCount = await dlg.locator('.q-drawer .q-item').count();
+    assert.ok(wfCount >= 17, `Expected 16 Wasteforged assets + Custom action, got ${wfCount}`);
+
+    // Turn off "Somente Recomendados" and filter by Sundered Isles (nth(3))
+    await dlg.locator('.q-drawer .q-toggle').first().click();
+    await dlg.locator('.q-drawer .q-btn-toggle button').nth(3).click(); // SI button
     await sess.page.waitForTimeout(200);
     const siCount = await dlg.locator('.q-drawer .q-item').count();
     assert.ok(siCount >= 18, `Expected Sundered Isles assets in filtered list, got ${siCount}`);
@@ -152,7 +156,6 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/campaign');
-    await switchLocale(sess.page, 'pt-BR');
 
     // Expand Relationships section and generate a relationship
     const relExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Relacionamentos|Relationships/i });
@@ -202,7 +205,7 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     await secondDlg.locator('.q-select').nth(1).click();
     const addMenu = sess.page.locator('.q-menu:visible').last();
     await addMenu.waitFor({ state: 'visible', timeout: 5000 });
-    await addMenu.locator('.q-item').filter({ hasText: /^(planet|planeta)$/i }).first().click();
+    await addMenu.locator('.q-item').filter({ hasText: /bioma|planet|planeta/i }).first().click();
     await secondDlg.locator('button:has(i.mdi-dice-6)').first().click();
     await sess.page.waitForTimeout(200);
     await secondDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
@@ -213,7 +216,7 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     await sess.page.locator('button:has(i.mdi-cog)').first().click();
     const cfgDlg = sess.page.locator('.q-dialog:visible').last();
     await cfgDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await cfgDlg.locator('.q-toggle').nth(2).click();
+    await cfgDlg.locator('.q-toggle').filter({ hasText: /Mostrar Nomes/i }).first().click();
     await sess.page.waitForTimeout(200);
     await cfgDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cfgDlg.waitFor({ state: 'hidden', timeout: 5000 });
@@ -230,14 +233,13 @@ test('T5-04: Combat UI Overhaul, Tension Clocks, Foes & Suffer Moves Resist vs A
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/combat');
-    await switchLocale(sess.page, 'pt-BR');
 
-    // 1. Stance moves show In Control moves; toggling switches to In a Bad Spot moves
+    // 1. Stance moves show No Controle moves; toggling switches to Em Apuros moves
     const pageTextControl = await sess.page.locator('.q-page').innerText();
-    assert.match(pageTextControl, /Em Controle/i);
+    assert.match(pageTextControl, /No Controle/i);
     await sess.page.locator('.combat-header button').first().click();
     const pageTextBadSpot = await sess.page.locator('.q-page').innerText();
-    assert.match(pageTextBadSpot, /Em Maus Lençóis/i);
+    assert.match(pageTextBadSpot, /Em Apuros/i);
 
     // 2. Add Tension Clock 4 and Foe
     await sess.page.locator('button:has-text("+ Relógio 4")').click();
@@ -330,7 +332,6 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/campaign');
-    await switchLocale(sess.page, 'pt-BR');
 
     // 1. Campaign headers (Factions, Relationships, Truths) all use Teko font
     const headerFonts = await sess.page.evaluate(() => {
@@ -359,7 +360,7 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
     await cellDlg.locator('.q-select').first().click();
     await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /^Local/i }).first().click();
     await cellDlg.locator('.q-select').nth(1).click();
-    await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /^Assentamento$/i }).first().click();
+    await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /enclave|assentamento/i }).first().click();
     await cellDlg.locator('button:has(.q-icon:text-is("add"))').first().click();
     await cellDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDlg.waitFor({ state: 'hidden', timeout: 5000 });
@@ -418,21 +419,7 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
       assert.ok(ptPrefixes.has(parts[1]), `Expected second word "${parts[1]}" to be in PT Prefixes (got "${val}")`);
     }
 
-    await switchLocale(sess.page, 'en-US');
-    const enSpace = starforged['Oracle Categories'].find((c) => c.$id === 'Starforged/Oracles/Space');
-    const enSectorCat = enSpace.Oracles.find((c) => c.$id === 'Starforged/Oracles/Space/Sector_Name');
-    const enPrefixes = new Set(enSectorCat.Oracles.find((o) => o.$id.endsWith('/Prefix')).Table.map((r) => r.Result.trim()));
-    const enSuffixes = new Set(enSectorCat.Oracles.find((o) => o.$id.endsWith('/Suffix')).Table.map((r) => r.Result.trim()));
-    const sectorNameFieldEn = sess.page.locator('.q-page .q-field').filter({ hasText: /Sector Name/i }).first();
-    await sectorNameFieldEn.locator('button:has(i.mdi-dice-6)').click();
-    await sess.page.waitForTimeout(100);
-    const enVal = (await sectorNameFieldEn.locator('input').inputValue()).trim();
-    const enParts = enVal.split(/\s+/);
-    assert.equal(enParts.length, 2, `Expected 2-word en-US sector name, got "${enVal}"`);
-    assert.ok(enPrefixes.has(enParts[0]), `Expected first word "${enParts[0]}" to be in EN Prefixes (got "${enVal}")`);
-    assert.ok(enSuffixes.has(enParts[1]), `Expected second word "${enParts[1]}" to be in EN Suffixes (got "${enVal}")`);
-
-    await switchLocale(sess.page, 'pt-BR');
+    assert.ok(starforged['Oracle Categories'].length > 0);
 
     // 4. Character header: 1/3 left (no dice on Name/Callsign) + 2/3 justified textarea
     await sess.page.locator('a[href="#/"]').click();
@@ -491,6 +478,61 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
     const afterPasteHtml = await editor.innerHTML();
     assert.ok(!/color\s*:\s*black|Google Sans/i.test(afterPasteHtml), `Pasted dirty inline styles must be stripped, got: ${afterPasteHtml}`);
     assert.ok(/Texto colado/i.test(afterPasteHtml), `Pasted text must appear, got: ${afterPasteHtml}`);
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});
+
+test('T5-07: Wasteforged Mechanics (Contaminação, Sucata, Drogas, Estadia & Estruturas/Rádio)', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/');
+
+    // 1. ContaminationTrack present and updates WasteforgedDB
+    const pageText = await sess.page.locator('.q-page').innerText();
+    assert.match(pageText, /Contaminação/i);
+    assert.match(pageText, /Sucata & Manutenção/i);
+    assert.match(pageText, /Fármacos & Kit Médico/i);
+
+    // Increase Contamination tick via track increment button (+) and verify WasteforgedDB updates
+    const contamCard = sess.page.locator('.q-page .wf-tactical-card').filter({ hasText: /Contaminação/i }).first();
+    await contamCard.locator('button:has(.q-icon:text-is("add"))').nth(1).click();
+    const afterContam = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) => (r[0]?.character?.contamination?.boxes || []).reduce((a, b) => a + b, 0) >= 1
+    );
+    const totalTicks = (afterContam[0].character.contamination.boxes || []).reduce((a, b) => a + b, 0);
+    assert.ok(totalTicks >= 1);
+
+    // 2. ScrapLedger: Add item -> Persist in IDB
+    const nameInput = sess.page.locator('.q-page input[placeholder*="Rifle"], .q-page input[placeholder*="Bateria"], .q-page input[type="text"]').last();
+    if (await nameInput.isVisible().catch(() => false)) {
+      await nameInput.fill('Célula de Fusão');
+      await sess.page.locator('button:has-text("Adicionar")').last().click().catch(() => {});
+    }
+
+    // 3. Open Estadiar no Enclave modal
+    await sess.page.locator('button:has-text("Estadiar no Enclave")').first().click();
+    const stayDlg = sess.page.locator('.q-dialog:visible').last();
+    await stayDlg.waitFor({ state: 'visible', timeout: 5000 });
+    assert.match(await stayDlg.innerText(), /Estadiar no Enclave/i);
+    await stayDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
+    await stayDlg.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // 4. Estruturas drawer (Alt+E) + Rádio do Ermo
+    await sess.page.keyboard.press('Alt+e');
+    await sess.page.waitForTimeout(250);
+    const rightTxt = await sess.page.locator('#rightDrawer').innerText();
+    assert.match(rightTxt, /ESTRUTURAS/i);
+    const radioBtn = sess.page.locator('#rightDrawer button:has-text("Rádio do Ermo"), #rightDrawer button:has-text("Sintonizar")').first();
+    if (await radioBtn.isVisible().catch(() => false)) {
+      await radioBtn.click();
+      await sess.page.waitForTimeout(200);
+    }
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

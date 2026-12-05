@@ -152,14 +152,14 @@ module.exports = configure(function (ctx) {
       },
 
       manifest: {
-        name: 'Stargazer — Diário Estelar',
-        short_name: 'Diário Estelar',
-        description: 'An app for journaling solo Ironsworn: Starforged campaigns',
+        name: 'Wasteforged — Crônicas do Ermo',
+        short_name: 'Wasteforged',
+        description: 'Aplicativo web offline-first para campanhas solo/coop de Wasteforged',
         start_url: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#2E3440',
-        theme_color: '#2E3440',
+        background_color: '#181411',
+        theme_color: '#181411',
         icons: [
           {
             src: 'icons/icon-128x128.png',
@@ -220,7 +220,7 @@ module.exports = configure(function (ctx) {
       builder: {
         // https://www.electron.build/configuration/configuration
 
-        appId: 'stargazer',
+        appId: 'wasteforged',
       },
 
       // "chain" is a webpack-chain object https://github.com/neutrinojs/webpack-chain
