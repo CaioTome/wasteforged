@@ -120,7 +120,7 @@ Conferido em comparação aos playkits oficiais (*Starforged* e *Sundered Isles*
    - Salvar como [`playkit-universal-ptbr.pdf`](playkit-universal-ptbr.pdf).
 3. **Checklist de Verificação Obrigatória (Auditoria do PDF gerado):**
    - [x] Total exato de **20 páginas** (zero páginas em branco acidentais por overflow de CSS);
-   - [x] **Ficha Principal (Pág. 10):** exatamente **20 linhas** inteiras na área de anotações, sem o texto `"ANOTAÇÕES"`, sem o logo `"IRONSWORN STARFORGED"` e com o **4º medidor em branco** (fundo branco com borda escura para escrita a lápis/caneta);
+   - [x] **Ficha Principal (Pág. 10):** **19 linhas** inteiras na altura padrão do documento (`5,6 mm`, mesma altura da Planilha de Oráculos), sem o texto `"ANOTAÇÕES"`, sem o logo `"IRONSWORN STARFORGED"` e com o **4º medidor em branco** (fundo branco com borda escura para escrita a lápis/caneta);
    - [x] **Zero termos espaciais/temáticos residuais** (`grep -i` por `starforged|forja|nave|setor|planeta|estelar|órbita|precursor` retorna 0 ocorrências fora da linha de crédito CC BY 4.0 na capa);
    - [x] **Índices da Pág. 1** apontando para os números de página corretos (`1` a `9`) + referência cruzada da Pág. 18 corrigida (`página 9`);
    - [x] **Tabelas temáticas** (*Fazer uma Descoberta*, *Enfrentar o Caos*) com faixas d100 preservadas e linhas em branco prontas para escrita;
