@@ -24,6 +24,8 @@
 - [`03-estruturas/`](03-estruturas/) — Guia de Estruturas e módulos reaproveitáveis em `missoes/`, `exploracao/` e `interacao-social/`.
 - [`04-oraculos/`](04-oraculos/) — Padrão de oráculos e tabelas puras em `ironsworn-base/` (*Starforged/Sundered Isles*) e `ashes-inspired/` (*AWN/Wasteland-inspired*).
 - [`05-web-stargazer/`](05-web-stargazer/) — Especificação técnica para adaptação do `stargazer-ptbr` (ficha, Verdades Vivas, Mapa Hexagonal do Ermo, Reputação de Facções, Motor de Estruturas, Rádio do Ermo e relatório de playtest).
+- [`06-playkit/`](06-playkit/) — **Kit de Jogo Universal (A4 Print-Friendly)** em PDF ([`playkit-universal-ptbr.pdf`](06-playkit/playkit-universal-ptbr.pdf)) e HTML ([`playkit-universal-ptbr.html`](06-playkit/playkit-universal-ptbr.html)), especificação e arquivo-base de referência.
+- [`07-planejamento/`](07-planejamento/) — Documentos de arquitetura, guia mestre de adaptação ([`adaptações.md`](07-planejamento/adaptações.md)), plano inicial e revisões de design.
 
 ---
 
