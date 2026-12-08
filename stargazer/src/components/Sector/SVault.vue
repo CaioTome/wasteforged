@@ -7,23 +7,24 @@
       :caption="$t('enums.sectorItem.Vault')"
     >
       <controls v-if="controls" @move="$emit('move', $event)" />
-      <div class="row q-gutter-sm q-mb-sm items-center no-wrap">
-        <i-input class="col-grow" :label="$t('common.name')" v-model="data.name" />
+      <div class="row q-col-gutter-xs q-mb-sm items-center">
+        <i-input class="col-12 col-sm" :label="$t('common.name')" v-model="data.name" />
         <q-select
-          class="col-shrink"
+          class="col-grow col-sm-auto"
           :label="$t('common.type')"
           v-model="data.location"
           :options="locOpts"
           map-options
           emit-value
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           dense
         />
-        <q-btn class="col-shrink" icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
-          <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-        </q-btn>
-        <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        <div class="col-auto row items-center no-wrap">
+          <q-btn icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
+            <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
+          </q-btn>
+          <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        </div>
       </div>
 
       <div class="row q-gutter-sm q-mb-sm" v-if="$q.screen.gt.xs">
@@ -165,6 +166,7 @@ export default defineComponent({
 
 <style lang="sass">
 .vault-header
-  background-color: $vault
-  text-shadow: 1px 1px 1px $dark-page
+  background-color: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
+  color: var(--pip-phosphor)
 </style>

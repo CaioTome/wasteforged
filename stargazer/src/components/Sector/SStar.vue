@@ -10,18 +10,21 @@
         <controls class="col" @move="$emit('move', $event)" />
       </div>
 
-      <div class="row q-gutter-sm q-mb-sm items-center">
-        <name-input kind="star" class="col-grow" :label="$t('common.name')" v-model="data.name" />
-        <q-btn class="col-shrink" icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
-          <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-        </q-btn>
-        <q-btn class="col-shrink" v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+      <div class="row q-col-gutter-xs q-mb-sm items-center">
+        <i-input class="col-12 col-sm" :label="$t('common.name')" v-model="data.name" />
+        <div class="col-auto row items-center no-wrap">
+          <q-btn icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
+            <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
+          </q-btn>
+          <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        </div>
       </div>
       <oracle-field-input
         class="q-mb-sm"
         :label="$t('common.description')"
         v-model="data.description"
-        oracle-id="Starforged/Oracles/Space/Stellar_Object"
+        :options="climateOpts"
+        :roll-fn="rollClimate"
       />
     </q-expansion-item>
   </div>
@@ -36,13 +39,14 @@ import { useConfig } from 'src/store/config';
 
 import { icon } from 'src/lib/icons';
 import { generateStar } from 'src/lib/generators';
+import { FO4_CLIMATE_CONDITIONS } from 'src/lib/fallout4Oracles';
 
-import NameInput from '../Widgets/NameInput.vue';
+import IInput from '../Widgets/IInput.vue';
 import OracleFieldInput from '../Widgets/OracleFieldInput.vue';
 import Controls from './Controls.vue';
 
 export default defineComponent({
-  components: { NameInput, OracleFieldInput, Controls },
+  components: { IInput, OracleFieldInput, Controls },
   name: 'SStar',
   props: {
     modelValue: {
@@ -69,6 +73,11 @@ export default defineComponent({
 
     const config = useConfig();
 
+    const climateOpts = FO4_CLIMATE_CONDITIONS;
+    const rollClimate = (): string => {
+      return climateOpts[Math.floor(Math.random() * climateOpts.length)];
+    };
+
     const rerollCard = () => {
       const next = generateStar();
       data.value.name = next.name;
@@ -79,6 +88,8 @@ export default defineComponent({
       data,
       config,
       icon,
+      climateOpts,
+      rollClimate,
       rerollCard,
     };
   },
@@ -87,6 +98,7 @@ export default defineComponent({
 
 <style lang="sass">
 .star-header
-  background-color: $star
-  text-shadow: 1px 1px 1px $dark-page
+  background-color: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
+  color: var(--pip-phosphor)
 </style>

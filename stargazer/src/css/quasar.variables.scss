@@ -1,51 +1,42 @@
-// Quasar SCSS (& Sass) Variables
+// Quasar SCSS (& Sass) Variables — Pip-Boy 3000 Mk IV (Fallout 4 Edition)
 // --------------------------------------------------
-// To customize the look and feel of this app, you can override
-// the Sass/SCSS variables found in Quasar's source Sass/SCSS files.
 
-// Check documentation for full list of Quasar variables
+$primary: #18ff62;
+$secondary: #0c2e16;
+$accent: #b8ff29;
 
-// Your own variables (that are declared here) and Quasar's own
-// ones will be available out of the box in your .vue/.scss/.sass files
+$dark: #040c06;
+$dark-page: #040c06;
+$bg-card: #09170c;
+$field: #0b2111;
 
-// It's highly recommended to change the default colors
-// to match your app's branding.
-// Tip: Use the "Theme Builder" on Quasar's documentation website.
+$positive: #18ff62;
+$negative: #ff4d36;
+$info: #2effd5;
+$warning: #b8ff29;
 
-$primary: #e69f38;
-$secondary: #4a3325;
-$accent: #ff7043;
+// Move & challenge category tints (Pip-Boy phosphor monochrome spectrum)
+$session: #18ff6240;
+$legacy: #12b84759;
+$adventure: #18ff624d;
+$fate: #0c4d2080;
+$combat: #18ff6266;
+$suffer: #ff4d3666;
+$contamination: #b8ff2959;
+$exploration: #12b8474d;
+$connection: #18ff6240;
+$threshold: #0c4d2066;
+$quest: #18ff6259;
+$recover: #12b84759;
+$scene: #0c4d2080;
 
-$dark: #181411;
-$dark-page: #181411;
-$bg-card: #241e19;
-$field: #312820;
-
-$positive: #8bc34a;
-$negative: #d84315;
-$info: #26c6da;
-$warning: #ffd54f;
-
-$session: #8d6e6380;
-$legacy: #4e443acc;
-$adventure: #b8733380;
-$fate: #5d403780;
-$combat: #b73e2880;
-$suffer: #8f1d1d99;
-$contamination: #689f3880;
-$exploration: #3d6b7d80;
-$connection: #4e7d6380;
-$threshold: #615b5466;
-$quest: #d49b2780;
-$recover: #2e6b4080;
-$scene: #6a3d4e80;
-
-$star: #ffd54fff;
-$planet: #8d6e63ff;
-$settlement: #d49b27ff;
-$ship: #ff7043ff;
-$person: #a1887fff;
-$creature: #8bc34aff;
-$derelict: #78909cff;
-$vault: #29b6f6ff;
-$sighting: #ab47bcff;
+// Map object accents (monochrome phosphor hierarchy)
+$star: #18ff62ff;
+$planet: #12b847ff;
+$settlement: #18ff62ff;
+$ship: #18ff62ff;
+$person: #12b847ff;
+$creature: #b8ff29ff;
+$derelict: #12b847ff;
+$vault: #18ff62ff;
+$sighting: #18ff62cc;

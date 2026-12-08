@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { IConfig, isAppLocale } from 'components/models';
 import { defaultRegions, NewConfig } from 'src/lib/config';
-import { defaultTheme } from 'src/lib/theme';
+import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
 import { db } from 'src/lib/db';
 
 export const useConfig = defineStore({
@@ -42,12 +42,15 @@ export const useConfig = defineStore({
             this.data.wealthTrack = true;
           }
           if (this.data.crtMode === undefined) {
-            this.data.crtMode = false;
+            this.data.crtMode = true;
           }
           if (!isAppLocale(this.data.locale)) {
             this.data.locale = 'pt-BR';
           }
-          if (!this.data.theme) {
+          if (
+            !this.data.theme ||
+            (this.data.theme.preset !== 'custom' && !THEME_PRESETS[this.data.theme.preset])
+          ) {
             this.data.theme = defaultTheme();
           }
           if (!this.data.regions || this.data.regions.length === 0) {

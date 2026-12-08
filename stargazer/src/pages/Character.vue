@@ -26,8 +26,8 @@
           type="textarea"
           :rows="1"
           dense
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4', textAlign: 'justify', resize: 'none' }"
+          outlined
+          :input-style="{ color: 'var(--sf-text-color)', textAlign: 'justify', resize: 'none' }"
           :label="$t('character.characteristics')"
           v-model="campaign.data.character.characteristics"
           debounce="500"

@@ -6,8 +6,8 @@
     v-model="data"
     :label="label"
     @update:modelValue="updateValue"
-    standout="bg-blue-grey text-white"
-    :input-style="{ color: '#ECEFF4', fontSize: $q.screen.lt.sm ? '1.4em' : '2em' }"
+    outlined
+    :input-style="{ color: 'var(--pip-phosphor)', fontSize: $q.screen.lt.sm ? '1.4em' : '2em' }"
   />
 </template>
 

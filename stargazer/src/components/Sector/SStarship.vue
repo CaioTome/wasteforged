@@ -7,64 +7,56 @@
       :caption="$t('oracles.categories.starship')"
     >
       <controls v-if="controls" @move="$emit('move', $event)" />
-      <div class="row q-gutter-sm q-mb-sm no-wrap items-center">
-        <name-input kind="starship" class="col" :label="$t('common.name')" v-model="data.name" />
+      <div class="row q-col-gutter-xs q-mb-sm items-center">
+        <name-input kind="starship" class="col-12 col-sm-4" :label="$t('common.name')" v-model="data.name" />
         <oracle-field-input
-          class="col"
+          class="col-12 col-sm-4"
           :label="$t('oracles.fields.class')"
           v-model="data.class"
           oracle-id="Starforged/Oracles/Starships/Type"
         />
         <oracle-field-input
-          class="col"
+          class="col-12 col-sm"
           :label="$t('oracles.fields.fleet')"
           v-model="data.fleet"
           oracle-id="Starforged/Oracles/Starships/Fleet"
         />
+        <div class="col-auto row items-center no-wrap">
+          <q-btn icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
+            <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
+          </q-btn>
+          <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        </div>
+      </div>
+
+      <div class="row q-col-gutter-xs q-mb-sm items-center">
+        <oracle-field-input
+          class="col-12 col-sm"
+          :label="$t('oracles.fields.firstLook')"
+          v-model="data.firstLook"
+          oracle-id="Starforged/Oracles/Starships/First_Look"
+        />
         <q-select
-          v-if="$q.screen.gt.sm"
-          class="col"
+          class="col-12 col-sm-4"
           :label="$t('oracles.categories.faction')"
           v-model="faction"
           :options="campaignFactionOpts"
           map-options
           emit-value
           dense
-          standout
-        />
-        <q-btn class="col-shrink" icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
-          <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-        </q-btn>
-        <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
-      </div>
-
-      <div class="row q-gutter-sm q-mb-sm items-baseline" v-if="$q.screen.lt.md">
-        <oracle-field-input
-          class="col"
-          :label="$t('oracles.fields.firstLook')"
-          v-model="data.firstLook"
-          oracle-id="Starforged/Oracles/Starships/First_Look"
-        />
-        <q-select class="col" :label="$t('oracles.categories.faction')" v-model="faction" :options="campaignFactionOpts" map-options emit-value dense standout />
-      </div>
-      <div v-else>
-        <oracle-field-input
-          class="q-mb-sm"
-          :label="$t('oracles.fields.firstLook')"
-          v-model="data.firstLook"
-          oracle-id="Starforged/Oracles/Starships/First_Look"
+          outlined
         />
       </div>
 
-      <div class="row q-gutter-sm q-mb-sm">
+      <div class="row q-col-gutter-xs q-mb-sm">
         <oracle-field-input
-          class="col"
+          class="col-12 col-sm"
           :label="$t('oracles.fields.initialContact')"
           v-model="data.initialContact"
           oracle-id="Starforged/Oracles/Starships/Initial_Contact"
         />
         <oracle-field-input
-          class="col"
+          class="col-12 col-sm"
           :label="$t('oracles.fields.mission')"
           v-model="data.mission"
           :oracle-id="`Starforged/Oracles/Starships/Mission/${region || ERegion.Terminus}`"
@@ -171,6 +163,7 @@ export default defineComponent({
 
 <style lang="sass">
 .starship-header
-  background-color: $ship
-  text-shadow: 1px 1px 1px $dark-page
+  background-color: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
+  color: var(--pip-phosphor)
 </style>

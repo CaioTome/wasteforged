@@ -21,21 +21,43 @@ import {
   IVault,
 } from 'src/components/models';
 import { getActiveLocale } from 'src/lib/dataforged';
+import {
+  FO4_CARAVAN_NAMES,
+  FO4_CARAVAN_TYPES,
+  FO4_CLIMATE_CONDITIONS,
+  FO4_COMMON_MISSIONS,
+  FO4_VAULT_EXPERIMENTS,
+  rollFo4CommonEnemy,
+  rollFo4HumanFaction,
+  rollFo4Place,
+  rollFo4Table,
+  rollFo4WastelandEvent,
+} from 'src/lib/fallout4Oracles';
 import * as oracle from 'src/lib/oracles';
 import { d } from 'src/lib/roll';
 import { resolveTag } from 'src/lib/structures';
 import { NewProgressTrack } from 'src/lib/tracks';
-import { translateKey } from 'src/i18n';
 
 const cleanOracleLabel = (raw: string): string => {
   return raw.replace(/⏵/g, '').replace(/\s+/g, ' ').trim();
 };
 
-const VALID_PLANET_CLASSES = new Set<string>(Object.values(EPClass));
+const TERRESTRIAL_PLANET_CLASSES: EPClass[] = [
+  EPClass.Desert,
+  EPClass.Furnace,
+  EPClass.Grave,
+  EPClass.Ice,
+  EPClass.Jungle,
+  EPClass.Ocean,
+  EPClass.Rocky,
+  EPClass.Tainted,
+  EPClass.Vital,
+];
+const TERRESTRIAL_ENVS: EEnv[] = [EEnv.Land, EEnv.Interior, EEnv.Liquid, EEnv.Air];
 const VALID_LOCATIONS = new Set<string>(Object.values(ESLocation));
-const VALID_ENVS = new Set<string>(Object.values(EEnv));
-const VALID_DERELICT_TYPES = new Set<string>(Object.values(EDerelictType));
 const VALID_DERELICT_ZONES = new Set<string>(Object.values(EDerelictZone));
+
+const pickRandom = <T>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)];
 
 const normalizeRegion = (region?: ERegion | string): ERegion => {
   if (region === ERegion.Outlands || region === ERegion.Expanse || region === ERegion.Terminus) {
@@ -209,40 +231,34 @@ export const generateRelationship = (): IRelationship => {
   };
 };
 
-// --- Sector & POI Generators ---
+// --- Sector & POI Generators (Fallout 4 / Commonwealth) ---
 
 export const generateStar = (): IStar => {
-  if (getActiveLocale() === 'pt-BR') {
-    const landmark = resolveTag('[ashes-inspired/lugares-tags-e-ruinas#tags-de-local-ruina]').text;
-    const climate = resolveTag('[ironsworn-base/biomas-planetside#perigo-com-vida]').text;
-    return {
-      name: landmark,
-      description: climate,
-    };
-  }
+  const climate = pickRandom(FO4_CLIMATE_CONDITIONS);
+  const parts = climate.split('(');
   return {
-    name: oracle.star(),
-    description: cleanOracleLabel(oracle.roll('Starforged/Oracles/Space/Stellar_Object')),
+    name: parts[0].trim(),
+    description: climate,
   };
 };
 
 export const generatePlanet = (region?: ERegion | string, forcedClass?: EPClass): IPlanet => {
   const reg = normalizeRegion(region);
-  let pClass = forcedClass;
-  if (!pClass) {
-    const tail = oracle.rollLinkTail('Starforged/Oracles/Planets/Class');
-    pClass = VALID_PLANET_CLASSES.has(tail) ? (tail as EPClass) : EPClass.Rocky;
-  }
+  const place = rollFo4Place();
+  const pClass =
+    forcedClass && forcedClass !== EPClass.Jovian && forcedClass !== EPClass.Shattered
+      ? forcedClass
+      : pickRandom(TERRESTRIAL_PLANET_CLASSES);
   const base = `Starforged/Oracles/Planets/${pClass}`;
   const isVital = pClass === EPClass.Vital;
 
   return {
     type: pClass,
-    name: cleanOracleLabel(oracle.roll(`${base}/Sample Names`)),
+    name: place.text,
     description: oracle.description(base),
     atmosphere: cleanOracleLabel(oracle.roll(`${base}/Atmosphere`)),
     settlements: cleanOracleLabel(oracle.roll(`${base}/Settlements/${reg}`)),
-    observed: cleanOracleLabel(oracle.roll(`${base}/Observed_From_Space`)),
+    observed: cleanOracleLabel(oracle.roll(`${base}/Feature`)),
     feature: cleanOracleLabel(oracle.roll(`${base}/Feature`)),
     life: cleanOracleLabel(oracle.roll(`${base}/Life`)),
     diversity: isVital ? cleanOracleLabel(oracle.roll(`${base}/Diversity`)) : '',
@@ -257,7 +273,7 @@ export const generateSettlement = (region?: ERegion | string, forcedLocation?: E
   if (!location) {
     const locRoll = oracle.rollDetailed('Starforged/Oracles/Settlements/Location');
     const cand = cleanOracleLabel(locRoll.canonical);
-    location = VALID_LOCATIONS.has(cand) ? (cand as ESLocation) : ESLocation.Orbital;
+    location = VALID_LOCATIONS.has(cand) ? (cand as ESLocation) : ESLocation.Planetside;
   }
   const popRoll = oracle.rollDetailed(`Starforged/Oracles/Settlements/Population/${reg}`);
   const popResult = cleanOracleLabel(popRoll.result);
@@ -302,33 +318,23 @@ export const generateNPC = (): INPC => {
 
 export const generateStarship = (region?: ERegion | string): IStarship => {
   const reg = normalizeRegion(region);
+  const fac = rollFo4HumanFaction(true);
+  const mission = rollFo4Table(FO4_COMMON_MISSIONS);
   return {
-    name: cleanOracleLabel(oracle.roll('Starforged/Oracles/Starships/Name')),
-    class: cleanOracleLabel(oracle.roll('Starforged/Oracles/Starships/Type')),
-    fleet: cleanOracleLabel(oracle.roll('Starforged/Oracles/Starships/Fleet')),
+    name: pickRandom(FO4_CARAVAN_NAMES),
+    class: pickRandom(FO4_CARAVAN_TYPES),
+    fleet: fac.text,
     factionId: '',
     initialContact: cleanOracleLabel(oracle.roll('Starforged/Oracles/Starships/Initial_Contact')),
     firstLook: cleanOracleLabel(oracle.roll('Starforged/Oracles/Starships/First_Look')),
-    mission: cleanOracleLabel(oracle.roll(`Starforged/Oracles/Starships/Mission/${reg}`)),
+    mission: `${mission.text} (${cleanOracleLabel(oracle.roll(`Starforged/Oracles/Starships/Mission/${reg}`))})`,
     notes: '',
   };
 };
 
-const locationToDerelictKey = (loc: ESLocation): string => {
-  if (loc === ESLocation.Planetside) return 'Planetside';
-  if (loc === ESLocation.Orbital) return 'Orbital';
-  return 'Deep_Space';
-};
-
 export const generateDerelict = (): IDerelict => {
-  const locRoll = oracle.rollDetailed('Starforged/Oracles/Derelicts/Location');
-  const locCand = cleanOracleLabel(locRoll.canonical);
-  const location = VALID_LOCATIONS.has(locCand) ? (locCand as ESLocation) : ESLocation.Space;
-  const locKey = locationToDerelictKey(location);
-
-  const typeRoll = oracle.rollDetailed(`Starforged/Oracles/Derelicts/Type/${locKey}`);
-  const typeCand = cleanOracleLabel(typeRoll.canonical);
-  const type = VALID_DERELICT_TYPES.has(typeCand) ? (typeCand as EDerelictType) : EDerelictType.Starship;
+  const location = ESLocation.Planetside;
+  const type = EDerelictType.Settlement;
 
   const zoneRoll = oracle.rollDetailed(`Starforged/Oracles/Derelicts/Zones/${type}`);
   const zoneTail = zoneRoll.linkTarget.split('/').pop() || 'Access';
@@ -337,9 +343,10 @@ export const generateDerelict = (): IDerelict => {
 
   const outerFirstLook = cleanOracleLabel(oracle.roll('Starforged/Oracles/Derelicts/Outer_First_Look'));
   const condition = cleanOracleLabel(oracle.roll('Starforged/Oracles/Derelicts/Condition'));
+  const place = rollFo4Place();
 
   return {
-    name: `${translateKey(`enums.derelictType.${type}`)} (${outerFirstLook})`,
+    name: `${place.text} (${outerFirstLook})`,
     location,
     type,
     condition,
@@ -357,22 +364,21 @@ export const generateDerelict = (): IDerelict => {
 };
 
 export const generateVault = (): IVault => {
-  const locRoll = oracle.rollDetailed('Starforged/Oracles/Vaults/Location');
-  const locCand = cleanOracleLabel(locRoll.canonical);
-  const location = VALID_LOCATIONS.has(locCand) ? (locCand as ESLocation) : ESLocation.Orbital;
+  const vaultNum = d(120);
+  const experiment = pickRandom(FO4_VAULT_EXPERIMENTS);
   const form = cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Form'));
   const material = cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Material'));
 
   return {
-    name: `${translateKey('sector.defaults.newVault')} (${material})`,
-    location,
+    name: `Vault ${vaultNum}`,
+    location: ESLocation.Planetside,
     scale: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Scale')),
     form,
     shape: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Shape')),
     material,
     outerFirstLook: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Outer_First_Look')),
     innerFirstLook: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Interior/First_Look')),
-    purpose: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Sanctum/Purpose')),
+    purpose: experiment,
     interior: {
       feature: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Interior/Feature')),
       peril: cleanOracleLabel(oracle.roll('Starforged/Oracles/Vaults/Interior/Peril')),
@@ -388,56 +394,44 @@ export const generateVault = (): IVault => {
 };
 
 export const generateCreature = (): ICreature => {
-  const envRoll = oracle.rollDetailed('Starforged/Oracles/Creatures/Environment');
-  const envCand = cleanOracleLabel(envRoll.canonical);
-  const environment = VALID_ENVS.has(envCand) ? (envCand as EEnv) : EEnv.Land;
-
-  const scaleRoll = d(100);
-  let scale = cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/Scale', scaleRoll));
-  if (scaleRoll === 100) {
-    const ultra = cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/Ultra-scale'));
-    scale = `${scale} (${ultra})`;
-  }
+  const enemy = rollFo4CommonEnemy();
+  const environment = pickRandom(TERRESTRIAL_ENVS);
+  const scale = cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/Scale'));
   const form = cleanOracleLabel(oracle.roll(`Starforged/Oracles/Creatures/Basic_Form/${environment}`));
   const firstLook = cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/First_Look'));
 
   return {
-    name: `${form} (${firstLook})`,
+    name: enemy.text,
     environment,
     scale,
     form,
     firstLook,
     behaviour: cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/Encountered_Behavior')),
     aspect: cleanOracleLabel(oracle.roll('Starforged/Oracles/Creatures/Revealed_Aspect')),
-    notes: '',
+    notes: enemy.chain ? enemy.chain.join(' · ') : '',
   };
 };
 
 export const generateSighting = (region?: ERegion | string): ISighting => {
-  const reg = normalizeRegion(region);
-  const rolled = cleanOracleLabel(oracle.roll(`Starforged/Oracles/Space/Sighting/${reg}`));
-  const peril = cleanOracleLabel(oracle.roll('Starforged/Oracles/Space/Peril'));
-  const opp = cleanOracleLabel(oracle.roll('Starforged/Oracles/Space/Opportunity'));
+  normalizeRegion(region);
+  const ev = rollFo4WastelandEvent();
   return {
-    name: rolled,
-    notes: `${translateKey('oracles.fields.peril')}: ${peril}\n${translateKey('oracles.fields.opportunity')}: ${opp}`,
+    name: ev.text,
+    notes: ev.chain ? ev.chain.join('\n') : '',
   };
 };
 
 export const generateMissionHook = (region?: ERegion | string): ICellHook => {
-  const reg = normalizeRegion(region);
-  const action = cleanOracleLabel(oracle.roll('Starforged/Oracles/Core/Action'));
-  const theme = cleanOracleLabel(oracle.roll('Starforged/Oracles/Core/Theme'));
-  const trouble =
-    reg === ERegion.Terminus || d(100) <= 55
-      ? cleanOracleLabel(oracle.roll('Starforged/Oracles/Settlements/Trouble'))
-      : cleanOracleLabel(oracle.roll('Starforged/Oracles/Space/Peril'));
+  normalizeRegion(region);
+  const mission = rollFo4Table(FO4_COMMON_MISSIONS);
+  const fac = rollFo4HumanFaction(true);
+  const place = rollFo4Place();
   const complication = cleanOracleLabel(oracle.roll('Starforged/Oracles/Misc/Story_Complication'));
 
   return {
     id: uuid(),
-    title: `${action} ${theme}`.trim(),
-    description: `${trouble} — ${complication}`,
+    title: `${mission.text} — ${place.text}`,
+    description: `${fac.text} · ${complication}`,
     convertedToVow: false,
   };
 };
@@ -452,29 +446,31 @@ export interface IGeneratedStarSystem {
   sighting?: ISighting;
   npc: INPC;
   hook: ICellHook;
+  markerId?: string;
 }
 
 export const generateStarSystem = (region?: ERegion | string): IGeneratedStarSystem => {
   const reg = normalizeRegion(region);
   const star = generateStar();
+  const place = rollFo4Place();
   const planet = generatePlanet(reg);
+  planet.name = place.text;
   const npc = generateNPC();
   const hook = generateMissionHook(reg);
 
   if (getActiveLocale() === 'pt-BR') {
     const biome = resolveTag('[ironsworn-base/biomas-planetside#classe]').text;
-    const place = resolveTag('[ashes-inspired/lugares-tabela-mestra]').text;
     const peril = resolveTag('[ashes-inspired/lugares-tags-e-ruinas#perigos-ambientais-no-local]').text;
-    planet.description = `${biome} — ${place}`;
+    planet.description = `${place.text} (${biome})`;
     planet.feature = peril;
     if (reg === ERegion.Expanse) {
       const weird = resolveTag('[ironsworn-base/bizarrices-cursed-die]').text;
-      planet.notes = `☢ Zona Zero: ${weird}`;
+      planet.notes = `☢ Zona Irradiada: ${weird}`;
     }
   }
 
   const roll = d(100);
-  const out: IGeneratedStarSystem = { star, planet, npc, hook };
+  const out: IGeneratedStarSystem = { star, planet, npc, hook, markerId: place.markerId };
 
   if (reg === ERegion.Terminus) {
     if (roll <= 50) out.settlement = generateSettlement(reg);

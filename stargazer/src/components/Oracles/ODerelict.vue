@@ -145,7 +145,9 @@ export default defineComponent({
       },
       Save: (args: { sector: number; cell: number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IDerelict;
-        useCampaign().data.sectors[args.sector].cells[args.cell].derelicts.unshift(storeCopy);
+        const c = useCampaign();
+        c.data.sectors[args.sector].cells[args.cell].derelicts.unshift(storeCopy);
+        c.ensureCellLocation(args.sector, args.cell);
       },
     };
     return {

@@ -9,17 +9,20 @@
       <controls class="col" @move="$emit('move', $event)" />
     </div>
 
-    <div class="row q-gutter-sm q-mb-sm items-center">
+    <div class="row q-col-gutter-xs q-mb-sm items-center">
       <oracle-field-input
-        class="col-grow"
+        class="col-12 col-sm"
         :label="$t('common.name')"
         v-model="data.name"
-        :oracle-id="`Starforged/Oracles/Space/Sighting/${region || ERegion.Terminus}`"
+        :options="eventOpts"
+        :roll-fn="rollEventName"
       />
-      <q-btn class="col-shrink" icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
-        <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-      </q-btn>
-      <q-btn class="col-shrink" v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+      <div class="col-auto row items-center no-wrap">
+        <q-btn icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
+          <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
+        </q-btn>
+        <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+      </div>
     </div>
     <i-input class="q-mb-sm" :label="$t('common.notes')" v-model="data.notes" autogrow />
   </q-expansion-item>
@@ -34,6 +37,7 @@ import { useConfig } from 'src/store/config';
 
 import { icon } from 'src/lib/icons';
 import { generateSighting } from 'src/lib/generators';
+import { FO4_WASTELAND_EVENTS, rollFo4Table } from 'src/lib/fallout4Oracles';
 
 import IInput from '../Widgets/IInput.vue';
 import OracleFieldInput from '../Widgets/OracleFieldInput.vue';
@@ -71,6 +75,9 @@ export default defineComponent({
 
     const config = useConfig();
 
+    const eventOpts = FO4_WASTELAND_EVENTS.map((row) => row.result);
+    const rollEventName = (): string => rollFo4Table(FO4_WASTELAND_EVENTS).text;
+
     const rerollCard = () => {
       const next = generateSighting(props.region);
       data.value.name = next.name;
@@ -82,6 +89,8 @@ export default defineComponent({
       config,
       ERegion,
       icon,
+      eventOpts,
+      rollEventName,
       rerollCard,
     };
   },
@@ -90,6 +99,7 @@ export default defineComponent({
 
 <style lang="sass">
 .sighting-header
-  background-color: $sighting
-  text-shadow: 1px 1px 1px $dark-page
+  background-color: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
+  color: var(--pip-phosphor)
 </style>

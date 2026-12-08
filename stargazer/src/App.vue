@@ -1,13 +1,21 @@
 <template>
+  <!-- Global Scaleform-style multiplicative phosphor SVG filter for FO4Icons & monochrome assets -->
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    style="position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none"
+  >
+    <defs>
+      <filter id="pipboy-phosphor" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" :values="phosphorMatrix" />
+      </filter>
+    </defs>
+  </svg>
+
   <router-view v-if="loaded" />
-  <div v-else>
-    <div
-      class="column q-pa-xl text-h5 self-center text-primary"
-      :class="{ crt: crtEnabled }"
-      style="height: 100%; width: 100%"
-      v-on:click="skipIntro"
-    >
-      <div class="sf-header wf-mono" v-for="(line, i) in msg" :key="i">
+  <div v-else class="pip-boot-screen" :class="{ crt: crtEnabled }" v-on:click="skipIntro">
+    <div class="column q-pa-xl text-h6 self-center text-primary" style="height: 100%; width: 100%">
+      <div class="pip-mono q-mb-xs" v-for="(line, i) in msg" :key="i">
         {{ line }}
       </div>
     </div>
@@ -20,7 +28,7 @@ import { useI18n } from 'vue-i18n';
 import { AppLocale, isAppLocale } from './components/models';
 import { applyRuntimeLocale } from './i18n';
 import { getCurrentStarforged } from './lib/dataforged';
-import { applyTheme } from './lib/theme';
+import { applyTheme, computePhosphorMatrix } from './lib/theme';
 import { useConfig } from './store/config';
 import { useCampaign } from './store/campaign';
 import { useAssets } from './store/assets';
@@ -134,12 +142,16 @@ export default defineComponent({
     );
 
     const crtEnabled = computed(() => Boolean(config.data.crtMode));
+    const phosphorMatrix = computed(() =>
+      computePhosphorMatrix(config.data.theme?.primary || '#18ff62')
+    );
 
     return {
       skipIntro,
       loaded,
       msg,
       crtEnabled,
+      phosphorMatrix,
     };
   },
 });
@@ -169,31 +181,4 @@ p
 
 .asset-text > ul > li
   margin-top: 3px
-
-.crt::before
-  content: " "
-  display: block
-  position: absolute
-  top: 0
-  left: 0
-  bottom: 0
-  right: 0
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.015), rgba(0, 0, 255, 0.03))
-  opacity: 0.18
-  z-index: 2
-  background-size: 100% 3px, 4px 100%
-  pointer-events: none
-
-.crt::after
-  content: " "
-  display: block
-  position: absolute
-  top: 0
-  left: 0
-  bottom: 0
-  right: 0
-  background: radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.28) 100%)
-  opacity: 0.4
-  z-index: 2
-  pointer-events: none
 </style>

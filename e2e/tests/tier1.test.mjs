@@ -466,15 +466,15 @@ test('T1-F4-01: All 6 Asset Types present and translated in starforgedPtBr', asy
   }
 });
 
-test('T1-F4-02: All 90 Assets & 270 Abilities translated', async () => {
+test('T1-F4-02: All 148 Official Assets (SF + SI) & 444 Abilities translated', async () => {
   const { starforged, starforgedPtBr } = await loadDataforgedEsm();
   const enAssets = starforged['Asset Types'].flatMap((t) => t.Assets);
   const ptAssets = starforgedPtBr['Asset Types'].flatMap((t) => t.Assets);
-  assert.equal(ptAssets.length, 109);
+  assert.equal(ptAssets.length, 148);
 
   const enAbilities = enAssets.flatMap((a) => a.Abilities);
   const ptAbilities = ptAssets.flatMap((a) => a.Abilities);
-  assert.equal(ptAbilities.length, 327);
+  assert.equal(ptAbilities.length, 444);
 
   let translatedNames = 0;
   for (let i = 0; i < enAssets.length; i++) {
@@ -569,7 +569,7 @@ test('T1-F4-05: Asset Display.Icon & $id preservation', async () => {
   const { starforged, starforgedPtBr } = await loadDataforgedEsm();
   const enAssets = starforged['Asset Types'].flatMap((t) => t.Assets);
   const ptAssets = starforgedPtBr['Asset Types'].flatMap((t) => t.Assets);
-  assert.equal(ptAssets.length, 109);
+  assert.equal(ptAssets.length, 148);
   for (let i = 0; i < enAssets.length; i++) {
     assert.equal(ptAssets[i].$id, enAssets[i].$id);
     assert.equal(ptAssets[i].Display?.Icon, enAssets[i].Display?.Icon);
@@ -985,27 +985,35 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       assert.equal(configs.length, 1);
       assert.equal(configs[0].locale, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /WASTEFORGED/i);
-      assert.match(txt, /Campanha/i);
-      assert.match(txt, /Desafios/i);
-      assert.match(txt, /Ermo/i);
+      assert.match(txt, /PIP-BOY/i);
+      assert.match(txt, /STAT/i);
+      assert.match(txt, /INV/i);
+      assert.match(txt, /DATA/i);
+      assert.match(txt, /MAP/i);
+      assert.match(txt, /RADIO/i);
+      assert.match(txt, /Saúde/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
     }
   });
 
-  test('T1-F8-02: Wasteforged PT-BR navigation tabs and drawer labels render natively', async () => {
+  test('T1-F8-02: Pip-Boy PT-BR navigation tabs and drawer labels render natively', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /Campanha/i);
-      assert.match(txt, /Ativos/i);
-      assert.match(txt, /Desafios/i);
-      assert.match(txt, /Combate/i);
-      assert.match(txt, /Ermo/i);
+      assert.match(txt, /STAT/i);
+      assert.match(txt, /INV/i);
+      assert.match(txt, /DATA/i);
+      assert.match(txt, /MAP/i);
+      assert.match(txt, /RADIO/i);
+      assert.match(txt, /Gume/i);
+      assert.match(txt, /Coração/i);
+      assert.match(txt, /Ferro/i);
+      assert.match(txt, /Sombra/i);
+      assert.match(txt, /Centelha/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1024,8 +1032,8 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       await sess.page.reload({ waitUntil: 'domcontentloaded' });
       await skipIntroAndWaitReady(sess.page, '#/');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /Campanha/i);
-      assert.match(txt, /Desafios/i);
+      assert.match(txt, /Saúde/i);
+      assert.match(txt, /Suprimentos/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1100,29 +1108,25 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F9-02: Asset & Truth local Material icons resolve offline without external URLs (icons.ts)', async () => {
+  test('T1-F9-02: Asset & FO4 Pip-Boy icons resolve offline without external URLs (icons.ts)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
       await sess.page.waitForTimeout(200);
 
-      const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
-      await truthsExp.locator('.q-item').first().click();
-      await sess.page.waitForTimeout(200);
-
       const externalImgs = await sess.page.evaluate(() =>
         Array.from(document.querySelectorAll('img')).map((el) => el.getAttribute('src') || '').filter((s) => /^https?:\/\//i.test(s))
       );
       assert.equal(externalImgs.length, 0, `Expected zero external image URLs, got: ${JSON.stringify(externalImgs)}`);
-      const truthIcons = await sess.page.locator('.q-page .q-avatar .q-icon').count();
-      assert.ok(truthIcons >= 13, `Expected local MDI icons on the 13 Wasteforged Truths, got ${truthIcons}`);
+      const filterExists = await sess.page.locator('svg filter#pipboy-phosphor feColorMatrix').count();
+      assert.equal(filterExists, 1, 'Expected global #pipboy-phosphor SVG feColorMatrix filter');
 
       await skipIntroAndWaitReady(sess.page, '#/assets');
       await sess.page.locator('.q-page .q-expansion-item button').first().click();
       await sess.page.waitForTimeout(250);
-      const assetIcons = await sess.page.locator('.q-dialog .q-avatar .q-icon').count();
-      assert.ok(assetIcons > 0, 'Expected local MDI icons in Asset selector');
+      const assetIcons = await sess.page.locator('.q-dialog .q-icon, .q-dialog .pip-icon').count();
+      assert.ok(assetIcons > 0, 'Expected local MDI/FO4 icons in Asset selector');
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1157,38 +1161,23 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F9-04: Wasteforged Truth selection & subtable matching works in PT-BR (Truth.vue)', async () => {
+  test('T1-F9-04: Fallout 4 Oracles (OFallout4) roll & chain properly in /radio', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
-      await skipIntroAndWaitReady(sess.page, '#/campaign');
-      await sess.page.waitForTimeout(200);
+      await skipIntroAndWaitReady(sess.page, '#/radio');
+      await sess.page.waitForTimeout(250);
 
-      const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
-      await truthsExp.locator('.q-item').first().click();
-      const truthBlock = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
-      await truthBlock.waitFor({ state: 'visible', timeout: 5000 });
+      const pageText = await sess.page.locator('.q-page').innerText();
+      assert.match(pageText, /Oráculos Fallout 4|Lugares da Commonwealth/i);
 
-      // Roll O Que Aconteceu (options have conditional subtables)
-      for (let attempt = 0; attempt < 10; attempt++) {
-        await truthBlock.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').first().click();
-        await sess.page.waitForTimeout(150);
-        if ((await truthBlock.locator('.q-select').count()) >= 2) break;
-      }
+      await sess.page.locator('.q-page button', { hasText: /Lugar \+ Descoberta/i }).first().click();
+      await sess.page.waitForTimeout(150);
+      await sess.page.locator('.q-page button', { hasText: /Evento dos Ermos/i }).first().click();
+      await sess.page.waitForTimeout(150);
 
-      const subSelectCount = await truthBlock.locator('.q-select').count();
-      if (subSelectCount < 2) {
-        // Select first option explicitly which has subtables
-        await truthBlock.locator('.q-select').first().click();
-        await sess.page.locator('.q-menu:visible .q-item').first().click();
-        await sess.page.waitForTimeout(150);
-      }
-      assert.equal(await truthBlock.locator('.q-select').count(), 2, 'Truth option with Subtable must reveal second q-select');
-
-      await truthBlock.locator('button:has(i.mdi-dice-6), button:has(.q-icon)').nth(1).click();
-      await sess.page.waitForTimeout(300);
-      const truthTextarea = await truthBlock.locator('textarea, input').last().inputValue();
-      assert.ok(truthTextarea.trim().length > 20, 'Truth text must populate with PT-BR result + subtable');
+      const afterText = await sess.page.locator('.q-page').innerText();
+      assert.match(afterText, /Evento dos Ermos/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1229,7 +1218,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
 
       const planetPanel = sess.page
         .locator('#oracles .oracles')
-        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Biomas & Terreno|Planetas|Planet/i }) })
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Locais & Terreno|Biomas & Terreno|Planetas|Planet/i }) })
         .first();
       await planetPanel.locator('> .q-expansion-item__container > .q-item').first().click();
       await sess.page.waitForTimeout(200);
@@ -1259,15 +1248,17 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
   });
 
   // F10
-  test('T1-F10-01: Navigation, header, left drawer & dialogs translated in PT-BR', async () => {
+  test('T1-F10-01: Navigation, header (Pip-Boy 5 tabs), left drawer & dialogs translated in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const headerText = await sess.page.locator('.q-header').innerText();
-      assert.match(headerText, /Campanha/i);
-      assert.match(headerText, /Desafios/i);
-      assert.match(headerText, /Ermo/i);
+      assert.match(headerText, /STAT/i);
+      assert.match(headerText, /INV/i);
+      assert.match(headerText, /DATA/i);
+      assert.match(headerText, /MAP/i);
+      assert.match(headerText, /RADIO/i);
 
       await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
       await sess.page.waitForTimeout(200);
@@ -1299,16 +1290,16 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F10-03: Campaign (/campaign) & Challenges (/challenges) pages in PT-BR', async () => {
+  test('T1-F10-03: Campaign (/campaign) & Challenges (/challenges) pages in PT-BR (no Truths)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/campaign');
       const campText = await sess.page.locator('.q-page').innerText();
-      assert.doesNotMatch(campText, /\bCampaign Name\b|\bFactions\b|\bTruths\b/);
-      assert.match(campText, /Facções|Verdades/i);
+      assert.doesNotMatch(campText, /\bCampaign Name\b|\bFactions\b|\bTruths\b|\bVerdades\b/);
+      assert.match(campText, /Facções/i);
 
-      await sess.page.locator('a[href="#/challenges"]').click();
+      await skipIntroAndWaitReady(sess.page, '#/challenges');
       await sess.page.waitForTimeout(200);
       const chalText = await sess.page.locator('.q-page').innerText();
       assert.doesNotMatch(chalText, /\bTroublesome\b|\bFormidable\b|\bVows\b|\bClocks\b/);

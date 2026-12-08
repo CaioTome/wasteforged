@@ -6,7 +6,6 @@
         <span class="text-h5 sf-header">Contaminação</span>
         <q-badge class="wf-mono" :color="data.blocks >= 4 ? 'negative' : 'secondary'" text-color="white">
           {{ data.blocks }}/5 X
-          <template v-if="ghoulIgnored > 0"> ({{ ghoulIgnored }} ign.)</template>
         </q-badge>
         <q-badge outline color="grey-4" class="wf-mono">{{ totalTicks }}/40m</q-badge>
       </div>
@@ -113,37 +112,17 @@
       <i-input v-model="data.notes" autogrow :label="$t('common.notes')" @update:model-value="updateValue" />
     </div>
 
-    <!-- Modal de Escolha do Ghoul (1x/cena) -->
-    <q-dialog v-model="showGhoulChoice" persistent>
-      <q-card class="card-bg" style="min-width: 320px; max-width: 92vw">
-        <q-card-section class="bg-secondary row items-center q-gutter-xs">
-          <q-icon name="mdi-radioactive" color="light-green-5" size="sm" />
-          <div class="text-h6 sf-header">Metabolismo Irradiado (Ghoul — 1×/cena)</div>
-        </q-card-section>
-        <q-card-section class="text-body2">
-          A Trilha de Contaminação completou 40 marcas. Você pode zerar a barra e usar <b>Metabolismo Irradiado</b> uma vez nesta cena para recuperar <b>+1 Saúde</b>, ou marcar <b>+1 Bloqueio (X)</b> normalmente.
-        </q-card-section>
-        <q-card-actions align="right">
-          <q-btn flat color="warning" label="Marcar +1 Bloqueio (X)" @click="resolveGhoulChoice(false)" />
-          <q-btn unelevated color="positive" label="Recuperar +1 Saúde (1×/cena)" @click="resolveGhoulChoice(true)" />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
-
-    <!-- Modal de Colapso Celular / Surto Feral (5 Bloqueios X) -->
+    <!-- Modal de Colapso Celular (5 Bloqueios X) -->
     <q-dialog v-model="showCollapseDialog">
       <q-card class="card-bg" style="min-width: 340px; max-width: 94vw">
         <q-card-section class="bg-negative text-white row items-center justify-between">
           <div class="text-h6 sf-header">
-            {{ isGhoul ? '☣ SURTO FERAL (5/5 Bloqueios X)' : '☣ COLAPSO CELULAR (5/5 Bloqueios X)' }}
+            ☣ COLAPSO CELULAR (5/5 Bloqueios X)
           </div>
           <q-btn flat dense icon="close" @click="showCollapseDialog = false" />
         </q-card-section>
         <q-card-section class="text-body2 q-gutter-y-sm">
-          <div v-if="isGhoul">
-            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Coração</b> para resistir ao <b>Surto Feral</b>!
-          </div>
-          <div v-else>
+          <div>
             Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Ferro</b> ou <b>+Coração</b> para resistir ao <b>Colapso Celular</b>!
           </div>
 
@@ -153,7 +132,6 @@
         </q-card-section>
         <q-card-actions align="right">
           <q-btn
-            v-if="!isGhoul"
             outline
             color="warning"
             label="Rolar +Ferro"
@@ -178,14 +156,10 @@ import { boxIcon } from 'src/lib/tracks';
 import { moveRoll } from 'src/lib/roll';
 import {
   CONTAMINATION_TICKS,
-  GHOUL_ASSET_ID,
   addContaminationTicks,
   applyContaminationTreatment,
   clampHealthToContamination,
-  findCharacterAsset,
   getContaminationTotalTicks,
-  getEffectiveMaxHealth,
-  getGhoulIgnoredBlocks,
 } from 'src/lib/wasteforgedHelpers';
 import IInput from 'src/components/Widgets/IInput.vue';
 
@@ -214,9 +188,6 @@ export default defineComponent({
     const updateValue = () => ctx.emit('update:modelValue', data.value);
 
     const totalTicks = computed(() => getContaminationTotalTicks(data.value));
-    const ghoulAsset = computed(() => findCharacterAsset(campaign.data.character, GHOUL_ASSET_ID));
-    const isGhoul = computed(() => Boolean(ghoulAsset.value));
-    const ghoulIgnored = computed(() => getGhoulIgnoredBlocks(campaign.data.character));
 
     const effectiveDiff = computed((): number => {
       const prot = data.value.protectedSteps || 0;
@@ -225,7 +196,6 @@ export default defineComponent({
       return Math.max(0, data.value.difficulty - prot);
     });
 
-    const showGhoulChoice = ref(false);
     const showCollapseDialog = ref(false);
     const collapseRollText = ref('');
 
@@ -256,8 +226,6 @@ export default defineComponent({
       if (res.cellularCollapseTriggered) {
         collapseRollText.value = '';
         showCollapseDialog.value = true;
-      } else if (res.canChooseGhoulMetabolism) {
-        showGhoulChoice.value = true;
       }
       updateValue();
     };
@@ -271,25 +239,6 @@ export default defineComponent({
           ticks--;
         }
       }
-      updateValue();
-    };
-
-    const resolveGhoulChoice = (healInstead: boolean) => {
-      const char = campaign.data.character;
-      if (healInstead) {
-        if (ghoulAsset.value) ghoulAsset.value.ghoulMetabolismUsed = true;
-        const maxH = getEffectiveMaxHealth(char);
-        char.tracks.health.value = Math.min(maxH, char.tracks.health.value + 1);
-        $q.notify({ message: 'Metabolismo Irradiado: +1 Saúde (1×/cena).', color: 'positive', timeout: 1800 });
-      } else {
-        data.value.blocks = Math.min(5, data.value.blocks + 1);
-        clampHealthToContamination(char);
-        if (data.value.blocks >= 5) {
-          collapseRollText.value = '';
-          showCollapseDialog.value = true;
-        }
-      }
-      showGhoulChoice.value = false;
       updateValue();
     };
 
@@ -334,15 +283,12 @@ export default defineComponent({
     return {
       data,
       totalTicks,
-      ghoulIgnored,
-      isGhoul,
       effectiveDiff,
       btnSize,
       diffOpts,
       boxIcon,
       showNotes,
       notesIcon,
-      showGhoulChoice,
       showCollapseDialog,
       collapseRollText,
       setProtected,
@@ -350,7 +296,6 @@ export default defineComponent({
       toggleBox,
       increment,
       decrement,
-      resolveGhoulChoice,
       treatContamination,
       rollCollapse,
       updateValue,

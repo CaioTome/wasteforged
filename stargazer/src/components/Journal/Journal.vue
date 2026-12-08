@@ -5,8 +5,7 @@
       v-model="filter"
       class="col-grow q-mb-sm"
       dense
-      standout="bg-blue-grey text-white"
-      :input-style="{ color: '#ECEFF4' }"
+      outlined
       debounce="500"
       clearable
       :label="$t('journal.searchPlaceholder')"
@@ -86,8 +85,7 @@
       <q-card-section>
         <q-file
           v-model="imageToLoad"
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           :label="$t('journal.selectImage')"
           accept="image/*"
         />

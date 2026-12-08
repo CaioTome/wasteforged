@@ -85,7 +85,8 @@ async function closeLeftDrawerIfOpen(page) {
 
 async function selectQuasarOption(page, selectLocator, matcher, fallbackIndex = -1) {
   await selectLocator.click();
-  const menu = page.locator('.q-menu:visible').last();
+  await page.waitForTimeout(150);
+  const menu = page.locator('.q-menu:visible:has(.q-item)').last();
   await menu.waitFor({ state: 'visible', timeout: 5000 });
   const items = menu.locator('.q-item');
   const count = await items.count();
@@ -269,8 +270,8 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
 
-    // 1. /campaign: Campaign name, Faction, 3 Wasteforged Setting Truths (including Subtable)
-    await sess.page.locator('a[href="#/campaign"]').click();
+    // 1. /campaign: Campaign name, Faction (Truths removed in Pip-Boy v1.0)
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
     await sess.page.locator('.q-page input').first().waitFor({ state: 'visible', timeout: 5000 });
 
     const campaignNameInput = sess.page.locator('.q-page input').first();
@@ -280,22 +281,10 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
     const factionsContent = await ensureExpansionOpen(factionsExp);
     await factionsContent.locator('input').nth(0).fill('Pacto de Ferro');
     await factionsContent.locator('input').nth(1).fill('Dominion');
-
-    // Expand Truths accordion & Truth 02 (with Subtable) + 01 + 05
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i }).first();
-    await ensureExpansionOpen(truthsExp);
-    const truth2 = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
-    await truth2.waitFor({ state: 'visible', timeout: 5000 });
-    await selectQuasarOption(sess.page, truth2.locator('.q-select').first(), /Guerra Total e Nuclear/i);
-    await truth2.locator('.q-select').nth(1).waitFor({ state: 'visible', timeout: 5000 });
-    await truth2.locator('button:has(i.mdi-dice-6)').nth(1).click();
-
-    await sess.page.locator('[id="Wasteforged/Setting_Truths/01_como_era_antes"] button:has(i.mdi-dice-6)').first().click();
-    await sess.page.locator('[id="Wasteforged/Setting_Truths/05_tecnologia"] button:has(i.mdi-dice-6)').first().click();
-    await sess.page.waitForTimeout(700);
+    await sess.page.waitForTimeout(300);
 
     // 2. /: Character Name, Pronouns, Callsign, Stats (3,2,2,1,1), Starship + 2 assets
-    await sess.page.locator('a[href="#/"]').click();
+    await sess.page.locator('a[href="#/"]').first().click();
     await sess.page.locator('#top').waitFor({ state: 'visible', timeout: 5000 });
 
     await sess.page.locator('#top input').nth(0).fill('Alden Korr');
@@ -310,15 +299,13 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
       await statInputs.nth(i).fill(statValues[i]);
     }
 
-    // Add 3 assets: toggle OFF Somente Recomendados so all SF Paths also appear cleanly
-    await sess.page.locator('a[href="#/assets"]').click();
+    // Add 3 official assets directly from Starforged + Sundered Isles catalog
+    await sess.page.locator('a[href="#/assets"]').first().click();
     await sess.page.locator('.q-page .q-expansion-item button').first().waitFor({ state: 'visible', timeout: 5000 });
     await sess.page.locator('.q-page .q-expansion-item button').first().click();
     const assetDlg = sess.page.locator('.q-dialog:visible').last();
     await assetDlg.waitFor({ state: 'visible', timeout: 5000 });
 
-    await assetDlg.locator('.q-drawer .q-toggle').first().click();
-    await sess.page.waitForTimeout(150);
     const catSelect = assetDlg.locator('.q-drawer .q-select').first();
     await selectQuasarOption(sess.page, catSelect, /^(all|todos|todas)$/i, 0);
 
@@ -340,7 +327,7 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
     }
 
     // 3. /challenges: Rename starting Vow (Formidable) & add Threat Clock
-    await sess.page.locator('a[href="#/challenges"]').click();
+    await skipIntroAndWaitReady(sess.page, '#/challenges');
     await sess.page.locator('#vows').waitFor({ state: 'visible', timeout: 5000 });
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
@@ -367,20 +354,17 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
     // 4. Reload and assert full PT-BR persistence & zero English tab leaks
     await sess.page.reload({ waitUntil: 'domcontentloaded' });
     await skipIntroAndWaitReady(sess.page, '#/');
+    await sess.page.locator('a[href="#/"]').first().click();
+    await sess.page.locator('#top input').first().waitFor({ state: 'visible', timeout: 5000 });
 
-    const tabsText = await sess.page.locator('.q-header .q-tabs').innerText();
+    const tabsText = await sess.page.locator('.q-header .pip-main-tabs').innerText();
     assert.ok(!/\b(Campaign|Challenges|Sector)\b/i.test(tabsText), `English tab leaked after reload: ${tabsText}`);
-    assert.equal((await sess.page.locator('a[href="#/"]').textContent()).trim(), 'Alden Korr');
+    assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Alden Korr');
 
     const persisted = await readIdbStore(sess.page, 'campaign');
     const c = persisted[0];
     assert.equal(c.name, 'Crônicas da Fenda Carmesim');
     assert.equal(c.factions[0].name, 'Pacto de Ferro');
-    assert.ok(
-      c.truths['Wasteforged/Setting_Truths/01_como_era_antes'] &&
-        c.truths['Wasteforged/Setting_Truths/02_o_que_aconteceu'] &&
-        c.truths['Wasteforged/Setting_Truths/05_tecnologia']
-    );
     assert.deepEqual(c.character.stats, { edge: 3, heart: 2, iron: 2, shadow: 1, wits: 1 });
     assert.equal(c.character.assets.length, 3);
     assert.equal(c.character.vows[0].name, 'Encontrar a Frota Perdida');
@@ -406,7 +390,7 @@ test('T4-02: Exploração de Setor & Geração Procedural via Oráculos em PT-BR
     const sectorNameInput = sess.page.locator('.q-page .q-input').nth(1).locator('input');
     await sectorNameInput.fill('Setor Nebulosa');
     const regionSelect = sess.page.locator('.q-page .q-select').nth(1);
-    await selectQuasarOption(sess.page, regionSelect, /zona zero|expanse|expans[ãa]o/i, 2);
+    await selectQuasarOption(sess.page, regionSelect, /zona irradiada|zona zero|expanse|expans[ãa]o/i, 2);
 
     // 2. Click hex h-2-2 twice -> location -> Go here
     await clickHexCenter(sess.page, 'h-2-2');
@@ -425,7 +409,7 @@ test('T4-02: Exploração de Setor & Geração Procedural via Oráculos em PT-BR
     const planetContent = await ensureExpansionOpen(
       sess.page
         .locator('#oracles .oracles')
-        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Biomas & Terreno|Planet/i }) })
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Locais & Terreno|Biomas & Terreno|Planet/i }) })
         .first()
     );
     await selectQuasarOption(sess.page, planetContent.locator('.q-select').nth(1), /vital/i, 10);
@@ -442,7 +426,7 @@ test('T4-02: Exploração de Setor & Geração Procedural via Oráculos em PT-BR
     const settContent = await ensureExpansionOpen(
       sess.page
         .locator('#oracles .oracles')
-        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Enclaves|Settlement/i }) })
+        .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Assentamentos|Enclaves|Settlement/i }) })
         .first()
     );
     await settContent.locator('button:has(i.mdi-dice-multiple)').click();
@@ -465,15 +449,15 @@ test('T4-02: Exploração de Setor & Geração Procedural via Oráculos em PT-BR
     await sess.page.locator('.hexmap svg image.ship').first().waitFor({ state: 'visible', timeout: 5000 });
     await sess.page.locator('.hexmap svg image.icon').first().waitFor({ state: 'visible', timeout: 5000 });
 
-    // 4. Filter by biomas/planets & search by planet name
+    // 4. Filter by locais/planets & search by planet name
     const filtersSelect = sess.page.locator('.q-page .q-select').nth(2);
-    await selectQuasarOption(sess.page, filtersSelect, /bioma|planet|planeta/i, 1);
+    await selectQuasarOption(sess.page, filtersSelect, /locais|bioma|planet|planeta/i, 1);
     await sess.page.keyboard.press('Escape');
     const searchInput = sess.page.locator('.q-page .q-input').nth(2).locator('input');
     await searchInput.fill(planetName);
     await sess.page.waitForTimeout(650);
 
-    assert.ok((await sess.page.locator('.q-page').first().innerText()).includes(planetName));
+    assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes(planetName.toLowerCase()));
 
     // Verify canonical English enums in StargazerDB
     const rows = await waitForIdb(
@@ -598,20 +582,12 @@ test('T4-03: Cena de Ação, Rolagem de Dados, Queima de Ímpeto & Diário em PT
 });
 
 // T4-04
-test('T4-04: Verdades Vivas, Indicador Dia/Noite, Sobrevivência e Persistência Entre Rotas', async () => {
+test('T4-04: Sobrevivência, Impactos, Propósitos e Persistência Entre Rotas (Pip-Boy)', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
-    await skipIntroAndWaitReady(sess.page, '#/campaign');
-
-    // Select a Living Truths preset activating Night Predators + Persistent Hazard
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i }).first();
-    await ensureExpansionOpen(truthsExp);
-    await sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i }).locator('button.q-btn--outline').first().click();
-    await sess.page.waitForTimeout(300);
-
     // Character customization + Impact mark + Vow progress + Combat move visibility across routes
-    await sess.page.locator('a[href="#/"]').click();
+    await skipIntroAndWaitReady(sess.page, '#/');
     await sess.page.locator('#top input').first().fill('Soren Vale');
     const impactsRow = sess.page.locator('#impacts').locator('..');
     const firstImpact = impactsRow.locator('.q-checkbox').first();
@@ -619,7 +595,7 @@ test('T4-04: Verdades Vivas, Indicador Dia/Noite, Sobrevivência e Persistência
     const ptImpactLabel = (await firstImpact.innerText()).trim();
     assert.notEqual(ptImpactLabel, 'Wounded');
 
-    await sess.page.locator('a[href="#/challenges"]').click();
+    await skipIntroAndWaitReady(sess.page, '#/challenges');
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
     await vowTrack.locator('textarea, input').first().fill('Proteger o Enclave');
@@ -642,6 +618,7 @@ test('T4-04: Verdades Vivas, Indicador Dia/Noite, Sobrevivência e Persistência
 
     await sess.page.reload({ waitUntil: 'domcontentloaded' });
     await skipIntroAndWaitReady(sess.page, '#/');
+    await sess.page.locator('#top input').first().waitFor({ state: 'visible', timeout: 5000 });
     assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Soren Vale');
     assert.equal(await sess.page.locator('#impacts').locator('..').locator('.q-checkbox').first().getAttribute('aria-checked'), 'true');
 
@@ -766,8 +743,8 @@ test('T4-06: Migração de Save Legado (Pré-i18n) + Backup/Restore JSON em PT-B
     });
 
     await skipIntroAndWaitReady(sess.page, '#/');
-    assert.equal((await sess.page.locator('a[href="#/"]').textContent()).trim(), 'Dax Mercer');
-    assert.equal((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campanha');
+    assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Dax Mercer');
+    assert.match(await sess.page.locator('.q-header').innerText(), /STAT.*INV.*DATA.*MAP.*RADIO/is);
 
     // Export Campaign JSON
     const leftDrawer = await ensureLeftDrawerOpen(sess.page);
@@ -821,7 +798,7 @@ test('T4-06: Migração de Save Legado (Pré-i18n) + Backup/Restore JSON em PT-B
     assert.ok((await sess.page.locator('.q-page').first().innerText()).includes('Dust Station'));
     assert.equal(await sess.page.locator('.hexmap svg text.search-label').count(), 0);
     await ensureExpansionOpen(sess.page.locator('.q-page .q-expansion-item .q-expansion-item').first());
-    assert.ok((await sess.page.locator('.q-page').first().innerText()).includes('Aridia'));
+    assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes('aridia'));
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -888,9 +865,9 @@ test('T4-07: Conteúdo Customizado do Jogador (Oráculo + Asset) & Isolamento XS
     }
 
     // 2. Custom Asset with XSS payload + Portuguese accents on /assets
-    await sess.page.locator('a[href="#/assets"]').click();
-    await sess.page.locator('.q-page .q-expansion-item button').first().waitFor({ state: 'visible', timeout: 5000 });
-    await sess.page.locator('.q-page .q-expansion-item button').first().click();
+    await skipIntroAndWaitReady(sess.page, '#/assets');
+    await sess.page.locator('.q-page .q-expansion-item button:has(.q-icon:text-is("add_circle"))').first().waitFor({ state: 'visible', timeout: 5000 });
+    await sess.page.locator('.q-page .q-expansion-item button:has(.q-icon:text-is("add_circle"))').first().click();
     const assetDlg = sess.page.locator('.q-dialog:visible').last();
     await assetDlg.waitFor({ state: 'visible', timeout: 5000 });
     await assetDlg.locator('.q-drawer .q-item').first().click();
@@ -930,7 +907,7 @@ test('T4-07: Conteúdo Customizado do Jogador (Oráculo + Asset) & Isolamento XS
     assert.ok(storedAssets[0].items[0].text.includes('Manobras de evasão ágil.'));
 
     await ensureExpansionOpen(sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /\(1\)/ }).first());
-    assert.ok((await sess.page.locator('.q-page').first().innerText()).includes('Corsário Estelar'));
+    assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes('corsário estelar'));
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

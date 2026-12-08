@@ -1,8 +1,16 @@
 <template>
   <div class="content-start items-start">
     <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
+      default-opened
+      class="overflow-hidden oracles q-mb-sm"
+      header-class="text-h6"
+      :label="$t('oracles.categories.fallout4')"
+    >
+      <o-fallout4 class="q-pa-xs" />
+    </q-expansion-item>
+
+    <q-expansion-item
+      class="overflow-hidden oracles q-mb-sm"
       header-class="text-h6"
       :label="$t('oracles.categories.wasteforged')"
     >
@@ -10,8 +18,7 @@
     </q-expansion-item>
 
     <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
+      class="overflow-hidden oracles q-mb-sm"
       header-class="text-h6"
       :label="$t('oracles.categories.core')"
     >
@@ -19,17 +26,7 @@
     </q-expansion-item>
 
     <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
-      header-class="text-h6"
-      :label="$t('oracles.categories.space')"
-    >
-      <o-space />
-    </q-expansion-item>
-
-    <q-expansion-item
-      class="shadow-1 overflow-hidden oracles q-mb-sm"
-      style="border-radius: 4px"
+      class="overflow-hidden oracles q-mb-sm"
       header-class="text-h6"
       :label="$t('oracles.categories.planet')"
     >
@@ -143,7 +140,7 @@ import { NewCustomOracle } from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
 import { deepCopy } from 'src/lib/util';
 
-import OSpace from './OSpace.vue';
+import OFallout4 from './OFallout4.vue';
 import OPlanet from './OPlanet.vue';
 import OSettlement from './OSettlement.vue';
 import OStarship from './OStarship.vue';
@@ -162,8 +159,8 @@ import OWasteforged from './OWasteforged.vue';
 export default defineComponent({
   name: 'Oracles',
   components: {
+    OFallout4,
     OWasteforged,
-    OSpace,
     OCore,
     OCreature,
     OPlanet,
@@ -204,5 +201,6 @@ export default defineComponent({
 
 <style lang="sass">
 .oracles
-  background: rgba(74, 51, 37, 0.55)
+  background: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
 </style>

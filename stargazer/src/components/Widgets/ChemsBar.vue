@@ -12,9 +12,6 @@
       <q-item-section>
         <div class="row items-center q-gutter-xs">
           <span class="sf-header text-h6">Fármacos &amp; Kit Médico (Chems)</span>
-          <q-badge v-if="chemistAsset && chemistAsset.track" color="secondary" class="wf-mono">
-            Doses: {{ chemistAsset.track.value }}/{{ chemistAsset.track.max }}
-          </q-badge>
           <q-chip
             v-if="chems.combatChemActive"
             dense
@@ -133,15 +130,13 @@ import { IChemState, IStats } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
 import { moveRoll } from 'src/lib/roll';
 import {
-  CHEMIST_ASSET_ID,
   NewChemState,
   NewContaminationTrack,
   applyContaminationTreatment,
-  findCharacterAsset,
   getEffectiveMaxHealth,
 } from 'src/lib/wasteforgedHelpers';
 
-type PaymentMode = 'dose' | 'supply' | 'checkGear' | 'free';
+type PaymentMode = 'supply' | 'checkGear' | 'free';
 
 export default defineComponent({
   name: 'ChemsBar',
@@ -166,20 +161,10 @@ export default defineComponent({
 
     const chems = computed<IChemState>(() => campaign.data.character.chems || fallbackChems);
 
-    const chemistAsset = computed(() => findCharacterAsset(campaign.data.character, CHEMIST_ASSET_ID));
-    const hasChemistFormula = computed(() => Boolean(chemistAsset.value?.items?.[2]?.marked));
-
-    const paymentMode = ref<PaymentMode>(chemistAsset.value ? 'dose' : 'supply');
+    const paymentMode = ref<PaymentMode>('supply');
 
     const paymentOptions = computed(() => {
       const opts: Array<{ label: string; value: PaymentMode; disable?: boolean }> = [];
-      if (chemistAsset.value?.track) {
-        opts.push({
-          label: `-1 Dose (${chemistAsset.value.track.value})`,
-          value: 'dose',
-          disable: chemistAsset.value.track.value <= 0,
-        });
-      }
       opts.push({
         label: 'Sacrificar Supr. (-1)',
         value: 'supply',
@@ -206,14 +191,6 @@ export default defineComponent({
     const payCost = (): boolean => {
       const char = campaign.data.character;
       gearCheckText.value = '';
-      if (paymentMode.value === 'dose') {
-        if (!chemistAsset.value?.track || chemistAsset.value.track.value <= 0) {
-          $q.notify({ message: 'Sem doses no Estoque de Doses.', color: 'negative', timeout: 1500 });
-          return false;
-        }
-        chemistAsset.value.track.value -= 1;
-        return true;
-      }
       if (paymentMode.value === 'supply') {
         if (char.tracks.supply.value <= 0) {
           $q.notify({ message: 'Suprimentos em 0! Use Conferir Equipamento.', color: 'negative', timeout: 1500 });
@@ -250,23 +227,15 @@ export default defineComponent({
       if (kind === 'stimpak') {
         const maxH = getEffectiveMaxHealth(char);
         char.tracks.health.value = Math.min(maxH, char.tracks.health.value + 2);
-        if (hasChemistFormula.value) {
-          char.tracks.momentum.value = Math.min(char.tracks.momentum.max, char.tracks.momentum.value + 1);
-        }
         $q.notify({
-          message: hasChemistFormula.value
-            ? 'Stimpak aplicado: +2 Saúde e +1 Ímpeto (Fórmula Potencializada).'
-            : 'Stimpak aplicado: +2 Saúde.',
+          message: 'Stimpak aplicado: +2 Saúde.',
           color: 'positive',
           timeout: 1800,
         });
       } else if (kind === 'radaway') {
-        const extra = hasChemistFormula.value ? 1 : 0;
-        applyContaminationTreatment(char, extra);
+        applyContaminationTreatment(char, 0);
         $q.notify({
-          message: hasChemistFormula.value
-            ? 'RadAway potencializado aplicado (-2 caixas / bloqueio).'
-            : 'RadAway aplicado (-1 caixa / bloqueio).',
+          message: 'RadAway aplicado (-1 caixa / bloqueio).',
           color: 'info',
           timeout: 1800,
         });
@@ -293,7 +262,6 @@ export default defineComponent({
     return {
       expanded,
       chems,
-      chemistAsset,
       paymentMode,
       paymentOptions,
       selectedStat,

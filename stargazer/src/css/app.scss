@@ -1,4 +1,12 @@
-// app global css in SCSS form
+// Pip-Boy 3000 Mk IV — Global Styles
+
+@font-face {
+  font-family: ShareTechMono;
+  font-style: normal;
+  font-weight: 400;
+  src: url(../fonts/ShareTechMono-Regular.ttf);
+}
+
 @font-face {
   font-family: Teko;
   src: url(../fonts/Teko_Medium.10.ttf);
@@ -42,34 +50,22 @@
   src: url(../fonts/OpenSans-BoldItalic.ttf);
 }
 
-body {
-  font-family: OpenSans;
-}
+:root {
+  --sf-card-bg: #09170c;
+  --sf-text-color: #c8ffd8;
+  --sf-dark-bg: #040c06;
+  --wf-hazard-color: #b8ff29;
 
-button,
-input,
-optgroup,
-select,
-textarea {
-  font-family: inherit;
-}
-
-.q-tab__label {
-  font-family: Convergence;
-}
-
-// declare a class which applies it
-.sf-header {
-  font-family: 'Teko';
-  letter-spacing: 0.04em;
-}
-
-.wf-mono {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-}
-
-.wf-tactical-card {
-  border-left: 3px solid var(--q-primary);
+  --pip-bg-deep: #040c06;
+  --pip-bg-surface: #09170c;
+  --pip-phosphor: #18ff62;
+  --pip-phosphor-mid: #12b847;
+  --pip-phosphor-dim: #0c4d20;
+  --pip-glow: rgba(24, 255, 98, 0.34);
+  --pip-glow-soft: rgba(24, 255, 98, 0.14);
+  --pip-border: rgba(24, 255, 98, 0.42);
+  --pip-border-strong: rgba(24, 255, 98, 0.85);
+  --pip-rad: #ff4d36;
 }
 
 html {
@@ -80,18 +76,20 @@ html {
 body {
   height: 100%;
   overflow-x: clip;
-}
-
-:root {
-  --sf-card-bg: #241e19;
-  --sf-text-color: #f2eadf;
-  --sf-dark-bg: #181411;
-  --wf-hazard-color: #8bc34a;
+  font-family: Encode, OpenSans, sans-serif;
 }
 
 body.body--dark {
   color: var(--sf-text-color);
-  background: var(--sf-dark-bg);
+  background: var(--pip-bg-deep);
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit;
 }
 
 #q-app {
@@ -100,4 +98,151 @@ body.body--dark {
 
 #q-app > div {
   height: 100%;
+}
+
+.q-tab__label,
+.pip-mono,
+.wf-mono {
+  font-family: ShareTechMono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.sf-header {
+  font-family: ShareTechMono, Teko, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+// Scaleform-style phosphor filter applied across all img icons and HexMap SVG images
+.pip-icon,
+.q-icon img,
+svg g.icons image,
+svg image.ship {
+  filter: url(#pipboy-phosphor) drop-shadow(0 0 3px var(--pip-glow));
+}
+
+// Angular Pip-Boy UI chrome
+.q-card {
+  border-radius: 2px;
+  border: 1px solid var(--pip-border);
+  background-color: var(--pip-bg-surface);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), inset 0 0 18px var(--pip-glow-soft);
+}
+
+.q-btn {
+  border-radius: 2px;
+}
+
+.q-chip,
+.q-badge {
+  border-radius: 2px;
+}
+
+.wf-tactical-card {
+  border: 1px solid var(--pip-border);
+  border-left: 3px solid var(--pip-phosphor);
+  border-radius: 2px;
+  background-color: var(--pip-bg-surface);
+}
+
+.pip-frame {
+  position: relative;
+  border: 1px solid var(--pip-border);
+  border-top: 2px solid var(--pip-phosphor);
+  background: var(--pip-bg-surface);
+  border-radius: 0;
+}
+
+// Unified Pip-Boy input styling (replaces legacy standout="bg-blue-grey text-white")
+.q-field--standout.q-field--dark .q-field__control,
+.q-field--outlined.q-field--dark .q-field__control {
+  border-radius: 2px;
+  background: rgba(12, 46, 22, 0.35);
+}
+
+.q-field--standout.q-field--dark .q-field__control:before,
+.q-field--outlined.q-field--dark .q-field__control:before {
+  border: 1px solid var(--pip-border);
+}
+
+.q-field--standout.q-field--highlighted .q-field__control,
+.q-field--outlined.q-field--focused .q-field__control {
+  background: rgba(24, 255, 98, 0.12) !important;
+  box-shadow: 0 0 8px var(--pip-glow-soft);
+}
+
+.q-field--standout.q-field--highlighted .q-field__native,
+.q-field--standout.q-field--highlighted .q-field__prefix,
+.q-field--standout.q-field--highlighted .q-field__suffix,
+.q-field--standout.q-field--highlighted .q-field__input,
+.q-field--standout.q-field--highlighted .q-field__label,
+.q-field--standout.q-field--highlighted .q-icon {
+  color: var(--pip-phosphor) !important;
+}
+
+.q-field--dark .q-field__native,
+.q-field--dark .q-field__prefix,
+.q-field--dark .q-field__suffix,
+.q-field--dark .q-field__input {
+  color: var(--sf-text-color);
+}
+
+.q-field--dark .q-field__label {
+  color: var(--pip-phosphor-mid);
+}
+
+.q-drawer--dark {
+  background: var(--pip-bg-deep);
+  border-color: var(--pip-border);
+}
+
+.q-separator--dark {
+  background: var(--pip-border);
+}
+
+.q-menu--dark {
+  background: var(--pip-bg-surface);
+  border: 1px solid var(--pip-border);
+  border-radius: 2px;
+}
+
+// Subtle flicker-free CRT scanline overlay (enabled by default, toggleable)
+.crt::before {
+  content: ' ';
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 2px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+  opacity: 0.12;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.crt::after {
+  content: ' ';
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.32) 100%);
+  opacity: 0.42;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.pip-boot-screen {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--pip-bg-deep);
+  text-shadow: 0 0 8px var(--pip-glow);
 }

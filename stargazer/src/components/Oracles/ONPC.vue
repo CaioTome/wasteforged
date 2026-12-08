@@ -72,7 +72,9 @@ export default defineComponent({
       },
       Save: (args: { sector: number; cell: number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as INPC;
-        useCampaign().data.sectors[args.sector].cells[args.cell].npcs.unshift(storeCopy);
+        const c = useCampaign();
+        c.data.sectors[args.sector].cells[args.cell].npcs.unshift(storeCopy);
+        c.ensureCellLocation(args.sector, args.cell);
       },
     };
     return {

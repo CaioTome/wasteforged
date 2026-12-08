@@ -3,18 +3,8 @@ import {
   IChemState,
   IContaminationTrack,
   IScrapLedger,
-  ISGAsset,
   IWealthTrack,
 } from 'src/components/models';
-
-export const GHOUL_ASSET_ID = 'wasteforged-path-ghoul-filho-da-radiacao';
-export const CHEMIST_ASSET_ID = 'wasteforged-path-quimico-do-ermo-chems';
-export const DEVOUT_ASSET_ID = 'wasteforged-path-devoto-da-contaminacao';
-export const POWER_ARMOR_ASSET_ID = 'wasteforged-support-vehicle-power-armor';
-export const HEAVY_WEAPONS_ASSET_ID = 'wasteforged-path-armamento-pesado-fat-man';
-export const STEALTH_BOY_ASSET_ID = 'wasteforged-path-stealth-boy';
-export const RADIO_ASSET_ID = 'wasteforged-path-voz-do-ermo';
-export const DECON_ARCH_ASSET_ID = 'wasteforged-module-arco-de-descontaminacao';
 
 export const CONTAMINATION_TICKS: Record<number, number> = {
   1: 1, // Problemático (1/4 caixa)
@@ -43,25 +33,15 @@ export const NewChemState = (): IChemState => ({
   combatChemActive: false,
 });
 
-export const findCharacterAsset = (character: ICharacter, assetId: string): ISGAsset | undefined => {
-  return character.assets.find((a) => a.id === assetId || a.dfId === assetId);
-};
-
-export const hasActiveAsset = (character: ICharacter, assetId: string): boolean => {
-  return Boolean(findCharacterAsset(character, assetId));
-};
-
-export const getGhoulIgnoredBlocks = (character: ICharacter): number => {
-  return hasActiveAsset(character, GHOUL_ASSET_ID) ? 2 : 0;
-};
-
 export const getEffectiveContaminationBlocks = (character: ICharacter): number => {
-  const blocks = character.contamination?.blocks || 0;
-  return Math.max(0, blocks - getGhoulIgnoredBlocks(character));
+  return Math.max(0, character.contamination?.blocks || 0);
 };
 
 export const getEffectiveMaxHealth = (character: ICharacter): number => {
-  return Math.max(character.tracks.health.min, character.tracks.health.max - getEffectiveContaminationBlocks(character));
+  return Math.max(
+    character.tracks.health.min,
+    character.tracks.health.max - getEffectiveContaminationBlocks(character)
+  );
 };
 
 export const clampHealthToContamination = (character: ICharacter): void => {
@@ -107,7 +87,7 @@ export const applyContaminationTreatment = (
     setContaminationBoxesFromTicks(cont, nextTicks);
   }
 
-  // Caixas extras (ex.: RadAway ou Arco de Descontaminação)
+  // Caixas extras (ex.: RadAway)
   if (extraBoxes > 0) {
     const curTicks = getContaminationTotalTicks(cont);
     const needed = extraBoxes * 4;
@@ -136,17 +116,14 @@ export const addContaminationTicks = (
 ): {
   addedTicks: number;
   overflowCount: number;
-  canChooseGhoulMetabolism: boolean;
   cellularCollapseTriggered: boolean;
 } => {
   if (!character.contamination) {
     character.contamination = NewContaminationTrack();
   }
   const cont = character.contamination;
-  const ghoulAsset = findCharacterAsset(character, GHOUL_ASSET_ID);
   let total = getContaminationTotalTicks(cont) + Math.max(0, ticksToAdd);
   let overflowCount = 0;
-  let canChooseGhoulMetabolism = false;
   let cellularCollapseTriggered = false;
 
   while (total >= 40) {
@@ -154,9 +131,6 @@ export const addContaminationTicks = (
     overflowCount++;
     if (cont.blocks >= 5) {
       cellularCollapseTriggered = true;
-    } else if (ghoulAsset && !ghoulAsset.ghoulMetabolismUsed && overflowCount === 1) {
-      // Deixa o modal de escolha do Ghoul decidir entre +1 Saúde (1x/cena) ou +1 Bloqueio X
-      canChooseGhoulMetabolism = true;
     } else {
       cont.blocks = Math.min(5, cont.blocks + 1);
     }
@@ -168,7 +142,6 @@ export const addContaminationTicks = (
   return {
     addedTicks: ticksToAdd,
     overflowCount,
-    canChooseGhoulMetabolism,
     cellularCollapseTriggered,
   };
 };

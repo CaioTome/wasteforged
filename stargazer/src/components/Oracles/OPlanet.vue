@@ -82,7 +82,12 @@ export default defineComponent({
 
     const regionSelect = ref<string>(ERegion.Terminus);
     const regionOpts = computed(() => getRegionOptions(config.data, t));
-    const planetClassOpts = computed(() => enumOptions(Object.values(EPClass), 'enums.planetClass'));
+    const planetClassOpts = computed(() =>
+      enumOptions(
+        Object.values(EPClass).filter((cls) => cls !== EPClass.Jovian && cls !== EPClass.Shattered),
+        'enums.planetClass'
+      )
+    );
 
     const poppers = ref({
       peril: '',
@@ -178,10 +183,12 @@ export default defineComponent({
       Save: (args: { sector: number; cell: number }) => {
         // prevent side effects from passing by reference
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IPlanet;
-        useCampaign().data.sectors[args.sector].cells[args.cell].planets.unshift(storeCopy);
+        const c = useCampaign();
+        c.data.sectors[args.sector].cells[args.cell].planets.unshift(storeCopy);
+        c.ensureCellLocation(args.sector, args.cell);
       },
       DescText: () => {
-        // data.value.description = oracle.description(['Planets', data.value.type]);
+        data.value.description = oracle.description(`Starforged/Oracles/Planets/${data.value.type}`);
       },
     };
 

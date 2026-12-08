@@ -1,28 +1,30 @@
 <template>
   <div>
     <q-expansion-item
-      :icon="`img:${icon.planet(data.type)}`"
+      :icon="`img:${icon.planet(data.name || data.description || data.type)}`"
       header-class="planet-header sf-header rounded-borders q-mb-sm"
       :label="data.name"
       :caption="$t('enums.sectorItem.Planet')"
     >
       <controls v-if="controls" @move="$emit('move', $event)" />
-      <div class="row q-gutter-sm q-mb-sm items-center no-wrap">
-        <name-input kind="planet" :planet-class="data.type" class="col-grow" :label="$t('common.name')" v-model="data.name" />
+      <div class="row q-col-gutter-xs q-mb-sm items-center">
+        <name-input kind="planet" :planet-class="data.type" class="col-12 col-sm" :label="$t('common.name')" v-model="data.name" />
         <q-select
+          class="col-grow col-sm-auto"
           :label="$t('common.type')"
           v-model="data.type"
           :options="planetClassOpts"
           map-options
           emit-value
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           dense
         />
-        <q-btn class="col-shrink" icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
-          <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-        </q-btn>
-        <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        <div class="col-auto row items-center no-wrap">
+          <q-btn icon="mdi-dice-6" color="primary" flat dense @click="rerollCard">
+            <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
+          </q-btn>
+          <q-btn v-if="config.data.edit" icon="delete" flat dense @click="$emit('delete')" />
+        </div>
       </div>
 
       <oracle-field-input
@@ -175,7 +177,12 @@ export default defineComponent({
     );
 
     const config = useConfig();
-    const planetClassOpts = computed(() => enumOptions(Object.values(EPClass), 'enums.planetClass'));
+    const planetClassOpts = computed(() =>
+      enumOptions(
+        Object.values(EPClass).filter((cls) => cls !== EPClass.Jovian && cls !== EPClass.Shattered),
+        'enums.planetClass'
+      )
+    );
     const planetBase = computed(() => `Starforged/Oracles/Planets/${data.value.type || EPClass.Rocky}`);
 
     const descriptionOpts = computed((): string[] => {
@@ -209,6 +216,7 @@ export default defineComponent({
 
 <style lang="sass">
 .planet-header
-  background-color: $planet
-  text-shadow: 1px 1px 1px $dark-page
+  background-color: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
+  color: var(--pip-phosphor)
 </style>

@@ -1,6 +1,10 @@
 import { EPClass } from 'src/components/models';
-import { StarNames } from 'src/data/starNames';
-import { getActiveLocale } from 'src/lib/dataforged';
+import {
+  FO4_CARAVAN_NAMES,
+  FO4_CLIMATE_CONDITIONS,
+  FO4_PLACES,
+  FO4_REGION_NAMES,
+} from 'src/lib/fallout4Oracles';
 import { generateFactionName } from 'src/lib/generators';
 import * as oracle from 'src/lib/oracles';
 
@@ -36,23 +40,18 @@ export const isCompositeNameKind = (kind: NameKind): boolean => {
 };
 
 export const rollSectorName = (): string => {
-  let prefix = cleanName(oracle.roll('Starforged/Oracles/Space/Sector_Name/Prefix'));
-  let suffix = cleanName(oracle.roll('Starforged/Oracles/Space/Sector_Name/Suffix'));
-  if (prefix === '—' || !prefix) prefix = cleanName(oracle.roll('Starforged/Oracles/Space/Sector_Name/Prefix'));
-  if (suffix === '—' || !suffix) suffix = cleanName(oracle.roll('Starforged/Oracles/Space/Sector_Name/Suffix'));
-  const isPt = getActiveLocale() === 'pt-BR';
-  const combined = isPt ? `${suffix} ${prefix}` : `${prefix} ${suffix}`;
-  return combined.replace(/—/g, '').replace(/\s+/g, ' ').trim();
+  return FO4_REGION_NAMES[Math.floor(Math.random() * FO4_REGION_NAMES.length)];
 };
 
 export const rollName = (kind: NameKind, opts?: NameOptions): string => {
   switch (kind) {
     case 'planet': {
-      const cls = resolvePlanetClass(opts?.planetClass);
-      return cleanName(oracle.roll(`Starforged/Oracles/Planets/${cls}/Sample Names`));
+      void opts;
+      const place = FO4_PLACES[Math.floor(Math.random() * FO4_PLACES.length)];
+      return place.result;
     }
     case 'star':
-      return oracle.star();
+      return FO4_CLIMATE_CONDITIONS[Math.floor(Math.random() * FO4_CLIMATE_CONDITIONS.length)];
     case 'character': {
       const given = cleanName(oracle.roll('Starforged/Oracles/Characters/Name/Given_Name'));
       const family = cleanName(oracle.roll('Starforged/Oracles/Characters/Name/Family_Name'));
@@ -63,7 +62,7 @@ export const rollName = (kind: NameKind, opts?: NameOptions): string => {
     case 'settlement':
       return cleanName(oracle.roll('Starforged/Oracles/Settlements/Name'));
     case 'starship':
-      return cleanName(oracle.roll('Starforged/Oracles/Starships/Name'));
+      return FO4_CARAVAN_NAMES[Math.floor(Math.random() * FO4_CARAVAN_NAMES.length)];
     case 'sector':
       return rollSectorName();
     case 'faction':
@@ -86,18 +85,21 @@ export const listRecommendedNames = (kind: NameKind, opts?: NameOptions): string
   switch (kind) {
     case 'planet': {
       const cls = resolvePlanetClass(opts?.planetClass);
-      return oracle.values(`Starforged/Oracles/Planets/${cls}/Sample Names`).map(cleanName).filter(Boolean);
+      const fo4Places = FO4_PLACES.map((p) => p.result);
+      const baseSamples = oracle.values(`Starforged/Oracles/Planets/${cls}/Sample Names`).map(cleanName).filter(Boolean);
+      return Array.from(new Set([...fo4Places, ...baseSamples]));
     }
     case 'star':
-      return [...StarNames];
+      return [...FO4_CLIMATE_CONDITIONS];
     case 'callsign':
       return oracle.values('Starforged/Oracles/Characters/Name/Callsign').map(cleanName).filter(Boolean);
     case 'settlement':
       return oracle.values('Starforged/Oracles/Settlements/Name').map(cleanName).filter(Boolean);
     case 'starship':
-      return oracle.values('Starforged/Oracles/Starships/Name').map(cleanName).filter(Boolean);
-    case 'character':
+      return [...FO4_CARAVAN_NAMES];
     case 'sector':
+      return [...FO4_REGION_NAMES];
+    case 'character':
     case 'faction':
       return generateNameBatch(kind, 12, opts);
   }

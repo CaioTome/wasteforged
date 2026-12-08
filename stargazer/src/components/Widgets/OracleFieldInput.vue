@@ -6,9 +6,8 @@
     :autogrow="autogrow"
     :clearable="clearable"
     dense
-    standout="bg-blue-grey text-white"
+    outlined
     :input-class="inputClass"
-    :input-style="{ color: '#ECEFF4' }"
     debounce="500"
   >
     <template v-slot:append>

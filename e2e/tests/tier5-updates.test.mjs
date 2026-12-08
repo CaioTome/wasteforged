@@ -70,31 +70,13 @@ test('T5-01: Quick Search Markdown, Truth Subtable & Collapsed Challenges', asyn
     await sess.page.keyboard.press('Escape');
     await qDlg.waitFor({ state: 'hidden', timeout: 5000 });
 
-    // 2. Setting Truths O Que Aconteceu option subtable does not duplicate text
-    await sess.page.locator('a[href="#/campaign"]').click();
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
-    await truthsExp.waitFor({ state: 'visible', timeout: 5000 });
-    await truthsExp.locator('.q-item').first().click();
-    const truth2 = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
-    await truth2.waitFor({ state: 'visible', timeout: 5000 });
-    await truth2.locator('.q-select').first().click();
-    await sess.page.locator('.q-menu:visible .q-item').nth(0).click();
-    await sess.page.waitForTimeout(150);
-    const subSelect = truth2.locator('.q-select').nth(1);
-    await subSelect.waitFor({ state: 'visible', timeout: 5000 });
-    await subSelect.click();
-    await sess.page.locator('.q-menu:visible .q-item').nth(0).click();
-    await sess.page.waitForTimeout(150);
-    const firstVal = await truth2.locator('textarea').first().inputValue();
-    await subSelect.click();
-    await sess.page.locator('.q-menu:visible .q-item').nth(1).click();
-    await sess.page.waitForTimeout(150);
-    const secondVal = await truth2.locator('textarea').first().inputValue();
-    assert.notEqual(secondVal, firstVal);
-    assert.ok(secondVal.length < firstVal.length + 120, 'Subtable switch must replace suffix instead of accumulating');
+    // 2. Campaign page no longer shows Verdades (removed in Pip-Boy v1.0)
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
+    const campText = await sess.page.locator('.q-page').innerText();
+    assert.doesNotMatch(campText, /\bVerdades\b|\bTruths\b/i);
 
     // 3. Collapsed Challenges accordions
-    await sess.page.locator('a[href="#/challenges"]').click();
+    await skipIntroAndWaitReady(sess.page, '#/challenges');
     await sess.page.locator('#vows').waitFor({ state: 'visible', timeout: 5000 });
     const clocksAdd = sess.page.locator('#clocks button:has(.q-icon:text-is("add_circle"))');
     await clocksAdd.click();
@@ -106,7 +88,7 @@ test('T5-01: Quick Search Markdown, Truth Subtable & Collapsed Challenges', asyn
   }
 });
 
-test('T5-02: Dedicated /assets Tab, Wasteforged Native Assets, Somente Recomendados & Sundered Isles', async () => {
+test('T5-02: Dedicated /assets Tab, Full Starforged + Sundered Isles Catalog (no WF custom assets)', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
@@ -121,20 +103,18 @@ test('T5-02: Dedicated /assets Tab, Wasteforged Native Assets, Somente Recomenda
     const dlg = sess.page.locator('.q-dialog:visible').last();
     await dlg.waitFor({ state: 'visible', timeout: 5000 });
 
-    // Switch category to All -> WF toggle shows 16 Wasteforged native assets
+    // Switch category to All -> filter by Starforged (nth(1)) and Sundered Isles (nth(2))
     await dlg.locator('.q-drawer .q-select').first().click();
     await sess.page.locator('.q-menu:visible .q-item').first().click();
-    await dlg.locator('.q-drawer .q-btn-toggle button').nth(1).click(); // WF button
+    await dlg.locator('.q-drawer .q-btn-toggle button').nth(1).click(); // SF button
     await sess.page.waitForTimeout(200);
-    const wfCount = await dlg.locator('.q-drawer .q-item').count();
-    assert.ok(wfCount >= 17, `Expected 16 Wasteforged assets + Custom action, got ${wfCount}`);
+    const sfCount = await dlg.locator('.q-drawer .q-item').count();
+    assert.ok(sfCount >= 87, `Expected >= 87 Starforged assets, got ${sfCount}`);
 
-    // Turn off "Somente Recomendados" and filter by Sundered Isles (nth(3))
-    await dlg.locator('.q-drawer .q-toggle').first().click();
-    await dlg.locator('.q-drawer .q-btn-toggle button').nth(3).click(); // SI button
+    await dlg.locator('.q-drawer .q-btn-toggle button').nth(2).click(); // SI button
     await sess.page.waitForTimeout(200);
     const siCount = await dlg.locator('.q-drawer .q-item').count();
-    assert.ok(siCount >= 18, `Expected Sundered Isles assets in filtered list, got ${siCount}`);
+    assert.ok(siCount >= 60, `Expected >= 60 Sundered Isles assets in full catalog, got ${siCount}`);
 
     // Select first Sundered Isles asset and add it
     await dlg.locator('.q-drawer .q-item').nth(1).click();
@@ -205,7 +185,7 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     await secondDlg.locator('.q-select').nth(1).click();
     const addMenu = sess.page.locator('.q-menu:visible').last();
     await addMenu.waitFor({ state: 'visible', timeout: 5000 });
-    await addMenu.locator('.q-item').filter({ hasText: /bioma|planet|planeta/i }).first().click();
+    await addMenu.locator('.q-item').filter({ hasText: /local|terreno|bioma|planet|planeta/i }).first().click();
     await secondDlg.locator('button:has(i.mdi-dice-6)').first().click();
     await sess.page.waitForTimeout(200);
     await secondDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
@@ -285,9 +265,9 @@ test('T5-05: Right Sidebar Keyboard Shortcuts (Ctrl+B, Alt+O/M/R) & Mobile 390x8
     await skipIntroAndWaitReady(desktopSess.page, '#/');
     // Toggle closed then open via Alt+M (Moves)
     await desktopSess.page.keyboard.press('Control+b');
-    await desktopSess.page.waitForTimeout(200);
+    await desktopSess.page.waitForTimeout(350);
     await desktopSess.page.keyboard.press('Alt+m');
-    await desktopSess.page.waitForTimeout(250);
+    await desktopSess.page.locator('#moves .q-expansion-item__content').first().waitFor({ state: 'visible', timeout: 5000 });
     const movesOpen = await desktopSess.page.locator('#moves .q-expansion-item__content').first().isVisible();
     assert.equal(movesOpen, true, 'Alt+M must open right drawer and expand Moves');
     assertNoConsoleOrPageErrors(desktopSess);
@@ -301,12 +281,12 @@ test('T5-05: Right Sidebar Keyboard Shortcuts (Ctrl+B, Alt+O/M/R) & Mobile 390x8
   });
   try {
     await skipIntroAndWaitReady(mobileSess.page, '#/');
-    await mobileSess.page.locator('.mobile-bottom-nav').waitFor({ state: 'visible', timeout: 5000 });
-    assert.equal(await mobileSess.page.locator('.mobile-bottom-nav .q-tab').count(), 5);
+    await mobileSess.page.locator('.pip-mobile-tabs').waitFor({ state: 'visible', timeout: 5000 });
+    assert.equal(await mobileSess.page.locator('.pip-mobile-tabs .pip-mobile-tab').count(), 5);
 
-    const routes = ['/', '/assets', '/challenges', '/combat', '/sector'];
+    const routes = ['/', '/assets', '/challenges', '/radio', '/sector'];
     for (const r of routes) {
-      await mobileSess.page.locator(`.mobile-bottom-nav a[href="#${r}"]`).click();
+      await mobileSess.page.locator(`.pip-mobile-tabs a[href="#${r}"]`).click();
       await mobileSess.page.waitForTimeout(250);
       const overflow = await mobileSess.page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth
@@ -326,14 +306,14 @@ test('T5-05: Right Sidebar Keyboard Shortcuts (Ctrl+B, Alt+O/M/R) & Mobile 390x8
   }
 });
 
-test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, Character Header, Journal Formatter, PT-BR Sector Order)', async () => {
-  const { starforged, starforgedPtBr } = await loadDataforgedEsm();
+test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInput, Character Header, Fallout 4 Region Names)', async () => {
+  const { starforged } = await loadDataforgedEsm();
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/campaign');
 
-    // 1. Campaign headers (Factions, Relationships, Truths) all use Teko font
+    // 1. Campaign headers (Factions, Relationships — no Truths)
     const headerFonts = await sess.page.evaluate(() => {
       const headers = Array.from(document.querySelectorAll('.q-page .q-expansion-item .sf-header span'));
       return headers.map((el) => ({
@@ -341,11 +321,8 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
         font: getComputedStyle(el).fontFamily,
       }));
     });
-    const tekoTitles = headerFonts.filter((h) => /Fac[çc][õo]es|Relacionamentos|Verdades/i.test(h.text));
-    assert.equal(tekoTitles.length, 3, `Expected 3 campaign section titles, got: ${JSON.stringify(headerFonts)}`);
-    for (const item of tekoTitles) {
-      assert.match(item.font, /Teko/i, `Expected Teko font for "${item.text}", got "${item.font}"`);
-    }
+    const campTitles = headerFonts.filter((h) => /Fac[çc][õo]es|Relacionamentos/i.test(h.text));
+    assert.equal(campTitles.length, 2, `Expected 2 campaign section titles (no Truths), got: ${JSON.stringify(headerFonts)}`);
 
     // 2 & 3. Sector: edit item without collapsing cell + OracleFieldInput (empty=dice -> filled=list -> clear=dice + free text)
     await sess.page.locator('a[href="#/sector"]').click();
@@ -402,27 +379,19 @@ test('T5-06: Improvements (Teko Truths, Sector No-Collapse & OracleFieldInput, C
     await sess.page.waitForTimeout(700);
     await popField.locator('button:has(i.mdi-dice-6)').waitFor({ state: 'visible', timeout: 5000 });
 
-    // 6. Sector name order: pt-BR generates Suffix + Prefix; en-US generates Prefix + Suffix
-    const ptSpace = starforgedPtBr['Oracle Categories'].find((c) => c.$id === 'Starforged/Oracles/Space');
-    const ptSectorCat = ptSpace.Oracles.find((c) => c.$id === 'Starforged/Oracles/Space/Sector_Name');
-    const ptPrefixes = new Set(ptSectorCat.Oracles.find((o) => o.$id.endsWith('/Prefix')).Table.map((r) => r.Result.trim()));
-    const ptSuffixes = new Set(ptSectorCat.Oracles.find((o) => o.$id.endsWith('/Suffix')).Table.map((r) => r.Result.trim()));
-
-    const sectorNameField = sess.page.locator('.q-page .q-field').filter({ hasText: /Nome do Setor/i }).first();
-    for (let i = 0; i < 4; i++) {
+    // 6. Fallout 4 Region name roll (no sci-fi Sector_Name)
+    const sectorNameField = sess.page.locator('.q-page .q-field').filter({ hasText: /Nome do Mapa|Nome do Setor/i }).first();
+    for (let i = 0; i < 3; i++) {
       await sectorNameField.locator('button:has(i.mdi-dice-6)').click();
       await sess.page.waitForTimeout(100);
       const val = (await sectorNameField.locator('input').inputValue()).trim();
-      const parts = val.split(/\s+/);
-      assert.equal(parts.length, 2, `Expected 2-word pt-BR sector name, got "${val}"`);
-      assert.ok(ptSuffixes.has(parts[0]), `Expected first word "${parts[0]}" to be in PT Suffixes (got "${val}")`);
-      assert.ok(ptPrefixes.has(parts[1]), `Expected second word "${parts[1]}" to be in PT Prefixes (got "${val}")`);
+      assert.ok(val.length > 3, `Expected non-empty Fallout 4 region name, got "${val}"`);
     }
 
     assert.ok(starforged['Oracle Categories'].length > 0);
 
     // 4. Character header: 1/3 left (no dice on Name/Callsign) + 2/3 justified textarea
-    await sess.page.locator('a[href="#/"]').click();
+    await skipIntroAndWaitReady(sess.page, '#/');
     await sess.page.locator('#top').waitFor({ state: 'visible', timeout: 5000 });
     assert.equal(await sess.page.locator('#top button:has(i.mdi-dice-6)').count(), 0, 'Character header Name/Callsign must not show dice button');
     assert.equal(await sess.page.locator('#top button:has(i.mdi-format-list-bulleted)').count(), 2, 'Character header Name & Callsign must show list buttons');
@@ -533,6 +502,83 @@ test('T5-07: Wasteforged Mechanics (Contaminação, Sucata, Drogas, Estadia & Es
       await radioBtn.click();
       await sess.page.waitForTimeout(200);
     }
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});
+
+test('T5-08: Pip-Boy v1.0 Theme, FO4MarkerPicker, Power Armor Marker & Responsive Viewports (360/768/1440)', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/');
+
+    // 1. Verify Pip-Boy phosphor theme & SVG feColorMatrix filter
+    const themeCheck = await sess.page.evaluate(() => {
+      const rootStyle = getComputedStyle(document.documentElement);
+      const phosphor = rootStyle.getPropertyValue('--pip-phosphor').trim();
+      const filter = document.querySelector('svg filter#pipboy-phosphor feColorMatrix');
+      return { phosphor, hasFilter: Boolean(filter) };
+    });
+    assert.ok(themeCheck.phosphor.length > 0, 'Expected --pip-phosphor CSS variable');
+    assert.equal(themeCheck.hasFilter, true, 'Expected #pipboy-phosphor SVG feColorMatrix filter');
+
+    // 2. Verify 5 Pip-Boy tabs & responsive layout on 360x800, 768x1024, 1440x900
+    const viewports = [
+      { width: 360, height: 800 },
+      { width: 768, height: 1024 },
+      { width: 1440, height: 900 },
+    ];
+    const routes = ['#/', '#/assets', '#/campaign', '#/sector', '#/radio'];
+    for (const vp of viewports) {
+      await sess.page.setViewportSize(vp);
+      for (const route of routes) {
+        await skipIntroAndWaitReady(sess.page, route);
+        await sess.page.waitForTimeout(120);
+        const overflow = await sess.page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        );
+        assert.ok(
+          overflow <= 12,
+          `Horizontal overflow on ${route} at ${vp.width}x${vp.height}: ${overflow}px`
+        );
+      }
+    }
+
+    // 3. Test FO4MarkerPicker, Power Armor marker & Player cursor on /sector (desktop)
+    await sess.page.setViewportSize({ width: 1440, height: 900 });
+    await skipIntroAndWaitReady(sess.page, '#/sector');
+    await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
+    const hexBox = await sess.page.locator('.hexmap').boundingBox();
+    assert.ok(hexBox);
+    await sess.page.mouse.click(hexBox.x + 120, hexBox.y + 120);
+    await sess.page.waitForTimeout(100);
+    await sess.page.mouse.click(hexBox.x + 120, hexBox.y + 120);
+
+    const cellDlg = sess.page.locator('.q-dialog:visible').last();
+    await cellDlg.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Open FO4MarkerPicker and select Refúgio Vault-Tec
+    await cellDlg.locator('button', { hasText: /Trocar Marcador|Change Marker/i }).first().click();
+    const pickerCard = sess.page.locator('.fo4-marker-picker-card').first();
+    await pickerCard.waitFor({ state: 'visible', timeout: 5000 });
+    await pickerCard.locator('.fo4-marker-tile', { hasText: /Refúgio Vault-Tec|Vault-Tec/i }).first().click();
+    await pickerCard.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Toggle Power Armor Here & Go Here
+    await cellDlg.locator('button', { hasText: /Power Armor/i }).first().click();
+    await cellDlg.locator('button', { hasText: /Ir para cá|Go here/i }).first().click();
+    await cellDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
+    await cellDlg.waitFor({ state: 'hidden', timeout: 5000 });
+
+    // Verify player marker (.ship) and power armor marker (.power-armor-marker) exist in SVG
+    assert.ok((await sess.page.locator('.hexmap svg image.ship').count()) >= 1, 'Expected player FO4 marker in SVG');
+    assert.ok(
+      (await sess.page.locator('.hexmap svg image.power-armor-marker').count()) >= 1,
+      'Expected Power Armor FO4 marker in SVG'
+    );
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

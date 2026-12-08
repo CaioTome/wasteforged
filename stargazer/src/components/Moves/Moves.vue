@@ -5,8 +5,7 @@
       :label="$t('moves.searchPlaceholder')"
       v-model="filter"
       debounce="500"
-      standout="bg-blue-grey text-white"
-      :input-style="{ color: '#ECEFF4' }"
+      outlined
       dense
       clearable
     >

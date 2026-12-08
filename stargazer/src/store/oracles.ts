@@ -65,7 +65,7 @@ export const useOracles = defineStore({
       const oracles = await db.oracles.toArray();
 
       const data = JSON.stringify(strip(oracles));
-      const status = exportFile(`Wasteforged-oracles-${now()}.json`, data, {
+      const status = exportFile(`PipBoy-oracles-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);

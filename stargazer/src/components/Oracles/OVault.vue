@@ -125,7 +125,9 @@ export default defineComponent({
       },
       Save: (args: { sector: number; cell: number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IVault;
-        useCampaign().data.sectors[args.sector].cells[args.cell].vaults.unshift(storeCopy);
+        const c = useCampaign();
+        c.data.sectors[args.sector].cells[args.cell].vaults.unshift(storeCopy);
+        c.ensureCellLocation(args.sector, args.cell);
       },
     };
 

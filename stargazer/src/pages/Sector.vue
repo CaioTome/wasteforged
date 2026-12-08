@@ -10,8 +10,7 @@
         :options="sectorOpts"
         map-options
         emit-value
-        standout="bg-blue-grey text-white"
-        :input-style="{ color: '#ECEFF4' }"
+        outlined
         dense
       />
       <q-btn
@@ -29,8 +28,7 @@
         :options="regionOpts"
         map-options
         emit-value
-        standout="bg-blue-grey text-white"
-        :input-style="{ color: '#ECEFF4' }"
+        outlined
         dense
       />
       <i-input class="col" :label="$t('sector.factionControl')" v-model="campaign.data.sectors[config.data.sector].control" />
@@ -45,8 +43,7 @@
           :options="sectorOpts"
           map-options
           emit-value
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           dense
         />
         <q-btn
@@ -66,8 +63,7 @@
           :options="regionOpts"
           map-options
           emit-value
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           dense
         />
         <i-input class="col" :label="$t('sector.factionControl')" v-model="campaign.data.sectors[config.data.sector].control" />
@@ -90,8 +86,7 @@
         emit-value
         multiple
         clearable
-        standout="bg-blue-grey text-white"
-        :input-style="{ color: '#ECEFF4' }"
+        outlined
         dense
       />
       <q-btn class="col-shrink" flat dense icon="mdi-cog" @click="showMapConfig = true" />
@@ -112,8 +107,7 @@
           emit-value
           multiple
           clearable
-          standout="bg-blue-grey text-white"
-          :input-style="{ color: '#ECEFF4' }"
+          outlined
           dense
         />
       </div>
@@ -238,10 +232,8 @@
 
         <q-card-section class="column q-gutter-xs">
           <q-toggle :label="$t('sector.topoGrid')" v-model="config.data.map.topoGrid" />
-          <q-toggle :label="$t('sector.stars')" v-model="config.data.map.starfield" />
           <q-toggle :label="$t('sector.animations')" v-model="config.data.map.animations" />
           <q-toggle :label="$t('sector.showLabels')" v-model="config.data.map.showLabels" />
-          <!--q-toggle label="Set passage as default" v-model="config.data.map.defaultPassage" /-->
         </q-card-section>
       </q-card>
     </q-dialog>
@@ -346,79 +338,102 @@ export default defineComponent({
       // Construct results
       campaign.data.sectors.forEach((sector, sectorI) => {
         Object.keys(sector.cells).forEach((cellI) => {
+          const cellObj = sector.cells[cellI];
+          if (cellObj.stat !== ECellStatus.Location) return;
+
+          let matchedAny = false;
           Object.values(ESectorOpts).forEach((oType) => {
-            for (let i = 0; i < sector.cells[cellI][oType].length; i++) {
-              if (sector.cells[cellI].stat === ECellStatus.Location) {
-                switch (oType) {
-                  case ESectorOpts.Stars:
-                    if (show.star(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+            for (let i = 0; i < cellObj[oType].length; i++) {
+              switch (oType) {
+                case ESectorOpts.Stars:
+                  if (show.star(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Planets:
-                    if (show.planet(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Planets:
+                  if (show.planet(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Settlements:
-                    if (show.settlement(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Settlements:
+                  if (show.settlement(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Ships:
-                    if (show.ship(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Ships:
+                  if (show.ship(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.NPCs:
-                    if (show.npc(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.NPCs:
+                  if (show.npc(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Creatures:
-                    if (show.creature(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Creatures:
+                  if (show.creature(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Derelicts:
-                    if (show.derelict(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Derelicts:
+                  if (show.derelict(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Vaults:
-                    if (show.vault(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Vaults:
+                  if (show.vault(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  case ESectorOpts.Sightings:
-                    if (show.sighting(sector.cells[cellI][oType][i])) {
-                      ensureData(sectorI, cellI, oType);
-                      res[sectorI][cellI][oType].push(i);
-                    }
-                    break;
+                case ESectorOpts.Sightings:
+                  if (show.sighting(cellObj[oType][i])) {
+                    ensureData(sectorI, cellI, oType);
+                    res[sectorI][cellI][oType].push(i);
+                    matchedAny = true;
+                  }
+                  break;
 
-                  default:
-                    break;
-                }
+                default:
+                  break;
               }
             }
           });
+
+          // B10: include named Location cells or cells with mission hooks / custom FO4 markers
+          if (!matchedAny && !applyFilters.value) {
+            const hasHooks = Array.isArray(cellObj.hooks) && cellObj.hooks.length > 0;
+            const hasMarkerOrName = Boolean(cellObj.markerId) || (Boolean(cellObj.name?.trim()) && cellObj.name !== cellI);
+            const hookMatch = hasHooks && cellObj.hooks?.some((hk) => t(hk.title) || t(hk.description));
+            const nameMatch = hasMarkerOrName && t(cellObj.name || '');
+            if (hookMatch || nameMatch) {
+              if (!res[sectorI]) res[sectorI] = {};
+              if (!res[sectorI][cellI]) res[sectorI][cellI] = {};
+            }
+          }
         });
       });
 

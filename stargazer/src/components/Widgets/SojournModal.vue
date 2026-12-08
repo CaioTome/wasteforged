@@ -70,12 +70,6 @@
 
           <div class="row items-center justify-between q-gutter-xs">
             <div class="row items-center q-gutter-xs">
-              <q-checkbox
-                v-if="hasSettlementLeader"
-                dense
-                v-model="inOwnEnclave"
-                label="No próprio Enclave (+1)"
-              />
               <q-input
                 dense
                 outlined
@@ -199,7 +193,7 @@
               no-caps
               size="xs"
               color="warning"
-              icon="mdi-clock-plus-outline"
+              icon="mdi-clock-outline"
               :label="`${clk.name || 'Relógio'} (${clk.filled}/${clk.segments}) +1`"
               @click="advanceClock(clk.id)"
             />
@@ -231,11 +225,8 @@ import { getAssetCategory } from 'src/lib/assets';
 import { moveRoll } from 'src/lib/roll';
 import { NewProgressTrack, recalculateMomentumLimits } from 'src/lib/tracks';
 import {
-  CHEMIST_ASSET_ID,
-  GHOUL_ASSET_ID,
   NewScrapLedger,
   applyContaminationTreatment,
-  findCharacterAsset,
   getAbstractWealthValue,
   getEffectiveMaxHealth,
   spendAbstractWealth,
@@ -252,7 +243,6 @@ export default defineComponent({
     const $q = useQuasar();
 
     const adds = ref(0);
-    const inOwnEnclave = ref(false);
     const upkeepPaid = ref(false);
     const rollOutcome = ref<'Strong Hit' | 'Weak Hit' | 'Miss' | ''>('');
     const rollSummary = ref('');
@@ -264,7 +254,6 @@ export default defineComponent({
       (open) => {
         if (open) {
           adds.value = 0;
-          inOwnEnclave.value = false;
           upkeepPaid.value = false;
           rollOutcome.value = '';
           rollSummary.value = '';
@@ -296,10 +285,6 @@ export default defineComponent({
 
     const supplyTrack = computed(() => campaign.data.character.tracks.supply);
     const heartStat = computed(() => campaign.data.character.stats.heart);
-
-    const hasSettlementLeader = computed(() =>
-      Boolean(findCharacterAsset(campaign.data.character, 'wasteforged-deed-lider-de-assentamento'))
-    );
 
     const activeClocks = computed(() =>
       (campaign.data.character.clocks || []).filter((c) => !c.complete && c.filled < c.segments)
@@ -348,13 +333,9 @@ export default defineComponent({
         return;
       }
       ledger.value.cappedBuyUsed = false;
-      const chemist = findCharacterAsset(campaign.data.character, CHEMIST_ASSET_ID);
-      if (chemist) chemist.chemistBrewUsed = false;
-      const ghoul = findCharacterAsset(campaign.data.character, GHOUL_ASSET_ID);
-      if (ghoul) ghoul.ghoulMetabolismUsed = false;
 
       upkeepPaid.value = true;
-      appliedLog.value.push(`Manutenção paga (${cost} Val.) e travas de Estadia/cena resetadas.`);
+      appliedLog.value.push(`Manutenção paga (${cost} Val.) e travas de Estadia resetadas.`);
     };
 
     const buyCappedSupply = () => {
@@ -367,7 +348,7 @@ export default defineComponent({
 
     const rollSojourn = () => {
       const char = campaign.data.character;
-      const bonus = (Number(adds.value) || 0) + (hasSettlementLeader.value && inOwnEnclave.value ? 1 : 0);
+      const bonus = Number(adds.value) || 0;
       const r = moveRoll(char.stats.heart, bonus, char.tracks.momentum.value);
       rollOutcome.value = r.result as 'Strong Hit' | 'Weak Hit' | 'Miss';
       const label =
@@ -471,7 +452,6 @@ export default defineComponent({
 
     return {
       adds,
-      inOwnEnclave,
       upkeepPaid,
       rollOutcome,
       rollSummary,
@@ -482,7 +462,6 @@ export default defineComponent({
       availableScrap,
       supplyTrack,
       heartStat,
-      hasSettlementLeader,
       activeClocks,
       payUpkeepAndReset,
       buyCappedSupply,

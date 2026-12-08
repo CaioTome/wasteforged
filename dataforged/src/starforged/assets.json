@@ -163,6 +163,61 @@
             "Vehicle Integrity"
           ]
         }
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Command_Vehicle/Flagship",
+        "Name": "Flagship",
+        "Asset Type": "Starforged/Assets/Command_Vehicle",
+        "Display": {
+          "Title": "Flagship",
+          "Color": "#824b60"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Command_Vehicle/Flagship/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Command_Vehicle/Flagship/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 5,
+          "Value": 5,
+          "Conditions": [
+            "Battered",
+            "Cursed"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/1",
+            "Text": "Your seagoing flagship is armed with cannons, transports crew, cargo, and passengers, and can equip support vehicle and module assets. In addition, it has up to 5 hold that acts as supply for you and your allies when taking action or suffering a cost related to shipwide gear and provisions.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/2",
+            "Text": "When you [Finish an Expedition](Starforged/Moves/Exploration/Finish_an_Expedition) (dangerous or greater) on a seagoing journey and score a hit, this expedition strengthened your ties to your ship and crew. You and your allies may mark 1 tick on your bonds legacy track.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/3",
+            "Text": "You fly a distinctive flag. Envision its design. Once per situation, when you hoist the colors in a dramatic moment, you and your allies take +1 momentum.",
+            "Enabled": false
+          }
+        ]
       }
     ],
     "Display": {
@@ -3236,6 +3291,531 @@
             "Enabled": false
           }
         ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Armored_Prow",
+        "Name": "Armored Prow",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Armored Prow",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Module/Armored_Prow/Condition_Meter",
+          "Name": "Hull",
+          "Min": 0,
+          "Max": 4,
+          "Value": 4,
+          "Conditions": []
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/1",
+            "Text": "When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) or [React Under Fire](Starforged/Moves/Combat/React_Under_Fire) by sailing through an obstacle or barrier, add +1. If you [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage) as an outcome of this action, also add +1.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/2",
+            "Text": "When you [Strike](Starforged/Moves/Combat/Strike) by ramming your foe, choose the force of the hit: 1, 2, or 3. Then, add +that amount. On a strong hit, mark progress. On a weak hit or miss, in addition to the outcome of the move, [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage) and suffer damage equal to the force of the hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/3",
+            "Text": "When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by bringing your ship to ramming speed and sailing headlong toward a threat, roll +integrity or +heart, whichever is higher. On a strong hit, take +1 momentum.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Chase_Guns",
+        "Name": "Chase Guns",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Chase Guns",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/1",
+            "Text": "Your vessel is fitted fore and aft with powerful cannons. When you [Strike](Starforged/Moves/Combat/Strike) at a pursuing or fleeing target, take +1 momentum on a strong hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/2",
+            "Text": "Once per fight, when you [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by firing your chase guns to find the range of your target, add +1. On a strong hit, add +1 if you immediately [Strike](Starforged/Moves/Combat/Strike), and continue to add +1 on each subsequent [Strike](Starforged/Moves/Combat/Strike) as long as you remain in control. If you score a strong hit with a match when using this ability, you damage a vital component; mark progress.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/3",
+            "Text": "When you [Face Defeat](Starforged/Moves/Combat/Face_Defeat) in a fight and set a new objective to escape, you may (one time only) immediately [Clash](Starforged/Moves/Combat/Clash) by firing your chase guns as you maneuver away from your foe; if you do, reroll any dice. On a strong hit, take +2 momentum.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Harpoon_Cannon",
+        "Name": "Harpoon Cannon",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Harpoon Cannon",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/1",
+            "Text": "You may [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by firing your harpoon cannon at a large foe or threat. On a hit, the target is grappled. For the duration of the situation, if you make a move to maneuver against, attack, or board a grappled target, add +1. If you roll a 1 on your action die while taking action against a grappled target, the line is cut, broken, or works against you; [Pay the Price](Starforged/Moves/Fate/Pay_the_Price), and you no longer gain the bonus against that target.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/2",
+            "Text": "As above, and if you fire the cannon in close quarters, add +2. If at a distance, take +1 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/3",
+            "Text": "When you [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by maneuvering against a harpooned target to entangle or hinder, take +1 momentum on a strong hit and envision the ensuing chaos.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Improved_Gunnery",
+        "Name": "Improved Gunnery",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Improved Gunnery",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/1",
+            "Text": "Your gundecks house an intimidating array of heavy cannons. When you [Compel](Starforged/Moves/Adventure/Compel) or [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray) by opening your gunports to send a promise of violence, add +1 and take +1 momentum on a hit. On a strong hit with a match, take another +1 momentum.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/2",
+            "Text": "Your well-drilled crew brings your cannons to bear with deadly efficiency. When you [Strike](Starforged/Moves/Combat/Strike), choose one.\n\n  * Coordinated fire: Add +1 and take +1 momentum on a hit.\n  * Unleash hell: Mark progress on a hit, but [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-1) or [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-1).",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/3",
+            "Text": "Once per fight, when you [Clash](Starforged/Moves/Combat/Clash) by committing to an all-or-nothing exchange of fire, add +1, count a weak hit as a strong hit, and mark progress on a hit. On a miss, you must suffer a dire outcome.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Improved_Hold",
+        "Name": "Improved Hold",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Improved Hold",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/1",
+            "Text": "When you [Resupply](Starforged/Moves/Recover/Resupply) to gain gear or provisions for your ship’s hold, you and your allies take +1 momentum for each +2 supply gained through this action.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/2",
+            "Text": "Your ship’s hold is stocked with reserves. When you [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) and your hold supply is reduced to 0, first roll +integrity instead of marking unprepared. On a strong hit, take +1 supply. On a weak hit or miss, mark unprepared.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/3",
+            "Text": "Your hold is fitted with secret compartments. When the ship undergoes an inspection or search, [Ask the Oracle](Starforged/Moves/Fate/Ask_the_Oracle) if the compartments stay hidden, setting the odds as [likely](Starforged/Moves/Fate/Ask_the_Oracle). If the answer is no, the searchers are suspicious, but you may [Face Danger](Starforged/Moves/Adventure/Face_Danger) to distract or direct their attention elsewhere; if you do, reroll any dice.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Improved_Lookout",
+        "Name": "Improved Lookout",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Improved Lookout",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/1",
+            "Text": "While the lookout post is crewed, you are forewarned. When you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) (+wits) to carefully navigate a perilous course, or if you [Face Danger](Starforged/Moves/Adventure/Face_Danger) to spot a hidden or distant threat, you may reroll one challenge die.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/2",
+            "Text": "Once per situation, when you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) by studying a notable sighting or location from a distance, add +1 and take +1 momentum on a hit. On a strong hit with a match, envision an aspect of the situation or a vulnerability of your foe you can use to your advantage; take another +1 momentum.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/3",
+            "Text": "When you come upon a rare and awe-inspiring sight, and use the lookout post for a better vantage point, choose one.\n\n  * Gain insight: take +1 momentum\n  * Gain inspiration: take +1 spirit",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Improved_Sick_Bay",
+        "Name": "Improved Sick Bay",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Improved Sick Bay",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/1",
+            "Text": "When the wounded or stricken receive aid following a shipwide crisis, roll +supply. On a hit, the aid is effective; choose two on a strong hit, and one on a weak hit. On a miss, you must count the cost; [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).\n\n  * Build loyalty: Mark 1 tick on your bonds legacy track.\n  * Rally: You and your allies take +1 health or +2 momentum.\n  * Get to work: Take +1 integrity.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/2",
+            "Text": "When you [Heal](Starforged/Moves/Recover/Heal), make the cost of a weak hit -1 instead of -2.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/3",
+            "Text": "When you or an ally mark the permanently harmed impact, you have a chance to make things right. If you [Heal](Starforged/Moves/Recover/Heal) and score a strong hit, clear the impact (in addition to the other benefits of the move). Then, envision the scar that remains.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Ironclad_Hull",
+        "Name": "Ironclad Hull",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Ironclad Hull",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Module/Ironclad_Hull/Condition_Meter",
+          "Name": "Hull",
+          "Min": 0,
+          "Max": 4,
+          "Value": 0,
+          "Conditions": []
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/1",
+            "Text": "Your ship has 4 hull. When you [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage), you may ignore damage up to the value of your hull. If you do, suffer -1 hull. At 0 hull, mark this module as broken. Spend 3 repair points as you [Repair](Starforged/Moves/Recover/Repair) to fix a broken ironclad hull, and 1 point to take +1 hull.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/2",
+            "Text": "When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) or [React Under Fire](Starforged/Moves/Combat/React_Under_Fire) by letting your ironclad hull take the hit, roll +hull and take +1 momentum on a strong hit. On a strong hit with a match, you are impervious; take another +2 momentum.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/3",
+            "Text": "When you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) across an area of rough seas or dangerous shallows, you may rely on your ironclad hull. If you do, roll +hull. You may reroll your action die if its value is less than your hull.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Lucky_Figurehead",
+        "Name": "Lucky Figurehead",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Lucky Figurehead",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Module/Lucky_Figurehead/Inputs/linked_stat",
+            "Name": "Linked Stat",
+            "Input Type": "Text",
+            "Adjustable": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Lucky_Figurehead/Inputs/form",
+            "Name": "Form",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/1",
+            "Text": "Choose one of your stats to represent the figurehead’s theme. When you depart a port or anchorage, you may roll +linked stat. You cannot burn momentum on this roll. On a strong hit, the figurehead’s luck offers a boon; you and your allies take +2 momentum and +1 spirit. On a weak hit, you and your allies take +1 momentum. On a miss, the luck is foul; you and your allies [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-1), and the figurehead offers no benefits until you next check its luck.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/2",
+            "Text": "When you make a move +linked stat while aboard ship, and score a miss with a match, you may reroll both challenge dice.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/3",
+            "Text": "When you must [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage), you may (before or after rolling) mark this module as broken, and ignore all damage.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Rigged_For_Speed",
+        "Name": "Rigged For Speed",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Rigged For Speed",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/1",
+            "Text": "Your ship’s shallow draft, quality sails, and well-drilled crew make it fast and maneuverable. When you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) (+edge) and score a strong hit, take +1 momentum; on a strong hit with a 6 on your action die take +2 momentum instead of +1.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/2",
+            "Text": "When you [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray), choose one (before rolling).\n\n  * Battle sails: Add +1 and take +1 momentum on a strong hit.\n  * Full sails: Take +2 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/3",
+            "Text": "When you make a move to close the distance, escape a threat, or maneuver for advantage, you may push the crew and your ship to their limit. If you do (decide after rolling), reroll any dice and count a weak hit as a strong hit. Then, [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage) (-2).",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Module/Submersible_Mode",
+        "Name": "Submersible Mode",
+        "Asset Type": "Starforged/Assets/Module",
+        "Display": {
+          "Title": "Submersible Mode",
+          "Color": "#7f5a90"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "States": [
+          {
+            "Name": "Broken",
+            "Enabled": false,
+            "Permanent": false,
+            "Disables asset": true,
+            "Impact": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/1",
+            "Text": "Your ship can cruise unseen below the surface. When you make a move against a foe or threat to avoid detection, add +1. If you [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray) by ambushing an unaware foe, add +1 and mark progress on a strong hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/2",
+            "Text": "When you travel submerged as you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) (+shadow), you may reroll your action die. On a strong hit with a match, envision a remarkable underwater feature. If you then [Explore a Waypoint](Starforged/Moves/Exploration/Explore_a_Waypoint), reroll any dice.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/3",
+            "Text": "When you are poised to [Strike](Starforged/Moves/Combat/Strike) at a foe while submerged, you may roll +shadow. If you do, choose one (before rolling).\n\n  * [Strike](Starforged/Moves/Combat/Strike) true: Reroll any dice.\n  * [Strike](Starforged/Moves/Combat/Strike) hard: Mark progress on a hit.\n\nOn a strong hit with a match, you also remain undetected; take +2 momentum and add +1 on your next [Strike](Starforged/Moves/Combat/Strike).",
+            "Enabled": false
+          }
+        ]
       }
     ],
     "Display": {
@@ -4318,6 +4898,274 @@
             "Vehicle Integrity"
           ]
         }
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat",
+        "Name": "Captain's Boat",
+        "Asset Type": "Starforged/Assets/Support_Vehicle",
+        "Display": {
+          "Title": "Captain's Boat",
+          "Color": "#495790"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 3,
+          "Value": 3,
+          "Conditions": [
+            "Battered"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/1",
+            "Text": "Your sleek and speedy personal transport can carry a small number of crew or passengers. When you make a move to outrun a danger, pursue a target, or race against a deadline, add +1 and take +1 momentum on a hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/2",
+            "Text": "Your boat is armed with light cannons. When you [Clash](Starforged/Moves/Combat/Clash) by firing the cannons, you may add +integrity. If you do, take +1 momentum on a hit, but mark one fewer progress.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/3",
+            "Text": "Your boat is fitted with impressive or imposing regalia. When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) by seeking to make an impression as you arrive at a location or event, you may roll +integrity. If you do, take +1 momentum or +1 spirit on a hit.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell",
+        "Name": "Diving Bell",
+        "Asset Type": "Starforged/Assets/Support_Vehicle",
+        "Display": {
+          "Title": "Diving Bell",
+          "Color": "#495790"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 3,
+          "Value": 3,
+          "Conditions": [
+            "Battered"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/1",
+            "Text": "Your diving bell carries passengers into the depths within an air-filled chamber. It offers a refuge when diving the seabed or while exploring underwater wrecks, ruins, or caves. When you set off from the bell on a perilous undersea dive, or return to the bell after a dive, take +1 momentum.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/2",
+            "Text": "Your diving bell is fitted with a rigid hull. When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) to test its strength against the crushing depths, roll +integrity and add +1. When you must [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage) against pressure or impact, take +1 momentum or +1 integrity on a strong hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/3",
+            "Text": "When you use the diving bell to [Explore a Waypoint](Starforged/Moves/Exploration/Explore_a_Waypoint), add +1.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine",
+        "Name": "Flying Machine",
+        "Asset Type": "Starforged/Assets/Support_Vehicle",
+        "Display": {
+          "Title": "Flying Machine",
+          "Color": "#495790"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 3,
+          "Value": 3,
+          "Conditions": [
+            "Battered"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/1",
+            "Text": "Your flying machine can carry you and a passenger on aerial missions. When you make a move to scout or survey from above, add +1 and take +1 momentum on a hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/2",
+            "Text": "When you perform a risky maneuver to overcome an obstacle or danger, you may add +integrity and take +2 momentum on a strong hit. If you do, count a weak hit as a miss.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/3",
+            "Text": "When you scout ahead as you [Set a Course](Starforged/Moves/Exploration/Set_a_Course), add +1. On a strong hit with a match, you spot a remarkable location or opportunity en route. Mark 1 tick on your discoveries legacy track, envision what you find, and resolve the encounter. Then, continue to your destination.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Support_Vehicle/Longboat",
+        "Name": "Longboat",
+        "Asset Type": "Starforged/Assets/Support_Vehicle",
+        "Display": {
+          "Title": "Longboat",
+          "Color": "#495790"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Longboat/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Support_Vehicle/Longboat/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 4,
+          "Value": 4,
+          "Conditions": [
+            "Battered"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/1",
+            "Text": "Your longboat transports crew, passengers, and cargo to and from your flagship. When you (or a landing party under your command) use the craft to haul provisions as you [Resupply](Starforged/Moves/Recover/Resupply), you may roll +integrity. If you do, take +1 supply or +1 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/2",
+            "Text": "Your longboat is reinforced to endure storms, shoals, and cannon fire. When you [Withstand Damage](Starforged/Moves/Suffer/Withstand_Damage) and score a miss, reroll any dice. When you [Repair](Starforged/Moves/Recover/Repair) a battered longboat, clear the impact for 1 repair point (instead of 2).",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/3",
+            "Text": "Your crew is trained for a stealthy approach. When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) using your longboat to board an enemy vessel or land on hostile shores, add +1 and take +1 momentum on a hit.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship",
+        "Name": "Sailing Ship",
+        "Asset Type": "Starforged/Assets/Support_Vehicle",
+        "Display": {
+          "Title": "Sailing Ship",
+          "Color": "#495790"
+        },
+        "Usage": {
+          "Shared": true
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Condition_Meter",
+          "Name": "Integrity",
+          "Min": 0,
+          "Max": 5,
+          "Value": 5,
+          "Conditions": []
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/1",
+            "Text": "When you gain command of this ship, envision its nature and assign a max integrity (5 for Heavy, 4 for Medium, or 3 for Light). If this is your primary ship, it has up to 5 hold. You and your allies use your hold value as supply when taking action or suffering a cost related to shipwide gear and provisions.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/2",
+            "Text": "This incidental ship cannot be marked as battered or cursed and cannot be enhanced with modules.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/3",
+            "Text": "If it is destroyed, sunk, lost, abandoned, or upgraded to Flagship status, discard this card.",
+            "Enabled": true
+          }
+        ]
       }
     ],
     "Display": {
@@ -12085,6 +12933,462 @@
             "Enabled": false
           }
         ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Cannoneer",
+        "Name": "Cannoneer",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Cannoneer",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Cannoneer/Abilities/1",
+            "Text": "When you [Strike](Starforged/Moves/Combat/Strike) using a vehicle’s weapons, and hold your fire for maximum effect, decide the amount of momentum you risk (1, 2, or 3) and add +that amount. On a strong hit, mark progress. On a weak hit or miss, [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) equal to 1 + the amount risked (in addition to any other cost).",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Cannoneer/Abilities/2",
+            "Text": "When you make a move by firing or directing the fire of a vehicle’s weapons, and burn momentum to improve your result, roll your action die. On a 5 or 6, do not reset momentum. Otherwise, take +1 momentum after you reset.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Cannoneer/Abilities/3",
+            "Text": "When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by preparing or loading special ammunition for a vehicle’s weapons, roll +supply. On a hit, take +1 momentum. Then, when you first make a move to fire this ammunition, reroll any dice.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Harpooner",
+        "Name": "Harpooner",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Harpooner",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Requirement": "If you wield a handheld harpoon...",
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Harpooner/Abilities/1",
+            "Text": "When you make a move to throw or stab your harpoon at a large target, add +1 and take +1 momentum on a hit. When you make a move to attack person-sized foes, the harpoon is a powerful but ungainly weapon; add +2, but suffer -1 momentum on a weak hit or miss (in addition to any other cost).",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Harpooner/Abilities/2",
+            "Text": "When you [Strike](Starforged/Moves/Combat/Strike) a large foe in close quarters, you may drive your harpoon home. If you do, mark progress on a hit. If the fight continues, and you choose to pull the harpoon free, you must [Gain Ground](Starforged/Moves/Combat/Gain_Ground) (+iron), score a hit, and forgo one of the choices awarded by that move.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Harpooner/Abilities/3",
+            "Text": "When you [Resupply](Starforged/Moves/Recover/Resupply) by hunting large game, add +1 and take +1 supply on a hit. On a miss with a match, there’s always a bigger fish; you draw the attention of a notable threat.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Musician",
+        "Name": "Musician",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Musician",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Musician/Abilities/1",
+            "Text": "When you [Hearten](Starforged/Moves/Recover/Hearten), [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage), or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by encouraging yourself or others with a musical performance, add +1. On a strong hit with a match, also mark 1 tick on your bonds legacy track.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Musician/Abilities/2",
+            "Text": "When you score a hit as you [Sojourn](Starforged/Moves/Recover/Sojourn) during your first visit to a community, and [Hearten](Starforged/Moves/Recover/Hearten) by honoring them with a song, you may take an extra recovery move.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Musician/Abilities/3",
+            "Text": "When you suffer or encounter a tragic loss and perform a song to memorialize the dead, roll +heart. On a strong hit, take both. On a weak hit, choose one. On a miss, the performance leaves you or others troubled; [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).\n\n  * Honor the lost: mark 2 ticks on your bonds legacy track.\n  * Offer comfort or inspiration: you and your allies take +2 spirit or +2 momentum.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Musketeer",
+        "Name": "Musketeer",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Musketeer",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Musketeer/Abilities/1",
+            "Text": "When you make a move to shoot at a specific target from a distance, but score a miss, you set your sights on your quarry. The next time you make a move to shoot at the same target, add +2.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Musketeer/Abilities/2",
+            "Text": "When you [Clash](Starforged/Moves/Combat/Clash), you may attempt to turn the tide of the fight with a difficult but bold shot. If you do, roll an extra challenge die and keep the two highest. A weak hit then counts as a strong hit. On a strong hit with a match, mark progress.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Musketeer/Abilities/3",
+            "Text": "When you [Gain Ground](Starforged/Moves/Combat/Gain_Ground) by charging into close quarters with a fixed bayonet, or if you [React Under Fire](Starforged/Moves/Combat/React_Under_Fire) by holding foes at bay or parrying close quarter attacks with your rifle, add +1 and take +1 momentum on a hit.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Peddler",
+        "Name": "Peddler",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Peddler",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Peddler/Abilities/1",
+            "Text": "Once per visit, when you offload valuable goods in a community, roll +wits. On a strong hit, choose two. On a weak hit, choose one. On a miss, you make a bad deal; [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).\n\n  * Trade for services: Make one recovery move (not Sojourn) with an automatic strong hit\n  * Trade for clout or solidarity: Mark 1 tick on your bonds legacy track\n  * Trade for goods or coin: Mark 1 tick on your quests legacy track",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Peddler/Abilities/2",
+            "Text": "As above, and on a match, you uncover a chance to obtain a unique (if a strong hit) or problematic (if a miss) resource or item. Envision the opportunity. If you secure it, mark 2 ticks on your quests legacy track.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Peddler/Abilities/3",
+            "Text": "When you [Develop Your Relationship](Starforged/Moves/Connection/Develop_Your_Relationship) with a connection through a mutually beneficial trade, mark progress twice on the relationship.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Pistoleer",
+        "Name": "Pistoleer",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Pistoleer",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Requirement": "If you wield a brace of pistols...",
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Pistoleer/Abilities/1",
+            "Text": "When you [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray) with pistols in hand, or [Battle](Starforged/Moves/Combat/Battle) by unleashing a whirlwind of gunfire, add +1. On a hit, take +2 momentum.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Pistoleer/Abilities/2",
+            "Text": "When you [Strike](Starforged/Moves/Combat/Strike) or [Clash](Starforged/Moves/Combat/Clash) with a flurry of shots, you may roll your action die up to three times (or roll three action dice at once), keeping the highest. On a strong hit, mark progress. On a weak hit or miss, after resolving the outcome of the attack, immediately [Check Your Gear](Starforged/Moves/Adventure/Check_Your_Gear) to see if you have more pistols and ammo at the ready. If not, this asset is unusable for the remainder of the fight.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Pistoleer/Abilities/3",
+            "Text": "When you participate in a charged or antagonistic parlay with your pistols on display, take +2 momentum at the start of the interaction.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Scattershot",
+        "Name": "Scattershot",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Scattershot",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Scattershot/Abilities/1",
+            "Text": "Your scattergun is loaded with a single shot, which you may use to [Strike](Starforged/Moves/Combat/Strike) or [Clash](Starforged/Moves/Combat/Clash) against a large target, a group of massed foes, or a close quarters enemy. When you do, reroll any dice. To use the scattergun more than once in the same fight, you must first score a hit as you [Gain Ground](Starforged/Moves/Combat/Gain_Ground) (+edge), forgoing one of the choices awarded by that move to instead reload and ready your next shot.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Scattershot/Abilities/2",
+            "Text": "When you make a move by firing your scattergun to damage or destroy an inanimate object, or to create a distraction, add +1 and take +1 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Scattershot/Abilities/3",
+            "Text": "When you [Take Decisive Action](Starforged/Moves/Combat/Take_Decisive_Action) with a devastating shot or by demanding surrender at the point of a readied scattergun, you may reroll one challenge die.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Scholar",
+        "Name": "Scholar",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Scholar",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Path/Scholar/Inputs/field_one",
+            "Name": "Field",
+            "Input Type": "Text",
+            "Adjustable": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Scholar/Inputs/field_two",
+            "Name": "Field",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Scholar/Abilities/1",
+            "Text": "Choose a field of study to represent your scholarly expertise. When you [Gather Information](Starforged/Moves/Adventure/Gather_Information) by conducting extended research within your field of study, or when you [Hearten](Starforged/Moves/Recover/Hearten) through the comfort of dedicated learning, add +1 and take +1 momentum on a hit. On a match, you piece together an enlightening or harrowing theory; envision the nature of this revelation and mark 1 tick on your discoveries legacy track.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Scholar/Abilities/2",
+            "Text": "When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) or [Gain Ground](Starforged/Moves/Combat/Gain_Ground) through cursory observation of a situation that falls within your field of study, or when you [Compel](Starforged/Moves/Adventure/Compel) using your expertise to speak truth or logic, add +1.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Scholar/Abilities/3",
+            "Text": "You apply yourself to another discipline. Choose a second field of study.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Shipwright",
+        "Name": "Shipwright",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Shipwright",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Shipwright/Abilities/1",
+            "Text": "When you personally [Repair](Starforged/Moves/Recover/Repair) a vehicle, or direct those repairs, take 1 extra repair point or +1 momentum on a hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Shipwright/Abilities/2",
+            "Text": "You may [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray) (+wits) by studying the construction or configuration of an enemy vessel. On a strong hit, you spot a vulnerability or a means of overcoming its advantages; envision what you learn, and take +2 momentum. Then, one time only, you or an ally may reroll any dice when using this insight to make a move.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Shipwright/Abilities/3",
+            "Text": "When you [Resupply](Starforged/Moves/Recover/Resupply) by repurposing parts or materials from a ship or wreck, reroll any challenge dice. On a strong hit with a match, you may reclaim a capability of that ship. If you do, take a free module or support vehicle asset, or gain one free upgrade to an existing module or vehicle.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Spy",
+        "Name": "Spy",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Spy",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Spy/Abilities/1",
+            "Text": "When you infiltrate a location or event, increase your momentum reset by 1 for the duration of the mission.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Spy/Abilities/2",
+            "Text": "When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) or [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) to adopt a disguise or establish a false identity, add +1. On a hit, add +1 when using that identity to deceive or influence others. If you score a miss with a match when using a false identity, your deception is completely and dramatically undone.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Spy/Abilities/3",
+            "Text": "When you lie to [Make a Connection](Starforged/Moves/Connection/Make_a_Connection), you may reroll one challenge die. If you [Forge a Bond](Starforged/Moves/Connection/Forge_a_Bond) in a relationship built on lies, choose one.\n\n  * Maintain the deception: You may reroll one challenge die.\n  * Reveal the truth: On a strong hit, make the legacy reward one rank higher (1 extra box if already epic).",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Waterborn",
+        "Name": "Waterborn",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Waterborn",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Path/Waterborn/Condition_Meter",
+          "Name": "Air",
+          "Min": 0,
+          "Max": 5,
+          "Value": 5,
+          "Conditions": []
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Waterborn/Abilities/1",
+            "Text": "You have an affinity for the depths. You can spend extended time underwater without need of a breath, and have 5 air. When you exert yourself to make a move underwater, you may suffer -1 air and add +1. When your air is 0, you must [Endure Harm](Starforged/Moves/Suffer/Endure_Harm) (-2) before making any move involving physical action. When you return to the surface or an air-filled environment, set your air to 5.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Waterborn/Abilities/2",
+            "Text": "Once per foray into underwater environs, you may trade air for momentum, or vice-versa. Suffer -2 air and take +2 momentum, or [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-2) and take +2 air.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Waterborn/Abilities/3",
+            "Text": "When you make a move to maneuver while diving or swimming, take +1 momentum on a strong hit.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Path/Windbinder",
+        "Name": "Windbinder",
+        "Asset Type": "Starforged/Assets/Path",
+        "Display": {
+          "Title": "Windbinder",
+          "Color": "#3f7372"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Path/Windbinder/Abilities/1",
+            "Text": "When you bind the winds to your will, roll +edge. On a strong hit, the winds are fine; you and your allies take +2 momentum now, and add +1 when you make a move to navigate or maneuver. On a weak hit, the winds are fair; take +2 momentum. On a miss, the capricious winds are foul; you and your allies [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-2), and face weather-related hazards as appropriate. No matter the outcome, the winds are fair after a few hours.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Path/Windbinder/Abilities/2",
+            "Text": "As above, and add +1 when you bind the winds.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Path/Windbinder/Abilities/3",
+            "Text": "Once per situation, you may summon a mighty cyclone. Take an automatic miss as defined above, but also wreak havoc on your foes; mark progress on a related quest, or mark progress twice on an objective in a fight.",
+            "Enabled": false
+          }
+        ]
       }
     ],
     "Display": {
@@ -13852,6 +15156,465 @@
             "Companion Health"
           ]
         }
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Albatross",
+        "Name": "Albatross",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Albatross",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Albatross/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Albatross/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 3,
+          "Value": 3,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Albatross/Abilities/1",
+            "Text": "Your albatross companion brings good luck, but its fate is tied to your own. When you are at sea, increase your momentum reset by 1. If the albatross is killed, discard this asset and suffer a permanent impact.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Albatross/Abilities/2",
+            "Text": "When the albatross flies ahead of your ship or perches on the ship’s mast as you [Finish an Expedition](Starforged/Moves/Exploration/Finish_an_Expedition), its luck is on your side. You may reroll one challenge die.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Albatross/Abilities/3",
+            "Text": "When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) at sea by asking the spirit embodied by the albatross for a favorable boon, you may roll +its health. If you do, take +1 momentum on a hit. On a strong hit with a match, also mark 1 tick on your bonds legacy track as you deepen your connection to your companion.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Chattering_Skull",
+        "Name": "Chattering Skull",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Chattering Skull",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Chattering_Skull/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/1",
+            "Text": "This animate skull does not use a health meter, but is as vulnerable to destruction or loss as any object. When you make a move in its presence, add a cursed die (ten-sided) to the roll. If that die rolls a 10, you glean insight from the skull’s incessant chatter as follows.\n\n  * If you rolled a miss, reroll all dice. If you miss again, the skull leads you astray.\n  * If you rolled a hit, take +1 momentum and add +1 on your next related move.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/2",
+            "Text": "When you roll a match with a 10 on the cursed die, you learn a surprising or dreadful aspect of the skull’s history or nature; mark 1 box on your bonds legacy track.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/3",
+            "Text": "Once per situation, when you make a move against a supernatural foe, obstacle, or mystery, you may use the value of the cursed die in place of your action die.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Dolphin",
+        "Name": "Dolphin",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Dolphin",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Dolphin/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Dolphin/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 4,
+          "Value": 4,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Dolphin/Abilities/1",
+            "Text": "Your dolphin companion is a helpful but often errant friend. When you call the dolphin, roll +heart. On a hit, it appears and will remain in the area for an hour or two. You may (one time only) reroll any dice on a move to overcome an obstacle or hazard with its help. On a strong hit, also take +2 momentum. On a miss, it is away or unable to respond; [Pay the Price](Starforged/Moves/Fate/Pay_the_Price).",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Dolphin/Abilities/2",
+            "Text": "When you make a move to detect or evade a threat while swimming in the company of the dolphin, roll +its health and take +1 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Dolphin/Abilities/3",
+            "Text": "When you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) and score a miss with a match, you may envision the dolphin appearing unbidden to guide you out of trouble. If you do, reroll both challenge dice.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Dragon",
+        "Name": "Dragon",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Dragon",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Dragon/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Dragon/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 5,
+          "Value": 5,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Dragon/Abilities/1",
+            "Text": "Your dragon companion wards off trouble. When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) by letting it roam, roll +its health. You must [Sacrifice Resources](Starforged/Moves/Suffer/Sacrifice_Resources) (-1) about once a day to satiate its fierce appetite; otherwise, make the [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) (-2) move.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Dragon/Abilities/2",
+            "Text": "The dragon accepts you as a rider. It flies under your direction, and assails your foes using tooth, tail, claw, and fiery breath. When you make a move from the saddle to lead an expedition or leverage the dragon as a weapon, you may roll +its health. If you then roll a 1 or 2 on your action die, the dragon must bear the brunt of any cost or counterattack.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Dragon/Abilities/3",
+            "Text": "When you make the [Companion Takes a Hit](Starforged/Moves/Suffer/Companion_Takes_a_Hit) move, take +1 momentum on a strong hit.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Jungle_Cat",
+        "Name": "Jungle Cat",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Jungle Cat",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Jungle_Cat/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Jungle_Cat/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 4,
+          "Value": 4,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/1",
+            "Text": "Your jungle cat companion leaps into the fight at your side. When you [Strike](Starforged/Moves/Combat/Strike) aided by the cat, or if you make a move to intimidate your foes, add +1. If you [Clash](Starforged/Moves/Combat/Clash), take +1 momentum on a hit.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/2",
+            "Text": "The jungle cat leads the way on treacherous overland journeys. When you [Undertake an Expedition](Starforged/Moves/Exploration/Undertake_an_Expedition) through wilderness, add +1. On a strong hit with a match, the cat guides you to an otherwise unseen opportunity; envision what you find and take +2 momentum.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/3",
+            "Text": "When you [Endure Stress](Starforged/Moves/Suffer/Endure_Stress) in the company of the jungle cat, or if you [Hearten](Starforged/Moves/Recover/Hearten) in their company, add +1. On a strong hit with a match, you find inspiration or solace; take +momentum equal to their health.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Monkey",
+        "Name": "Monkey",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Monkey",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Monkey/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Monkey/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 3,
+          "Value": 3,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Monkey/Abilities/1",
+            "Text": "Your monkey companion finds its own trouble. Once per situation, when you score a miss, you may suffer the cost by envisioning the monkey causing mischief or getting into danger. If you do, roll +its health. On a strong hit, the monkey unwittingly turns the situation in your favor; take +2 momentum. On a weak hit, it provides a distraction or mild boon; take +1 momentum. On a miss, it faces its own cost or makes the situation worse.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Monkey/Abilities/2",
+            "Text": "When you make a move by sending the monkey to complete a task involving theft, infiltration, or sabotage, roll +its health. On a hit, take +1 momentum.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Monkey/Abilities/3",
+            "Text": "When you [Resupply](Starforged/Moves/Recover/Resupply) by asking the monkey to search or scavenge, add +1.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Parrot",
+        "Name": "Parrot",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Parrot",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Parrot/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Parrot/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 2,
+          "Value": 2,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Parrot/Abilities/1",
+            "Text": "Your parrot companion offers random wisdom. When you seek inspiration, context, or direction, use your oracle dice to choose a table (1–25: [Action](Starforged/Oracles/Core/Action), 26–50: [Theme](Starforged/Oracles/Core/Theme), 51–75: [Descriptor](Starforged/Oracles/Core/Descriptor), 76–100: [Focus](Starforged/Oracles/Core/Focus)). Then, roll to learn what your parrot says. If you connect this prompt to your current situation for new insight, take +1 momentum.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Parrot/Abilities/2",
+            "Text": "Once per fight, when you score a miss, you may envision how the parrot appears on the scene to cause a timely distraction. If you do, make it a strong hit instead.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Parrot/Abilities/3",
+            "Text": "The parrot squawks a warning when danger is near. When you [Face Danger](Starforged/Moves/Adventure/Face_Danger) to detect a threat, or if you [Enter the Fray](Starforged/Moves/Combat/Enter_the_Fray) against an ambush, add +its health.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/Rat",
+        "Name": "Rat",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "Rat",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Inputs": [
+          {
+            "$id": "Starforged/Assets/Companion/Rat/Inputs/name",
+            "Name": "Name",
+            "Input Type": "Text",
+            "Adjustable": false
+          }
+        ],
+        "Condition Meter": {
+          "$id": "Starforged/Assets/Companion/Rat/Condition_Meter",
+          "Name": "Health",
+          "Min": 0,
+          "Max": 2,
+          "Value": 2,
+          "Conditions": [
+            "Out Of Action"
+          ]
+        },
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/Rat/Abilities/1",
+            "Text": "Your rat companion shows the way. When you make a move to flee a danger aboard a ship or within a confined site, and let your rat take the lead, add +its health.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Rat/Abilities/2",
+            "Text": "When you make a move by setting loose the rat to cause a distraction or commotion among a crowd or in a public space, add +1 and take +1 momentum on a hit. On a strong hit with a match, it creates unexpected chaos; take +1 momentum more.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/Rat/Abilities/3",
+            "Text": "You may [Explore a Waypoint](Starforged/Moves/Exploration/Explore_a_Waypoint) (even if not on an expedition) by sending the rat to search a promising confined area for something of interest or value. If you do, roll +its health. On a miss, its instincts have you forewarned; you may reroll one challenge die.",
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Companion/The_Kraken",
+        "Name": "The Kraken",
+        "Asset Type": "Starforged/Assets/Companion",
+        "Display": {
+          "Title": "The Kraken",
+          "Color": "#5b8266"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Requirement": "While it is your companion, the Kraken cannot be harmed.",
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/1",
+            "Text": "When you summon the Kraken, fill one segment of a four-segment clock. The Kraken will heed a single command to destroy or overcome any foe or obstacle. If you are in a fight, [Take Decisive Action](Starforged/Moves/Combat/Take_Decisive_Action) with an automatic strong hit. When the clock is filled, [Ask the Oracle](Starforged/Moves/Fate/Ask_the_Oracle) (using the yes/no table) if the Kraken turns against you, making it 50/50. On a yes, discard this asset; the Kraken is now an epic foe. On a no, clear one segment of the clock.",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/2",
+            "Text": "When you make a move using a threat to call the Kraken as leverage, add +2.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/3",
+            "Text": "One time only, when you [Fulfill Your Vow](Starforged/Moves/Quest/Fulfill_Your_Vow) (formidable or greater) in service to the Kraken and score a hit, choose one: clear all clock segments, or discard this asset and mark three boxes on your bonds legacy track.",
+            "Enabled": false
+          }
+        ]
       }
     ],
     "Display": {
@@ -15413,6 +17176,43 @@
                 }
               }
             ],
+            "Enabled": false
+          }
+        ]
+      },
+      {
+        "Source": {
+          "Title": "Sundered Isles",
+          "Authors": [
+            "Shawn Tomkin"
+          ],
+          "Date": "062024"
+        },
+        "$id": "Starforged/Assets/Deed/Old_Salt",
+        "Name": "Old Salt",
+        "Asset Type": "Starforged/Assets/Deed",
+        "Display": {
+          "Title": "Old Salt",
+          "Color": "#8f6b48"
+        },
+        "Usage": {
+          "Shared": false
+        },
+        "Requirement": "Once you fill 4 boxes each on your discovery and bonds legacy tracks...",
+        "Abilities": [
+          {
+            "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/1",
+            "Text": "You are accustomed to a life at sea. When you set sail after a landlocked layover, take +2 momentum or +2 spirit, or +1 of each. When you make landfall, [Lose Momentum](Starforged/Moves/Suffer/Lose_Momentum) (-1).",
+            "Enabled": true
+          },
+          {
+            "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/2",
+            "Text": "When you [Secure an Advantage](Starforged/Moves/Adventure/Secure_an_Advantage) to plot a course through careful study of currents and weather, or if you [Face Danger](Starforged/Moves/Adventure/Face_Danger) aboard ship to overcome or avoid an environmental hazard such as a storm or rogue wave, add +1 and take +1 momentum on a hit.",
+            "Enabled": false
+          },
+          {
+            "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/3",
+            "Text": "When you make a move to hunt, oppose, study, pacify, or gain the favor of a sea creature, add +1. On a strong hit with a match, envision the surprising insight or affinity you gain; mark 1 tick on your discoveries or bonds legacy track.",
             "Enabled": false
           }
         ]

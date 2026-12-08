@@ -71,7 +71,7 @@ export const useAssets = defineStore({
       });
 
       const data = JSON.stringify(assets);
-      const status = exportFile(`Wasteforged-assets-${now()}.json`, data, {
+      const status = exportFile(`PipBoy-assets-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);

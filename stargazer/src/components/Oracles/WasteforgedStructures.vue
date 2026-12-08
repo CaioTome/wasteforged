@@ -286,7 +286,7 @@
           no-caps
           size="sm"
           color="warning"
-          icon="mdi-clock-plus-outline"
+          icon="mdi-clock-outline"
           label="Criar Relógio de Campanha"
           @click="createClockFromEnclave"
         />

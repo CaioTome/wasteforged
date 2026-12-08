@@ -17,11 +17,8 @@ import { d, moveRoll, updateResults } from 'src/lib/roll';
 import * as oracle from 'src/lib/oracles';
 import {
   CONTAMINATION_TICKS,
-  GHOUL_ASSET_ID,
   NewContaminationTrack,
   addContaminationTicks,
-  clampHealthToContamination,
-  findCharacterAsset,
   getEffectiveMaxHealth,
 } from 'src/lib/wasteforgedHelpers';
 import { runStructure } from 'src/lib/structures';
@@ -1087,52 +1084,23 @@ export function useCombatUi() {
       notes,
     });
 
-    if (res.canChooseGhoulMetabolism) {
-      const ghoulAsset = findCharacterAsset(char, GHOUL_ASSET_ID);
-      Dialog.create({
-        title: '☢ Metabolismo Irradiado (Ghoul — 1×/cena)',
-        message: 'A barra de Contaminação encheu! Deseja usar Metabolismo Irradiado para recuperar +1 Saúde em vez de sofrer +1 Bloqueio (X)?',
-        ok: { label: 'Usar Metabolismo (+1 Saúde)', color: 'positive', flat: true },
-        cancel: { label: 'Aceitar +1 Bloqueio (X)', color: 'negative', flat: true },
-        persistent: true,
-      })
-        .onOk(() => {
-          if (ghoulAsset) ghoulAsset.ghoulMetabolismUsed = true;
-          const maxH = getEffectiveMaxHealth(char);
-          char.tracks.health.value = Math.min(maxH, char.tracks.health.value + 1);
-          writeJournal('<div class="note roll"><b>[☢ Metabolismo Irradiado]</b> +1 Saúde recuperada ao estourar Contaminação.</div>');
-        })
-        .onCancel(() => {
-          if (char.contamination) {
-            char.contamination.blocks = Math.min(5, char.contamination.blocks + 1);
-            clampHealthToContamination(char);
-          }
-        });
-    }
-
     if (res.cellularCollapseTriggered) {
-      const isGhoul = Boolean(findCharacterAsset(char, GHOUL_ASSET_ID));
-      const title = isGhoul ? '☣ SURTO FERAL (5/5 Bloqueios X)' : '☣ COLAPSO CELULAR (5/5 Bloqueios X)';
-      const message = isGhoul
-        ? 'Sua Contaminação atingiu 5 Bloqueios (X). Role +Coração para resistir ao Surto Feral!'
-        : 'Sua Contaminação atingiu 5 Bloqueios (X). Role +Ferro ou +Coração para resistir ao Colapso Celular!';
+      const title = '☣ COLAPSO CELULAR (5/5 Bloqueios X)';
+      const message = 'Sua Contaminação atingiu 5 Bloqueios (X). Role +Ferro ou +Coração para resistir ao Colapso Celular!';
       const runCollapseRoll = (statKey: 'iron' | 'heart', statLabel: string) => {
         const r = moveRoll(char.stats[statKey], 0, char.tracks.momentum.value);
-        const testName = isGhoul ? 'Surto Feral' : 'Colapso Celular';
         writeJournal(
-          `<div class="note roll"><b>[${testName} (+${statLabel}): ${r.result} — ${r.action.score} vs ${r.challenge.die1.roll} | ${r.challenge.die2.roll}]</b>&nbsp;</div>`
+          `<div class="note roll"><b>[Colapso Celular (+${statLabel}): ${r.result} — ${r.action.score} vs ${r.challenge.die1.roll} | ${r.challenge.die2.roll}]</b>&nbsp;</div>`
         );
       };
       Dialog.create({
         title,
         message,
         ok: { label: 'Rolar +Coração', color: 'primary', flat: true },
-        cancel: isGhoul ? { label: 'Fechar', flat: true } : { label: 'Rolar +Ferro', color: 'warning', flat: true },
+        cancel: { label: 'Rolar +Ferro', color: 'warning', flat: true },
       })
         .onOk(() => runCollapseRoll('heart', 'Coração'))
-        .onCancel(() => {
-          if (!isGhoul) runCollapseRoll('iron', 'Ferro');
-        });
+        .onCancel(() => runCollapseRoll('iron', 'Ferro'));
     }
 
     writeJournal(

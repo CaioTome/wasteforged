@@ -1,8 +1,8 @@
 {
-  "name": "wasteforged",
+  "name": "pip-boy",
   "version": "1.0.0",
-  "description": "Aplicativo web solo/coop para campanhas de Wasteforged (pós-apocalipse sobre Ironsworn: Starforged)",
-  "productName": "Wasteforged — Crônicas do Ermo",
+  "description": "Pip-Boy 3000 Mk IV — Aplicativo web offline-first para campanhas solo/coop de Fallout 4 sobre Ironsworn: Starforged & Sundered Isles",
+  "productName": "Pip-Boy",
   "author": "Nick Boughton <nicholasboughton@gmail.com>",
   "private": true,
   "scripts": {

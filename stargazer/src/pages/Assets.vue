@@ -45,7 +45,7 @@
           </div>
 
           <div v-else-if="$q.screen.gt.sm" class="row q-col-gutter-sm">
-            <div class="col-6" v-for="entry in groupedAssets[cat]" :key="`${cat}-${entry.index}`">
+            <div class="col-6" v-for="entry in groupedAssets[cat]" :key="entry.asset.instanceId || `${cat}-${entry.index}`">
               <asset v-model="campaign.data.character.assets[entry.index]">
                 <template v-slot:append>
                   <q-btn icon="delete" flat dense @click="removeAsset(entry.index)" v-if="config.data.edit">
@@ -59,7 +59,7 @@
           <div v-else class="column q-gutter-y-sm">
             <asset
               v-for="entry in groupedAssets[cat]"
-              :key="`${cat}-${entry.index}`"
+              :key="entry.asset.instanceId || `${cat}-${entry.index}`"
               v-model="campaign.data.character.assets[entry.index]"
             >
               <template v-slot:append>

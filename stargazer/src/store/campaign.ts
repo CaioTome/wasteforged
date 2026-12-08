@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import {
+  ECellStatus,
   ESectorOpts,
   ICampaign,
   ICreature,
@@ -41,21 +42,30 @@ export const useCampaign = defineStore({
       this.data.sectors[from.sector].cells[from.cell][type].splice(index, 1);
     },
     */
+    ensureCellLocation(sector: number, cell: string | number) {
+      const target = this.data.sectors[sector]?.cells[cell];
+      if (target && target.stat !== ECellStatus.Location) {
+        target.stat = ECellStatus.Location;
+      }
+    },
     moveSighting(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(
         JSON.stringify(this.data.sectors[from.sector].cells[from.cell].sightings[index])
       ) as ISighting;
       this.data.sectors[to.sector].cells[to.cell].sightings.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].sightings.splice(index, 1);
     },
     moveStar(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].stars[index])) as IStar;
       this.data.sectors[to.sector].cells[to.cell].stars.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].stars.splice(index, 1);
     },
     movePlanet(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].planets[index])) as IPlanet;
       this.data.sectors[to.sector].cells[to.cell].planets.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].planets.splice(index, 1);
     },
     moveSettlement(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
@@ -63,16 +73,19 @@ export const useCampaign = defineStore({
         JSON.stringify(this.data.sectors[from.sector].cells[from.cell].settlements[index])
       ) as ISettlement;
       this.data.sectors[to.sector].cells[to.cell].settlements.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].settlements.splice(index, 1);
     },
     moveStarship(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].ships[index])) as IStarship;
       this.data.sectors[to.sector].cells[to.cell].ships.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].ships.splice(index, 1);
     },
     moveNPC(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].npcs[index])) as INPC;
       this.data.sectors[to.sector].cells[to.cell].npcs.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].npcs.splice(index, 1);
     },
     moveCreature(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
@@ -80,6 +93,7 @@ export const useCampaign = defineStore({
         JSON.stringify(this.data.sectors[from.sector].cells[from.cell].creatures[index])
       ) as ICreature;
       this.data.sectors[to.sector].cells[to.cell].creatures.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].creatures.splice(index, 1);
     },
     moveDerelict(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
@@ -87,11 +101,13 @@ export const useCampaign = defineStore({
         JSON.stringify(this.data.sectors[from.sector].cells[from.cell].derelicts[index])
       ) as IDerelict;
       this.data.sectors[to.sector].cells[to.cell].derelicts.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].derelicts.splice(index, 1);
     },
     moveVault(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
       const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].vaults[index])) as IVault;
       this.data.sectors[to.sector].cells[to.cell].vaults.unshift(o);
+      this.ensureCellLocation(to.sector, to.cell);
       this.data.sectors[from.sector].cells[from.cell].vaults.splice(index, 1);
     },
 
@@ -130,7 +146,7 @@ export const useCampaign = defineStore({
       });
 
       const text = '<!DOCTYPE html>\n' + new XMLSerializer().serializeToString(doc);
-      const status = exportFile(`Wasteforged-journal-${now()}.html`, text, {
+      const status = exportFile(`PipBoy-journal-${now()}.html`, text, {
         mimeType: 'text/html;charset=utf-8',
       });
       if (status != true) alert(status);
@@ -257,7 +273,7 @@ export const useCampaign = defineStore({
 
     async exportData() {
       const data = JSON.stringify(await db.campaign.toArray());
-      const status = exportFile(`Wasteforged-campaign-${now()}.json`, data, {
+      const status = exportFile(`PipBoy-campaign-${now()}.json`, data, {
         mimeType: 'application/json',
       });
       if (status != true) alert(status);

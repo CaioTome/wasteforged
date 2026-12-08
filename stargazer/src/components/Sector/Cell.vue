@@ -292,6 +292,8 @@ export default defineComponent({
     ]);
 
     const addBlank = () => {
+      if (!addSelect.value) return;
+      ensureLocationStatus();
       switch (addSelect.value) {
         case ESectorItem.Star:
           cell.value.stars.unshift(NewStar());
@@ -376,7 +378,10 @@ export default defineComponent({
       const sys = generateStarSystem(sectorRegion.value);
       cell.value.stat = ECellStatus.Location;
       if (!cell.value.name || cell.value.name === props.cellID) {
-        cell.value.name = sys.star.name;
+        cell.value.name = sys.planet.name;
+      }
+      if (sys.markerId && !cell.value.markerId) {
+        cell.value.markerId = sys.markerId;
       }
       cell.value.stars.unshift(sys.star);
       cell.value.planets.unshift(sys.planet);

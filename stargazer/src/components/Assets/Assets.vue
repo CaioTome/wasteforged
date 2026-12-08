@@ -5,7 +5,7 @@
     transition-hide="slide-down"
     :maximized="$q.screen.lt.sm || $q.platform.is.mobile"
   >
-    <q-layout container class="asset-bg" view="hHh lpR fFf" style="min-width: 50%">
+    <q-layout container class="asset-bg" view="hHh lpR fFf" style="min-width: 55%">
       <q-card class="asset-bg">
         <q-header elevated>
           <q-toolbar class="bg-secondary">
@@ -24,18 +24,15 @@
               </q-input>
             </q-toolbar-title>
 
+            <q-badge outline color="primary" class="pip-mono q-mr-sm">
+              {{ Object.keys(cards).length }}
+            </q-badge>
             <q-btn icon="close" flat dense @click="close" />
           </q-toolbar>
         </q-header>
 
-        <q-drawer side="left" v-model="showList" bordered :breakpoint="400" persistent :width="250">
+        <q-drawer side="left" v-model="showList" bordered :breakpoint="400" persistent :width="260">
           <div class="q-pa-xs q-gutter-y-xs">
-            <q-toggle
-              v-model="recommendedOnly"
-              dense
-              color="primary"
-              :label="$t('assets.filters.recommendedOnly')"
-            />
             <q-select
               v-model="selectedCategory"
               :options="categoryOptions"
@@ -53,13 +50,14 @@
               no-caps
               size="sm"
               toggle-color="primary"
+              toggle-text-color="dark"
             />
           </div>
 
           <q-list separator padding>
             <q-item clickable v-ripple @click="openNewCustom">
               <q-item-section avatar>
-                <q-icon name="add_circle_outline" />
+                <q-icon name="add_circle_outline" color="primary" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>{{ $t('assets.addCustom') }}</q-item-label>
@@ -68,7 +66,7 @@
 
             <q-item v-for="(a, i) in cards" :key="i" clickable v-ripple @click="selectAsset(i as string)">
               <q-item-section avatar>
-                <q-avatar :icon="assetIcon(a)" size="lg" />
+                <pip-icon :name="assetIcon(a)" size="24px" />
               </q-item-section>
 
               <q-item-section>
@@ -76,16 +74,22 @@
                 <q-item-label caption class="row items-center q-gutter-xs">
                   <span>{{ displayAssetType(a) }}</span>
                   <q-badge
-                    v-if="isWasteforged(a)"
-                    color="primary"
-                    text-color="dark"
-                    label="WF"
+                    v-if="isSunderedIsles(a)"
+                    outline
+                    color="warning"
+                    label="SI"
                   />
                   <q-badge
-                    v-if="isSunderedIsles(a)"
-                    color="amber-9"
-                    text-color="dark"
-                    :label="$t('assets.sunderedIslesTag')"
+                    v-else-if="a.dfId"
+                    outline
+                    color="primary"
+                    label="SF"
+                  />
+                  <q-badge
+                    v-else
+                    outline
+                    color="info"
+                    :label="$t('assets.filters.customShort')"
                   />
                 </q-item-label>
               </q-item-section>
@@ -96,10 +100,10 @@
         <q-page-container>
           <q-page class="q-pa-sm">
             <div v-if="!showEditor">
-              <div class="row items-center q-gutter-xs">
+              <div class="row items-center q-gutter-xs q-mb-xs">
                 <q-btn
                   class="col-shrink"
-                  v-if="ca.id && !isWasteforged(ca)"
+                  v-if="ca.id && !ca.dfId"
                   icon="edit"
                   flat
                   dense
@@ -108,19 +112,20 @@
                     showEditor = true;
                   "
                 />
+                <pip-icon :name="assetIcon(ca)" size="26px" class="q-mr-xs" />
                 <div class="col-shrink text-h5 sf-header">{{ displayAssetType(ca) }}</div>
                 <div class="col-shrink sf-header text-h4">::{{ ca.title }}</div>
                 <q-badge
-                  v-if="isWasteforged(ca)"
-                  color="primary"
-                  text-color="dark"
-                  :label="$t('assets.wasteforgedTag')"
+                  v-if="isSunderedIsles(ca)"
+                  outline
+                  color="warning"
+                  :label="$t('assets.sunderedIslesTag')"
                 />
                 <q-badge
-                  v-if="isSunderedIsles(ca)"
-                  color="amber-9"
-                  text-color="dark"
-                  :label="$t('assets.sunderedIslesTag')"
+                  v-else-if="ca.dfId"
+                  outline
+                  color="primary"
+                  label="Starforged"
                 />
               </div>
 
@@ -130,25 +135,34 @@
                 class="q-py-sm text-justify row items-center no-wrap"
                 v-for="(a, i) in ca.items"
                 :key="i"
-                style="border-bottom: 1px solid grey"
+                style="border-bottom: 1px solid var(--pip-border)"
               >
                 <hexbox class="col-1" v-model="a.marked" :label="$t('assets.abilityLabel', { n: i + 1 })" />
-                <div class="col-10 q-ml-xs asset-text" v-html="a.text" />
+                <div class="col-10 q-ml-xs asset-text">
+                  <strong v-if="a.name" class="text-primary q-mr-xs">{{ a.name }}:</strong>
+                  <span v-html="a.text" />
+                </div>
               </div>
 
               <div class="row full-width justify-between">
                 <q-btn
-                  v-if="config.data.edit && ca.id && !isWasteforged(ca)"
+                  v-if="config.data.edit && ca.id && !ca.dfId"
                   class="q-ma-md"
                   outline
+                  color="negative"
                   :label="$t('common.delete')"
                   @click="customAssets.delete(ca)"
                 />
-                <q-btn class="q-ma-md" outline :label="$t('common.add')" @click="addAsset(ca.id || ca.dfId || ca.title)" />
+                <q-btn
+                  class="q-ma-md"
+                  outline
+                  color="primary"
+                  :label="$t('common.add')"
+                  @click="addAsset(ca.id || ca.dfId || ca.title)"
+                />
               </div>
             </div>
             <div v-else>
-              <!-- asset editor here -->
               <asset-editor :id="editID" :default-category="editorDefaultCategory" v-model="showEditor" />
             </div>
           </q-page>
@@ -168,24 +182,26 @@ import { useConfig } from 'src/store/config';
 import { useAssets } from 'src/store/assets';
 import { useCampaign } from 'src/store/campaign';
 
-import { ASSET_CATEGORIES, AssetCategoryKey, convertDFAsset, getAssetCategory } from 'src/lib/assets';
-import { currentStarforged, starforgedEN } from 'src/lib/dataforged';
 import {
-  WASTEFORGED_ASSETS,
-  isRecommendedAsset,
-  isWasteforgedNativeAsset,
-} from 'src/data/wasteforgedAssets';
-import { icon } from 'src/lib/icons';
+  ASSET_CATEGORIES,
+  AssetCategoryKey,
+  AssetSourceKey,
+  cloneAssetForEquip,
+  convertDFAsset,
+  getAssetCategory,
+  getAssetSource,
+  resolveAssetIcon,
+} from 'src/lib/assets';
+import { currentStarforged } from 'src/lib/dataforged';
 import { translateKey } from 'src/i18n';
 
 import AssetEditor from './AssetEditor.vue';
 import Hexbox from '../Widgets/Hexbox.vue';
-
-type SourceFilter = 'all' | 'wasteforged' | 'starforged' | 'sundered' | 'custom';
+import PipIcon from '../Widgets/PipIcon.vue';
 
 export default defineComponent({
   name: 'Assets',
-  components: { AssetEditor, Hexbox },
+  components: { AssetEditor, Hexbox, PipIcon },
   props: {
     modelValue: {
       type: Boolean,
@@ -203,8 +219,7 @@ export default defineComponent({
     const config = useConfig();
     const showDialog = ref(props.modelValue);
     const selectedCategory = ref<string>(props.initialCategory || 'All');
-    const selectedSource = ref<SourceFilter>('all');
-    const recommendedOnly = ref<boolean>(true);
+    const selectedSource = ref<AssetSourceKey>('all');
 
     watch(
       () => props.modelValue,
@@ -248,9 +263,8 @@ export default defineComponent({
 
     const sourceOptions = computed(() => [
       { label: translateKey('assets.filters.all'), value: 'all' },
-      { label: 'WF', value: 'wasteforged' },
-      { label: 'SF', value: 'starforged' },
-      { label: 'SI', value: 'sundered' },
+      { label: 'SF', value: 'sf' },
+      { label: 'SI', value: 'si' },
       { label: translateKey('assets.filters.customShort'), value: 'custom' },
     ]);
 
@@ -259,24 +273,10 @@ export default defineComponent({
       return ASSET_CATEGORIES.includes(cat as AssetCategoryKey) ? (cat as AssetCategoryKey) : 'Other';
     });
 
-    const enNameByDfId = (dfId?: string): string | undefined => {
-      if (!dfId) return undefined;
-      for (const t of starforgedEN['Asset Types']) {
-        const found = t.Assets.find((a) => a.$id === dfId);
-        if (found) return found.Name;
-      }
-      return undefined;
-    };
-
-    const assetIcon = (asset: ISGAsset): string => {
-      if (isWasteforgedNativeAsset(asset)) return icon.asset(asset.title, false);
-      if (asset.id) return icon.asset(asset.title, true);
-      return icon.asset(enNameByDfId(asset.dfId) || asset.title, false);
-    };
-
-    const isWasteforged = (asset: ISGAsset): boolean => isWasteforgedNativeAsset(asset);
+    const assetIcon = (asset: ISGAsset): string => resolveAssetIcon(asset);
 
     const displayAssetType = (asset: ISGAsset): string => {
+      if (asset.customTypeLabel) return asset.customTypeLabel;
       if (asset.assetTypeId) {
         const found = currentStarforged.value['Asset Types'].find((t) => t.$id === asset.assetTypeId);
         if (found) return found.Name;
@@ -286,9 +286,7 @@ export default defineComponent({
       return translated === key ? asset.type : translated;
     };
 
-    const isSunderedIsles = (asset: ISGAsset): boolean => {
-      return Boolean(asset.sourceTitle && /sundered\s+isles/i.test(asset.sourceTitle));
-    };
+    const isSunderedIsles = (asset: ISGAsset): boolean => getAssetSource(asset) === 'si';
 
     const filter = ref('');
     const show = (asset: ISGAsset): boolean => {
@@ -296,14 +294,9 @@ export default defineComponent({
         return false;
       }
 
-      if (recommendedOnly.value && !isRecommendedAsset(asset)) {
+      if (selectedSource.value !== 'all' && getAssetSource(asset) !== selectedSource.value) {
         return false;
       }
-
-      if (selectedSource.value === 'wasteforged' && !isWasteforged(asset)) return false;
-      if (selectedSource.value === 'custom' && (!asset.id || isWasteforged(asset))) return false;
-      if (selectedSource.value === 'sundered' && !isSunderedIsles(asset)) return false;
-      if (selectedSource.value === 'starforged' && (Boolean(asset.id) || isSunderedIsles(asset))) return false;
 
       if (filter.value === '' || filter.value === null) {
         return true;
@@ -317,34 +310,15 @@ export default defineComponent({
         return lower.includes(query) || lower.includes(altQuery);
       };
 
-      if (matches(asset.title)) {
-        return true;
-      }
-
-      if (matches(asset.sourceTitle)) {
-        return true;
-      }
-
-      const localizedType = displayAssetType(asset);
-      if (matches(localizedType)) {
-        return true;
-      }
-
-      if (matches(asset.type)) {
-        return true;
-      }
-
-      if (matches(asset.subtitle)) {
-        return true;
-      }
+      if (matches(asset.title) || matches(asset.originalTitle)) return true;
+      if (matches(asset.sourceTitle)) return true;
+      if (matches(displayAssetType(asset)) || matches(asset.type)) return true;
+      if (matches(asset.subtitle)) return true;
       return false;
     };
 
     const cards = computed((): { [index: string]: ISGAsset } => {
       const out: { [index: string]: ISGAsset } = {};
-      WASTEFORGED_ASSETS.forEach((a) => {
-        if (show(a)) out[a.id || a.title] = a;
-      });
 
       customAssets.data.forEach((a) => {
         if (show(a)) out[a.id || a.title] = a;
@@ -373,7 +347,7 @@ export default defineComponent({
     const addAsset = (id: string) => {
       const target = cards.value[id];
       if (!target) return;
-      const dataCopy = JSON.parse(JSON.stringify(target)) as ISGAsset;
+      const dataCopy = cloneAssetForEquip(target);
       campaign.data.character.assets.push(dataCopy);
       $q.notify({
         message: translateKey('assets.addedNotify', { name: target.title }),
@@ -417,12 +391,9 @@ export default defineComponent({
       addAsset,
       ca,
 
-      icon,
       assetIcon,
       displayAssetType,
       isSunderedIsles,
-      isWasteforged,
-      recommendedOnly,
       selectedCategory,
       selectedSource,
       categoryOptions,

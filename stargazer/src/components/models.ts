@@ -244,38 +244,47 @@ export interface IWealthTrack {
 // Assets
 export interface ISGAssetInput {
   label: string;
+  originalLabel?: string;
   text: string;
 }
 
 export interface ISGAssetItem {
   text: string;
+  rawText?: string;
+  originalText?: string;
+  originalRawText?: string;
+  name?: string;
+  originalName?: string;
   marked: boolean;
   input?: ISGAssetInput;
 }
 
 export interface ISGAsset {
   id?: string;
+  instanceId?: string;
   dfId?: string;
   assetTypeId?: string;
   sourceTitle?: string;
   icon?: string;
+  customIcon?: string;
   title: string;
+  originalTitle?: string;
+  customTypeLabel?: string;
   subtitle?: string;
+  originalSubtitle?: string;
+  rawSubtitle?: string;
   input?: ISGAssetInput;
+  additionalInputs?: ISGAssetInput[];
   type: string;
   items: ISGAssetItem[];
   track?: ITrack;
+  trackLabel?: string;
+  originalTrackLabel?: string;
   cursed?: boolean;
   battered?: boolean;
   wrecked?: boolean;
-  // Extensões Wasteforged
+  // Flags opcionais preservadas para retrocompatibilidade de saves antigos
   recommended?: boolean;
-  tacticalSupplyCost?: number;
-  powered?: boolean;
-  ghoulMetabolismUsed?: boolean;
-  sessionCellUsed?: boolean;
-  chemistBrewUsed?: boolean;
-  sessionSignalUsed?: boolean;
 }
 
 // Character
@@ -285,6 +294,7 @@ export interface ICharacter {
   callsign: string;
   characteristics: string;
   location: string;
+  locationSector?: number;
   stats: IStats;
   tracks: ITracks;
   impacts: IImpacts;
@@ -392,6 +402,10 @@ export interface ISectorCell {
   vaults: IVault[];
   sightings: ISighting[];
   hooks?: ICellHook[];
+  markerId?: string;
+  markerDiscovered?: boolean;
+  powerArmor?: boolean;
+  zoneOverride?: ERegion;
 }
 
 export interface ISector {

@@ -30,36 +30,90 @@
   </div>
 
   <q-dialog v-model="showDialog" transition-show="fade" transition-hide="fade" :maximized="$q.screen.lt.sm || $q.platform.is.mobile">
-    <q-card class="card-bg" style="min-width: 40%">
-      <q-card-section class="row justify-between items-center bg-secondary text-h5">
+    <q-card v-if="selectedCell" class="card-bg" style="min-width: 44%">
+      <q-card-section class="row justify-between items-center bg-secondary text-h5 q-gutter-x-sm no-wrap">
+        <img
+          :src="selectedCellMarkerUrl"
+          alt=""
+          class="pip-icon cursor-pointer"
+          style="width: 28px; height: 28px; object-fit: contain"
+          @click="showMarkerPicker = true"
+        />
         <q-input
           class="col"
           :label="$t('sector.cellName')"
-          v-model="campaign.data.sectors[config.data.sector].cells[selectedID].name"
+          v-model="selectedCell.name"
           dense
           borderless
         />
         <q-btn class="col-shrink" icon="close" flat dense @click="showDialog = false" />
       </q-card-section>
 
-      <q-card-section class="q-pa-sm q-mb-sm">
+      <q-card-section class="q-pa-sm q-gutter-y-sm">
         <div class="row q-gutter-sm items-center">
           <q-select
             class="col-grow"
             :label="$t('sector.setCellStatus')"
             :hint="$t('sector.setCellStatusHint')"
-            v-model="campaign.data.sectors[config.data.sector].cells[selectedID].stat"
+            v-model="selectedCell.stat"
             :options="cellStatusOpts"
             map-options
             emit-value
+            dense
+            outlined
           />
           <q-btn
             class="col-shrink"
             dense
             outline
+            color="primary"
             :label="$t('sector.goHere')"
-            @click="campaign.data.character.location = selectedID"
+            @click="setPlayerHere"
           />
+        </div>
+
+        <div class="row q-gutter-xs items-center">
+          <q-btn
+            dense
+            outline
+            size="sm"
+            color="primary"
+            icon="mdi-map-marker-radius"
+            :label="$t('sector.changeMarker')"
+            @click="showMarkerPicker = true"
+          />
+          <q-btn-toggle
+            :model-value="selectedCell.markerDiscovered !== false"
+            @update:model-value="onToggleDiscovered"
+            dense
+            size="sm"
+            no-caps
+            unelevated
+            toggle-color="primary"
+            toggle-text-color="dark"
+            :options="[
+              { label: $t('sector.markerDiscovered'), value: true },
+              { label: $t('sector.markerRumor'), value: false },
+            ]"
+          />
+          <q-btn
+            dense
+            size="sm"
+            :outline="!selectedCell.powerArmor"
+            :color="selectedCell.powerArmor ? 'primary' : 'grey-6'"
+            :text-color="selectedCell.powerArmor ? 'dark' : 'primary'"
+            :label="$t('sector.powerArmorHere')"
+            @click="togglePowerArmor"
+          >
+            <template v-slot:default>
+              <img
+                :src="powerArmorIconUrl"
+                alt=""
+                class="pip-icon q-ml-xs"
+                style="width: 16px; height: 16px; object-fit: contain"
+              />
+            </template>
+          </q-btn>
         </div>
       </q-card-section>
 
@@ -68,28 +122,36 @@
       </q-card-section>
     </q-card>
   </q-dialog>
+
+  <f-o-4-marker-picker
+    v-if="selectedCell"
+    v-model="showMarkerPicker"
+    :marker-id="selectedCell.markerId || ''"
+    :discovered="selectedCell.markerDiscovered !== false"
+    @update:marker-id="onSelectMarker"
+    @update:discovered="onToggleDiscovered"
+  />
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, onMounted, ref, watch, PropType } from 'vue';
 
-import { ECellStatus, ESectorOpts, ISearchResults } from '../models';
+import { ECellStatus, ISearchResults, ISectorCell } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 
-import { CellLabel, NewCell } from 'src/lib/sector';
+import { hasCellContent, NewCell, resolveCellMarkerUrl } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 import { Svg, SVG } from '@svgdotjs/svg.js';
 import { extendHex, defineGrid } from 'honeycomb-grid';
 import { icon } from 'src/lib/icons';
-import { colours } from 'src/lib/colours';
-import seedrandom from 'seedrandom';
 
 import Cell from './Cell.vue';
+import FO4MarkerPicker from './FO4MarkerPicker.vue';
 
 export default defineComponent({
-  components: { Cell },
+  components: { Cell, FO4MarkerPicker },
   name: 'HexMap',
   props: {
     searchResults: {
@@ -98,20 +160,56 @@ export default defineComponent({
     },
   },
   setup(props) {
-    // Grab stores
     const campaign = useCampaign();
     const config = useConfig();
     const showDialog = ref(false);
+    const showMarkerPicker = ref(false);
     const selectedID = ref('');
     const cellStatusOpts = computed(() => enumOptions(Object.values(ECellStatus), 'enums.cellStatus'));
+    const powerArmorIconUrl = icon.powerArmor();
 
-    // Instantiate a null ref
+    const selectedCell = computed((): ISectorCell | null => {
+      if (!selectedID.value) return null;
+      return campaign.data.sectors[config.data.sector]?.cells[selectedID.value] || null;
+    });
+
+    const selectedCellMarkerUrl = computed((): string => {
+      if (!selectedCell.value) return icon.marker('waypoint', true);
+      return resolveCellMarkerUrl(selectedCell.value);
+    });
+
+    const setPlayerHere = () => {
+      if (!selectedID.value) return;
+      campaign.data.character.location = selectedID.value;
+      campaign.data.character.locationSector = config.data.sector;
+    };
+
+    const onSelectMarker = (id: string) => {
+      if (!selectedCell.value) return;
+      selectedCell.value.markerId = id;
+      if (id && selectedCell.value.stat !== ECellStatus.Location) {
+        selectedCell.value.stat = ECellStatus.Location;
+      }
+    };
+
+    const onToggleDiscovered = (val: boolean) => {
+      if (!selectedCell.value) return;
+      selectedCell.value.markerDiscovered = val;
+    };
+
+    const togglePowerArmor = () => {
+      if (!selectedCell.value) return;
+      selectedCell.value.powerArmor = !selectedCell.value.powerArmor;
+      if (selectedCell.value.powerArmor && selectedCell.value.stat === ECellStatus.Empty) {
+        selectedCell.value.stat = ECellStatus.Location;
+      }
+    };
+
     const hexmap = ref(null);
     const h = (x: number, y: number): string => {
       return `h-${x}-${y}`;
     };
 
-    // Define initial grid data
     const Hex = extendHex({ size: config.data.map.hexSize });
     const Grid = defineGrid(Hex);
     const grid = Grid.rectangle({
@@ -169,18 +267,16 @@ export default defineComponent({
         .size('100%', '100%')
         .viewbox(0, 0, config.data.map.width, config.data.map.height);
       fullRender();
-      renderPlayer();
     });
 
     /* MAP RENDER FUNCTIONS */
     const getXY = (id: string): { x: number; y: number } => {
       const s = id.split(/-/g);
       if (s.length === 3) {
-        // h, x, y
         const hex = grid.get({ x: +s[1], y: +s[2] });
         if (hex) {
           const { x, y } = hex.toPoint();
-          return { x: x, y: y };
+          return { x, y };
         }
       }
       return { x: 0, y: 0 };
@@ -190,44 +286,37 @@ export default defineComponent({
       if (!map) return;
       renderMap();
       renderTopoGrid();
-      renderStarfield();
       renderFills();
       renderIcons();
       renderLabels();
       renderSearch();
-      // renderPlayer();
+      renderPlayer();
     };
 
     const renderFills = () => {
       if (!map) return;
-      const cells = campaign.data.sectors[config.data.sector].cells;
+      const cells = campaign.data.sectors[config.data.sector]?.cells || {};
       Object.keys(cells).forEach((id) => {
         map.find(`.${id}`).forEach((cell) => {
           const c = cells[id];
+          cell.removeClass('hex-location');
+          cell.removeClass('hex-rumor');
+          cell.removeClass('hex-passage');
+
           switch (c.stat) {
             case ECellStatus.Location:
-              cell.fill(
-                map.gradient('linear', function (add) {
-                  let count = 0;
-                  const addFn = (colour: string) => {
-                    add.stop(count, colour);
-                    count++;
-                  };
-                  if (c.stars.length > 0) addFn(colours[ESectorOpts.Stars]);
-                  if (c.planets.length > 0) addFn(colours[ESectorOpts.Planets]);
-                  if (c.settlements.length > 0) addFn(colours[ESectorOpts.Settlements]);
-                  if (c.ships.length > 0) addFn(colours[ESectorOpts.Ships]);
-                  if (c.derelicts.length > 0) addFn(colours[ESectorOpts.Derelicts]);
-                  if (c.vaults.length > 0) addFn(colours[ESectorOpts.Vaults]);
-                  if (c.creatures.length > 0) addFn(colours[ESectorOpts.Creatures]);
-                  if (c.npcs.length > 0) addFn(colours[ESectorOpts.NPCs]);
-                  if (c.sightings.length > 0) addFn(colours[ESectorOpts.Sightings]);
-                })
-              );
+              if (c.markerDiscovered === false) {
+                cell.fill('rgba(24, 255, 98, 0.06)');
+                cell.addClass('hex-rumor');
+              } else {
+                cell.fill('rgba(24, 255, 98, 0.16)');
+                cell.addClass('hex-location');
+              }
               break;
 
             case ECellStatus.Passage:
-              cell.fill(colours.Passage);
+              cell.fill('rgba(18, 184, 71, 0.08)');
+              cell.addClass('hex-passage');
               break;
 
             default:
@@ -240,50 +329,50 @@ export default defineComponent({
 
     const renderIcons = () => {
       if (!map) return;
-      // Clear any existing icon groups
       map.find('.icons').forEach((i) => i.remove());
 
-      // Create a new group
       const icons = SVG().group().addClass('icons');
+      const cells = campaign.data.sectors[config.data.sector]?.cells || {};
 
-      // Populate it
-      const cells = campaign.data.sectors[config.data.sector].cells;
       Object.keys(cells).forEach((id) => {
         const c = cells[id];
-        if (c.stat != ECellStatus.Location) return;
+        if (c.stat !== ECellStatus.Location && !c.powerArmor) return;
 
         const { x, y } = getXY(id);
-        let path = '';
-        if (c.sightings.length > 0) path = icon.sighting(c.sightings[0].name);
-        if (c.npcs.length > 0) path = icon.npc();
-        if (c.creatures.length > 0) path = icon.creature(c.creatures[0].form);
-        if (c.vaults.length > 0) path = icon.vault();
-        if (c.derelicts.length > 0) path = icon.derelict();
-        if (c.ships.length > 0) path = icon.starship();
-        if (c.settlements.length > 0) path = icon.settlement();
-        if (c.planets.length > 0) path = icon.planet(c.planets[0].type);
-        if (c.stars.length > 0) path = icon.star(c.stars[0].description);
+        const hs = config.data.map.hexSize;
 
-        const i = SVG()
-          .image(path)
-          .addClass('icon')
-          .size(config.data.map.hexSize, config.data.map.hexSize)
-          .addTo(icons)
-          .move(x + (config.data.map.hexSize / 2) * 0.7, y + config.data.map.hexSize / 2);
+        if (c.stat === ECellStatus.Location && hasCellContent(c)) {
+          const path = resolveCellMarkerUrl(c);
+          if (path) {
+            const img = SVG()
+              .image(path)
+              .addClass('icon')
+              .size(hs, hs)
+              .addTo(icons)
+              .move(x + (hs / 2) * 0.7, y + hs / 2);
 
-        i.mouseenter(() => {
-          i.animate(100).transform({ scale: 1.3 });
-        });
+            img.mouseenter(() => {
+              img.animate(100).transform({ scale: 1.25 });
+            });
 
-        i.mouseleave(() => {
-          i.animate(100).transform({ scale: 1 });
-        });
+            img.mouseleave(() => {
+              img.animate(100).transform({ scale: 1 });
+            });
+          }
+        }
+
+        if (c.powerArmor) {
+          SVG()
+            .image(powerArmorIconUrl)
+            .addClass('icon')
+            .addClass('power-armor-marker')
+            .size(hs * 0.65, hs * 0.65)
+            .addTo(icons)
+            .move(x + hs * 0.12, y + hs * 0.15);
+        }
       });
 
-      // Slap it on the map
       icons.addTo(map);
-
-      // Move the ship icon to the front just in case
       map.find('.ship').forEach((s) => s.front());
     };
 
@@ -298,62 +387,24 @@ export default defineComponent({
       const cx = w / 2;
       const cy = hVal / 2;
 
-      // Retícula radar / coordenadas topográficas sutis
       [0.22, 0.44, 0.68].forEach((scale) => {
         SVG()
           .circle(Math.min(w, hVal) * scale)
           .center(cx, cy)
           .fill('none')
-          .stroke({ color: '#e69f38', width: 0.75, opacity: 0.14, dasharray: '4,6' })
+          .stroke({ color: 'var(--pip-phosphor)', width: 0.75, opacity: 0.22, dasharray: '4,6' })
           .addTo(topo);
       });
       SVG()
         .line(0, cy, w, cy)
-        .stroke({ color: '#e69f38', width: 0.6, opacity: 0.12 })
+        .stroke({ color: 'var(--pip-phosphor)', width: 0.6, opacity: 0.18 })
         .addTo(topo);
       SVG()
         .line(cx, 0, cx, hVal)
-        .stroke({ color: '#e69f38', width: 0.6, opacity: 0.12 })
+        .stroke({ color: 'var(--pip-phosphor)', width: 0.6, opacity: 0.18 })
         .addTo(topo);
 
       topo.addTo(map).back();
-    };
-
-    const renderStarfield = () => {
-      if (!map) return;
-      // Clear an existing starfield if it exists
-      map.find('.starfield').forEach((i) => i.remove());
-
-      if (!config.data.map.starfield) return;
-
-      // Render a star field
-      const stars = SVG().group().addClass('starfield');
-      // Get a pseudorandom generator to produce consistent results)
-      const random = seedrandom(
-        `${campaign.data.sectors[config.data.sector].name}:${campaign.data.sectors[config.data.sector].region}`
-      );
-
-      const star = SVG().circle('10');
-      for (let i = 0; i < Math.floor(grid.length * 1.5); i++) {
-        const hw = Math.floor(random() * (config.data.map.hexSize / 4));
-        const x = Math.floor(random() * config.data.map.width - 1);
-        const y = Math.floor(random() * config.data.map.height - 1);
-
-        const r = Math.floor(random() * 64) + 194;
-        const g = Math.floor(random() * 64) + 194;
-        const b = Math.floor(random() * 64) + 194;
-
-        const n = star.clone();
-        n.fill(`rgb(${r}, ${g}, ${b})`).size(hw, hw).addTo(stars).dx(x).dy(y);
-
-        if (config.data.map.animations && i % 10 == 0) {
-          n.animate(2000 + Math.floor(Math.random() * 5000))
-            .attr({ fill: '#2e3440' })
-            .loop();
-        }
-      }
-
-      stars.addTo(map).back();
     };
 
     const renderLabels = () => {
@@ -362,26 +413,23 @@ export default defineComponent({
 
       if (config.data.map.showLabels === false) return;
 
-      // Create a new group
       const labels = SVG().group().addClass('labels');
+      const cells = campaign.data.sectors[config.data.sector]?.cells || {};
 
-      // Populate it
-      const cells = campaign.data.sectors[config.data.sector].cells;
       Object.keys(cells).forEach((id) => {
         const c = cells[id];
         const customName = c.name?.trim();
         if (!customName || customName === id) return;
 
-        const { type } = CellLabel(c, id);
         const { x, y } = getXY(id);
 
         SVG()
           .text(customName)
           .addClass('label')
           .addTo(labels)
-          .font({ fill: colours[type] || 'white', weight: 'bold', size: config.data.map.hexSize * 0.8 })
-          .stroke({ color: 'black', width: 1 })
-          .move(x - config.data.map.hexSize * 0.5, y - config.data.map.hexSize * 1);
+          .font({ fill: 'var(--pip-phosphor)', weight: 'bold', size: config.data.map.hexSize * 0.75 })
+          .stroke({ color: '#040c06', width: 2 })
+          .move(x - config.data.map.hexSize * 0.5, y - config.data.map.hexSize * 0.9);
       });
 
       labels.addTo(map).front();
@@ -396,7 +444,7 @@ export default defineComponent({
       if (!sectorResults) return;
 
       Object.keys(sectorResults).forEach((id) => {
-        if (campaign.data.sectors[config.data.sector].cells[id]) {
+        if (campaign.data.sectors[config.data.sector]?.cells[id]) {
           map.find(`.${id}`).forEach((hexEl) => hexEl.addClass('search-match'));
         }
       });
@@ -404,27 +452,28 @@ export default defineComponent({
 
     const renderPlayer = () => {
       if (!map) return;
-      if (campaign.data.character.location != '') {
-        // Clear existing player ship
-        map.find('.ship').forEach((i) => i.remove());
+      map.find('.ship').forEach((i) => i.remove());
 
-        const { x, y } = getXY(campaign.data.character.location);
+      const loc = (campaign.data.character.location || '').trim();
+      if (!loc) return;
 
-        SVG()
-          .image(icon.player().replace('img:', ''))
-          .addClass('ship')
-          .size(config.data.map.hexSize, config.data.map.hexSize)
-          .addTo(map)
-          .move(x + config.data.map.hexSize, y)
-          .front();
-      }
+      const locSector = campaign.data.character.locationSector;
+      if (locSector !== undefined && locSector !== config.data.sector) return;
+
+      const { x, y } = getXY(loc);
+      SVG()
+        .image(icon.player())
+        .addClass('ship')
+        .size(config.data.map.hexSize * 0.9, config.data.map.hexSize * 0.9)
+        .addTo(map)
+        .move(x + config.data.map.hexSize * 0.95, y)
+        .front();
     };
 
     const renderMap = () => {
       if (!map) return;
       map.clear();
 
-      // Place hexes and content
       grid.forEach((hex) => {
         const { x, y } = hex.toPoint();
         const id = h(hex.x, hex.y);
@@ -503,7 +552,6 @@ export default defineComponent({
       return { x: ev.offsetX, y: ev.offsetY };
     };
 
-    // PRIMARY CLICK EVENT
     const click = (ev: MouseEvent) => {
       if (pointerMoved) {
         pointerMoved = false;
@@ -513,39 +561,26 @@ export default defineComponent({
       const hex = grid.get(Grid.pointToHex(x, y));
       if (!hex) return;
 
-      // Derive its ID
       const id = h(hex.x, hex.y);
+      const cells = campaign.data.sectors[config.data.sector].cells;
 
-      // If no data exists for the cell then create it initially and make it a passage
-      // Note that all changes to cell data should happen in the renderMap function as
-      // the map will re-render whenever the underlying cell data changes.
-      if (
-        !campaign.data.sectors[config.data.sector].cells[id] ||
-        campaign.data.sectors[config.data.sector].cells[id].stat == ECellStatus.Empty
-      ) {
-        // Set hex fill here (rather than trigger a map re-render) for better mobile performance
-        map.find(`.${id}`).forEach((c) => c.fill(colours.Passage));
+      if (!cells[id] || cells[id].stat === ECellStatus.Empty) {
+        map.find(`.${id}`).forEach((c) => c.fill('rgba(18, 184, 71, 0.08)'));
 
         const c = NewCell(id);
         c.stat = ECellStatus.Passage;
-        campaign.data.sectors[config.data.sector].cells[id] = c;
+        cells[id] = c;
         return;
       }
 
-      // If we've reached here then we probably want to open the dialog and do something with it
-      // const c = campaign.data.sectors[config.data.sector].cells[id]
       selectedID.value = id;
       showDialog.value = true;
     };
 
     /* RENDER TRIGGERS */
     watch(
-      () => config.data.map,
-      () => {
-        renderTopoGrid();
-        renderStarfield();
-      },
-      { deep: true }
+      () => config.data.map.topoGrid,
+      () => renderTopoGrid()
     );
 
     watch(
@@ -554,7 +589,7 @@ export default defineComponent({
     );
 
     watch(
-      () => campaign.data.character.location,
+      () => [campaign.data.character.location, campaign.data.character.locationSector],
       () => renderPlayer()
     );
 
@@ -565,7 +600,7 @@ export default defineComponent({
     );
 
     watch(
-      () => campaign.$state.data.sectors[config.data.sector].cells,
+      () => campaign.$state.data.sectors[config.data.sector]?.cells,
       () => {
         renderFills();
         renderIcons();
@@ -584,11 +619,6 @@ export default defineComponent({
       () => fullRender()
     );
 
-    watch(
-      () => campaign.data.sectors[config.data.sector].name,
-      () => renderStarfield()
-    );
-
     return {
       campaign,
       config,
@@ -602,10 +632,17 @@ export default defineComponent({
       onPointerMove,
       onPointerUp,
       onPointerCancel,
-
       click,
       showDialog,
+      showMarkerPicker,
       selectedID,
+      selectedCell,
+      selectedCellMarkerUrl,
+      powerArmorIconUrl,
+      setPlayerHere,
+      onSelectMarker,
+      onToggleDiscovered,
+      togglePowerArmor,
       ECellStatus,
       cellStatusOpts,
     };
@@ -623,16 +660,26 @@ export default defineComponent({
   top: 6px
   right: 6px
   z-index: 5
-  background: rgba(30, 34, 42, 0.72)
+  background: var(--pip-bg-surface)
+  border: 1px solid var(--pip-border)
   padding: 3px 6px
-  border-radius: 6px
+  border-radius: 2px
 
 svg polygon.hex
-  stroke: $secondary
+  stroke: var(--pip-phosphor-dim)
   stroke-width: 1pt
 
+svg polygon.hex.hex-location
+  stroke: var(--pip-phosphor-mid)
+  stroke-width: 1.4pt
+
+svg polygon.hex.hex-rumor
+  stroke: var(--pip-phosphor-mid)
+  stroke-dasharray: 4 3
+  stroke-width: 1.2pt
+
 svg polygon.hex.search-match
-  stroke: #ebcb8b
+  stroke: var(--pip-phosphor)
   stroke-width: 2.5pt
 
 svg .label

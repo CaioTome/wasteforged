@@ -152,14 +152,14 @@ module.exports = configure(function (ctx) {
       },
 
       manifest: {
-        name: 'Wasteforged — Crônicas do Ermo',
-        short_name: 'Wasteforged',
-        description: 'Aplicativo web offline-first para campanhas solo/coop de Wasteforged',
+        name: 'Pip-Boy',
+        short_name: 'Pip-Boy',
+        description: 'Pip-Boy 3000 Mk IV — Companion app offline-first para campanhas de Fallout 4 (Starforged + Sundered Isles)',
         start_url: '.',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#181411',
-        theme_color: '#181411',
+        background_color: '#050e07',
+        theme_color: '#18ff62',
         icons: [
           {
             src: 'icons/icon-128x128.png',
@@ -220,7 +220,7 @@ module.exports = configure(function (ctx) {
       builder: {
         // https://www.electron.build/configuration/configuration
 
-        appId: 'wasteforged',
+        appId: 'pip-boy',
       },
 
       // "chain" is a webpack-chain object https://github.com/neutrinojs/webpack-chain

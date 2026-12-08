@@ -1,54 +1,72 @@
 <template>
   <q-layout view="hHh lpR fFf" :class="{ crt: crt }">
-    <q-header elevated class="bg-secondary text-white" height-hint="98">
-      <q-toolbar :class="{ crt: crt }">
-        <q-btn dense flat icon="menu" @click="toggleLeftDrawer" />
+    <q-header class="pip-header text-primary" height-hint="104">
+      <q-toolbar class="pip-toolbar">
+        <q-btn dense flat icon="menu" color="primary" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title class="sf-header text-h6" :class="{ ellipsis: $q.screen.lt.sm }">
-          WASTEFORGED <span class="title-pipe">|</span> CRÔNICAS DO ERMO
+        <q-toolbar-title class="sf-header text-h6 row items-center no-wrap" :class="{ ellipsis: $q.screen.lt.sm }">
+          <pip-icon name="fo4:marker/vault" size="24px" class="q-mr-sm" />
+          <span class="pip-brand-title">{{ $t('nav.appTitle') }}</span>
+          <span v-if="$q.screen.gt.xs" class="pip-brand-model q-ml-sm">3000 MK IV</span>
         </q-toolbar-title>
 
-        <q-btn v-if="isSaving" icon="save" flat dense disable />
-        <q-btn icon="search" flat dense @click="showQuickSearch = true">
+        <q-btn v-if="isSaving" icon="save" flat dense disable color="primary" />
+        <q-btn icon="search" flat dense color="primary" @click="showQuickSearch = true">
           <q-tooltip>{{ $t('quickSearch.tooltip') }}</q-tooltip>
         </q-btn>
-        <q-btn icon="mdi-dice-6" flat dense @click="showRoller = !showRoller">
+        <q-btn icon="mdi-dice-6" flat dense color="primary" @click="showRoller = !showRoller">
           <q-tooltip>{{ $t('nav.toggleRoller') }}</q-tooltip>
         </q-btn>
 
-        <q-toggle v-if="$q.screen.gt.xs" icon="delete" v-model="config.data.edit">
+        <q-toggle v-if="$q.screen.gt.xs" icon="delete" color="primary" v-model="config.data.edit">
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
 
         <template v-if="$q.screen.gt.xs">
-          <q-btn dense flat icon="mdi-sitemap" @click="jumpToRightSection('structures')">
+          <q-btn dense flat color="primary" icon="mdi-sitemap" @click="jumpToRightSection('structures')">
             <q-tooltip>{{ $t('nav.structuresHeader') }} (Alt+E)</q-tooltip>
           </q-btn>
-          <q-btn dense flat icon="mdi-dice-multiple" @click="jumpToRightSection('oracles')">
+          <q-btn dense flat color="primary" icon="mdi-dice-multiple" @click="jumpToRightSection('oracles')">
             <q-tooltip>{{ $t('nav.oraclesHeader') }} (Alt+O)</q-tooltip>
           </q-btn>
-          <q-btn dense flat icon="mdi-file-document-multiple" @click="jumpToRightSection('moves')">
+          <q-btn dense flat color="primary" icon="mdi-file-document-multiple" @click="jumpToRightSection('moves')">
             <q-tooltip>{{ $t('nav.movesHeader') }} (Alt+M)</q-tooltip>
           </q-btn>
-          <q-btn dense flat icon="mdi-book-open-variant" @click="jumpToRightSection('reference')">
+          <q-btn dense flat color="primary" icon="mdi-book-open-variant" @click="jumpToRightSection('reference')">
             <q-tooltip>{{ $t('nav.referenceHeader') }} (Alt+R)</q-tooltip>
           </q-btn>
         </template>
 
-        <q-btn dense flat icon="edit_note" @click="toggleRightDrawer">
+        <q-btn dense flat color="primary" icon="edit_note" @click="toggleRightDrawer">
           <q-tooltip>{{ $t('nav.toggleRightDrawer') }} (Ctrl+B)</q-tooltip>
         </q-btn>
       </q-toolbar>
 
-      <q-tabs v-if="$q.screen.gt.xs" align="center" dense :class="{ crt: crt }">
-        <q-route-tab to="/campaign" :label="$t('nav.campaign')" />
-        <q-route-tab v-if="config.data.journalTab" to="/journal" :label="$t('nav.journal')" />
-        <q-route-tab to="/" :label="campaign.data.character.name" />
-        <q-route-tab to="/assets" :label="$t('character.assets')" />
-        <q-route-tab to="/challenges" :label="$t('nav.challenges')" />
-        <q-route-tab to="/combat" :label="$t('nav.combat')" />
-        <q-route-tab to="/sector" :label="$t('nav.sector')" />
-      </q-tabs>
+      <!-- Desktop 5 Canonical Pip-Boy Tabs: STAT | INV | DATA | MAP | RADIO -->
+      <div v-if="$q.screen.gt.xs" class="pip-main-tabs row items-center justify-center no-wrap">
+        <router-link
+          v-for="tab in pipMainTabs"
+          :key="tab.id"
+          :to="tab.to"
+          class="pip-main-tab pip-mono"
+          :class="{ 'pip-main-tab--active': activePipTab === tab.id }"
+        >
+          {{ $t(tab.labelKey) }}
+        </router-link>
+      </div>
+
+      <!-- Contextual Sub-Tabs (Fallout 4 style) when inside DATA -->
+      <div v-if="activePipTab === 'data'" class="pip-sub-tabs row items-center justify-center q-gutter-xs">
+        <router-link
+          v-for="sub in dataSubTabs"
+          :key="sub.to"
+          :to="sub.to"
+          class="pip-sub-tab pip-mono"
+          :class="{ 'pip-sub-tab--active': currentPath === sub.to }"
+        >
+          {{ $t(sub.labelKey) }}
+        </router-link>
+      </div>
     </q-header>
 
     <q-drawer elevated overlay v-model="leftDrawerOpen" side="left" bordered>
@@ -319,7 +337,6 @@
       side="right"
       :width="width"
       bordered
-      :class="{ crt: crt }"
     >
       <!-- right drawer sticky quick switcher -->
       <div class="right-drawer-nav bg-secondary row items-center justify-around q-pa-xs q-gutter-xs">
@@ -457,15 +474,55 @@
       </router-view>
     </q-page-container>
 
-    <!-- Mobile Bottom Navigation (< 600px) -->
-    <q-footer v-if="$q.screen.lt.sm" elevated class="bg-secondary text-white mobile-bottom-nav">
-      <q-tabs dense no-caps align="justify" indicator-color="primary" active-color="primary" class="mobile-bottom-tabs">
-        <q-route-tab to="/" icon="mdi-account" :label="$t('nav.mobileCharacter')" />
-        <q-route-tab to="/assets" icon="mdi-cards" :label="$t('character.assets')" />
-        <q-route-tab to="/challenges" icon="mdi-compass-outline" :label="$t('nav.challenges')" />
-        <q-route-tab to="/combat" icon="mdi-sword-cross" :label="$t('nav.combat')" />
-        <q-route-tab to="/sector" icon="mdi-hexagon-multiple-outline" :label="$t('nav.sector')" />
-      </q-tabs>
+    <!-- Diegetic Pip-Boy Telemetry Footer (Desktop) + 5-Tab Bottom Nav (Mobile) -->
+    <q-footer class="pip-footer text-primary">
+      <div class="pip-telemetry-bar pip-mono row items-center justify-between no-wrap q-px-sm">
+        <div class="row items-center q-gutter-x-sm no-wrap pip-telemetry-items">
+          <span class="pip-telemetry-chip">
+            {{ $t('nav.telemetry.hp') }} <b>{{ telemetryHp }}</b>
+            <span v-if="telemetryRadBlocks > 0" class="pip-rad-badge q-ml-xs">
+              {{ $t('nav.telemetry.rad') }} {{ telemetryRadBlocks }}X
+            </span>
+          </span>
+          <span class="pip-telemetry-chip">
+            {{ $t('nav.telemetry.spirit') }} <b>{{ telemetrySpirit }}</b>
+          </span>
+          <span class="pip-telemetry-chip">
+            {{ $t('nav.telemetry.supply') }} <b>{{ telemetrySupply }}</b>
+          </span>
+          <span class="pip-telemetry-chip">
+            {{ $t('nav.telemetry.momentum') }} <b>{{ telemetryMomentum }}</b>
+          </span>
+          <span v-if="config.data.wealthTrack" class="pip-telemetry-chip">
+            {{ $t('nav.telemetry.caps') }} <b>{{ telemetryCaps }}</b>
+          </span>
+        </div>
+
+        <q-btn
+          v-if="$q.screen.gt.xs"
+          flat
+          dense
+          no-caps
+          size="sm"
+          color="primary"
+          icon="mdi-dice-6"
+          :label="$t('nav.telemetry.roller')"
+          class="pip-mono pip-roller-chip"
+          @click="showRoller = !showRoller"
+        />
+      </div>
+
+      <div v-if="$q.screen.lt.sm" class="pip-mobile-tabs row items-center justify-around no-wrap">
+        <router-link
+          v-for="tab in pipMainTabs"
+          :key="tab.id"
+          :to="tab.to"
+          class="pip-mobile-tab pip-mono col text-center"
+          :class="{ 'pip-mobile-tab--active': activePipTab === tab.id }"
+        >
+          {{ $t(tab.labelKey) }}
+        </router-link>
+      </div>
     </q-footer>
 
     <q-dialog v-model="showDataLoad" :maximized="$q.screen.lt.sm || $q.platform.is.mobile">
@@ -479,8 +536,7 @@
         <q-card-section>
           <q-file
             v-model="fileToLoad"
-            standout="bg-blue-grey text-white"
-            :input-style="{ color: '#ECEFF4' }"
+            outlined
             :label="$t('common.selectFile')"
             accept=".json"
           />
@@ -507,8 +563,7 @@
         <q-card-section>
           <q-file
             v-model="assetsToLoad"
-            standout="bg-blue-grey text-white"
-            :input-style="{ color: '#ECEFF4' }"
+            outlined
             :label="$t('common.selectFile')"
             accept=".json"
           />
@@ -535,8 +590,7 @@
         <q-card-section>
           <q-file
             v-model="oraclesToLoad"
-            standout="bg-blue-grey text-white"
-            :input-style="{ color: '#ECEFF4' }"
+            outlined
             :label="$t('common.selectFile')"
             accept=".json"
           />
@@ -558,7 +612,7 @@
 
         <q-card-section class="about-text text-justify">
           <div class="q-my-sm">
-            <b>Wasteforged — Crônicas do Ermo</b> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
+            <b>Pip-Boy 3000 Mk IV</b> — Fallout 4 Companion App (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).
           </div>
 
           <div class="q-my-sm">
@@ -639,9 +693,11 @@
 <script lang="ts">
 import { ref, defineComponent, computed, nextTick, onMounted, onUnmounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute } from 'vue-router';
 
 import { ERegion, IThemeConfig } from 'src/components/models';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
+import { getAbstractWealthValue, getEffectiveContaminationBlocks } from 'src/lib/wasteforgedHelpers';
 import {
   activeRightSection,
   isSaving,
@@ -664,10 +720,13 @@ import Roller from 'src/components/Widgets/Roller.vue';
 import Journal from 'src/components/Journal/Journal.vue';
 import ReferenceDictionary from 'src/components/Reference/ReferenceDictionary.vue';
 import QuickSearchModal from 'src/components/Widgets/QuickSearchModal.vue';
+import PipIcon from 'src/components/Widgets/PipIcon.vue';
 import { useOracles } from 'src/store/oracles';
 
+type PipTabId = 'stat' | 'inv' | 'data' | 'map' | 'radio';
+
 export default defineComponent({
-  components: { WasteforgedStructures, Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal },
+  components: { WasteforgedStructures, Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal, PipIcon },
   setup() {
     const leftDrawerOpen = ref(false);
     const structuresOpen = ref(true);
@@ -678,6 +737,74 @@ export default defineComponent({
     const campaign = useCampaign();
     const config = useConfig();
     const $q = useQuasar();
+    const route = useRoute();
+
+    const currentPath = computed(() => route.path || '/');
+    const pipMainTabs: Array<{ id: PipTabId; to: string; labelKey: string }> = [
+      { id: 'stat', to: '/', labelKey: 'nav.pipTabs.stat' },
+      { id: 'inv', to: '/assets', labelKey: 'nav.pipTabs.inv' },
+      { id: 'data', to: '/challenges', labelKey: 'nav.pipTabs.data' },
+      { id: 'map', to: '/sector', labelKey: 'nav.pipTabs.map' },
+      { id: 'radio', to: '/radio', labelKey: 'nav.pipTabs.radio' },
+    ];
+
+    const dataSubTabs = computed(() => {
+      const items = [
+        { to: '/challenges', labelKey: 'nav.subTabs.quests' },
+        { to: '/combat', labelKey: 'nav.subTabs.combat' },
+        { to: '/campaign', labelKey: 'nav.subTabs.factions' },
+      ];
+      if (config.data.journalTab) {
+        items.push({ to: '/journal', labelKey: 'nav.subTabs.journal' });
+      }
+      return items;
+    });
+
+    const activePipTab = computed<PipTabId>(() => {
+      const p = currentPath.value;
+      if (p.startsWith('/assets')) return 'inv';
+      if (p.startsWith('/challenges') || p.startsWith('/combat') || p.startsWith('/campaign') || p.startsWith('/journal')) {
+        return 'data';
+      }
+      if (p.startsWith('/sector')) return 'map';
+      if (p.startsWith('/radio')) return 'radio';
+      return 'stat';
+    });
+
+    const telemetryHp = computed(() => {
+      const h = campaign.data.character?.tracks?.health;
+      if (!h) return '5/5';
+      return `${h.value}/${h.max}`;
+    });
+    const telemetryRadBlocks = computed(() => {
+      if (!campaign.data.character) return 0;
+      return getEffectiveContaminationBlocks(campaign.data.character);
+    });
+    const telemetrySpirit = computed(() => {
+      const s = campaign.data.character?.tracks?.spirit;
+      if (!s) return '5/5';
+      return `${s.value}/${s.max}`;
+    });
+    const telemetrySupply = computed(() => {
+      const s = campaign.data.character?.tracks?.supply;
+      if (!s) return '5/5';
+      return `${s.value}/${s.max}`;
+    });
+    const telemetryMomentum = computed(() => {
+      const m = campaign.data.character?.tracks?.momentum?.value ?? 2;
+      return m >= 0 ? `+${m}` : String(m);
+    });
+    const telemetryCaps = computed((): number => {
+      const ch = campaign.data.character;
+      if (!ch) return 0;
+      if (ch.scrapLedger && ch.scrapLedger.detailedMode !== false) {
+        return ch.scrapLedger.entries.reduce(
+          (sum, e) => sum + Math.max(0, (Number(e.value) || 0) - (Number(e.spent) || 0)),
+          0
+        );
+      }
+      return getAbstractWealthValue(ch.wealth);
+    });
 
     const addCampaign = () => campaign.new();
     const removeCampaign = (id: string) => campaign.delete(id);
@@ -816,11 +943,10 @@ export default defineComponent({
     });
 
     const themePresetOptions = computed(() => [
-      { label: t('nav.themePresets.rustAmber'), value: 'rustAmber' },
-      { label: t('nav.themePresets.pipPhosphor'), value: 'pipPhosphor' },
-      { label: t('nav.themePresets.uvQuarantine'), value: 'uvQuarantine' },
-      { label: t('nav.themePresets.chippedEarth'), value: 'chippedEarth' },
-      { label: t('nav.themePresets.ashContrast'), value: 'ashContrast' },
+      { label: t('nav.themePresets.pipBoyGreen'), value: 'pipBoyGreen' },
+      { label: t('nav.themePresets.mojaveAmber'), value: 'mojaveAmber' },
+      { label: t('nav.themePresets.vaultTecBlue'), value: 'vaultTecBlue' },
+      { label: t('nav.themePresets.instituteWhite'), value: 'instituteWhite' },
       { label: t('nav.themePresets.custom'), value: 'custom' },
     ]);
 
@@ -896,6 +1022,17 @@ export default defineComponent({
       customAssets,
       customOracles,
 
+      currentPath,
+      pipMainTabs,
+      dataSubTabs,
+      activePipTab,
+      telemetryHp,
+      telemetryRadBlocks,
+      telemetrySpirit,
+      telemetrySupply,
+      telemetryMomentum,
+      telemetryCaps,
+
       addCampaign,
       removeCampaign,
       showCampaignDelete,
@@ -943,29 +1080,143 @@ export default defineComponent({
   padding-bottom: 80px
 
 .about-text a
-  color: $primary
+  color: var(--pip-phosphor)
 
 .about-text a:visited
-    color: $primary
+  color: var(--pip-phosphor)
 
 .journal-to-top
   position: fixed
-  bottom: 10px
+  bottom: 44px
   right: 10px
 
-.title-pipe
-  margin: 0
-  padding: 0
-  margin-left: 10px
-  margin-right: 10px
-  text-shadow: 1px 1px 1px $dark
-  color: darkgrey
+.pip-header
+  background: var(--pip-bg-deep) !important
+  border-bottom: 2px solid var(--pip-phosphor)
+  box-shadow: 0 2px 12px var(--pip-glow-soft)
+
+.pip-toolbar
+  min-height: 44px
+
+.pip-brand-title
+  color: var(--pip-phosphor)
+  text-shadow: 0 0 8px var(--pip-glow)
+  letter-spacing: 0.1em
+
+.pip-brand-model
+  font-size: 0.72rem
+  color: var(--pip-phosphor-mid)
+  border: 1px solid var(--pip-border)
+  padding: 1px 6px
+  letter-spacing: 0.08em
+
+.pip-main-tabs
+  gap: 8px
+  padding: 0 12px
+  border-top: 1px solid var(--pip-border)
+  background: var(--pip-bg-deep)
+
+.pip-main-tab
+  text-decoration: none
+  color: var(--pip-phosphor-mid)
+  padding: 5px 18px 4px
+  font-size: 0.98rem
+  letter-spacing: 0.12em
+  border-top: 2px solid transparent
+  border-left: 1px solid transparent
+  border-right: 1px solid transparent
+  transition: color 0.15s ease, background-color 0.15s ease
+  &:hover
+    color: var(--pip-phosphor)
+    background: var(--pip-glow-soft)
+
+.pip-main-tab--active
+  color: var(--pip-phosphor)
+  background: var(--pip-glow-soft)
+  border-top-color: var(--pip-phosphor)
+  border-left-color: var(--pip-border)
+  border-right-color: var(--pip-border)
+  text-shadow: 0 0 8px var(--pip-glow)
+
+.pip-sub-tabs
+  padding: 4px 8px
+  border-top: 1px solid var(--pip-border)
+  background: var(--pip-bg-surface)
+
+.pip-sub-tab
+  text-decoration: none
+  color: var(--pip-phosphor-mid)
+  font-size: 0.78rem
+  padding: 2px 10px
+  letter-spacing: 0.08em
+  border: 1px solid transparent
+  &:hover
+    color: var(--pip-phosphor)
+
+.pip-sub-tab--active
+  color: var(--pip-phosphor)
+  border-color: var(--pip-phosphor)
+  background: var(--pip-glow-soft)
+  text-shadow: 0 0 6px var(--pip-glow)
+
+.pip-footer
+  background: var(--pip-bg-deep) !important
+  border-top: 2px solid var(--pip-phosphor)
+  padding-bottom: env(safe-area-inset-bottom)
+
+.pip-telemetry-bar
+  min-height: 30px
+  font-size: 0.78rem
+  letter-spacing: 0.04em
+  overflow-x: auto
+
+.pip-telemetry-items
+  white-space: nowrap
+
+.pip-telemetry-chip
+  color: var(--pip-phosphor-mid)
+  padding: 1px 6px
+  border-left: 1px solid var(--pip-border)
+  &:first-child
+    border-left: none
+  b
+    color: var(--pip-phosphor)
+
+.pip-rad-badge
+  color: var(--pip-rad)
+  font-weight: 700
+  border: 1px solid var(--pip-rad)
+  padding: 0 4px
+  font-size: 0.7rem
+
+.pip-roller-chip
+  border: 1px solid var(--pip-border)
+  padding: 0 8px
+
+.pip-mobile-tabs
+  border-top: 1px solid var(--pip-border)
+  background: var(--pip-bg-surface)
+
+.pip-mobile-tab
+  text-decoration: none
+  color: var(--pip-phosphor-mid)
+  padding: 7px 2px
+  font-size: 0.82rem
+  letter-spacing: 0.08em
+  border-top: 2px solid transparent
+
+.pip-mobile-tab--active
+  color: var(--pip-phosphor)
+  border-top-color: var(--pip-phosphor)
+  background: var(--pip-glow-soft)
+  text-shadow: 0 0 6px var(--pip-glow)
 
 .right-drawer-nav
   position: sticky
   top: 0
   z-index: 10
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14)
+  background: var(--pip-bg-deep) !important
+  border-bottom: 1px solid var(--pip-border)
 
 .right-edge-tab
   position: fixed
@@ -975,19 +1226,10 @@ export default defineComponent({
   z-index: 1000
 
 .right-edge-tab__btn
-  border-radius: 6px 0 0 6px
-  opacity: 0.78
+  border-radius: 2px 0 0 2px
+  border: 1px solid var(--pip-border)
+  border-right: none
+  opacity: 0.85
   &:hover
     opacity: 1
-
-.mobile-bottom-nav
-  padding-bottom: env(safe-area-inset-bottom)
-
-.mobile-bottom-tabs .q-tab
-  padding: 0 4px
-  min-width: 0
-
-.mobile-bottom-tabs .q-tab__label
-  font-size: 0.65rem
-  line-height: 1.1
 </style>

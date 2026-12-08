@@ -114,7 +114,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .c-btn {
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background-color: $primary;
+  background-color: var(--q-primary);
 }
 
 .resource-track-toggle {
@@ -123,10 +123,10 @@ export default defineComponent({
   overflow-x: auto;
 
   :deep(.q-btn.disabled) {
-    color: var(--wf-hazard-color, #8bc34a) !important;
-    background: rgba(216, 67, 21, 0.18) !important;
-    border: 1px dashed rgba(216, 67, 21, 0.75);
-    opacity: 0.9 !important;
+    color: var(--pip-rad, #ff4d36) !important;
+    background: rgba(255, 77, 54, 0.18) !important;
+    border: 1px dashed rgba(255, 77, 54, 0.8);
+    opacity: 0.95 !important;
     font-weight: 700;
   }
 

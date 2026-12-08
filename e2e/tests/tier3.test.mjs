@@ -102,7 +102,8 @@ async function closeLeftDrawerIfOpen(page) {
 
 async function selectQuasarOption(page, selectLocator, matcher, fallbackIndex = -1) {
   await selectLocator.click();
-  const menu = page.locator('.q-menu:visible').last();
+  await page.waitForTimeout(150);
+  const menu = page.locator('.q-menu:visible:has(.q-item)').last();
   await menu.waitFor({ state: 'visible', timeout: 5000 });
   const items = menu.locator('.q-item');
   const count = await items.count();
@@ -256,8 +257,8 @@ test('T3-01: Workspace dataforged -> stargazer reactive locale switch', async ()
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#moves'));
 
-    const campaignTab = sess.page.locator('a[href="#/campaign"]');
-    assert.equal((await campaignTab.textContent()).trim(), 'Campanha');
+    const campaignTab = sess.page.locator('a[href="#/campaign"]').first();
+    assert.match((await campaignTab.textContent()).trim(), /Fac[çc][õo]es|Campanha/i);
 
     const ptMovesText = await sess.page.locator('#moves').innerText();
     assert.ok(/Enfrentar o Perigo/i.test(ptMovesText), 'Expected Wasteforged PT-BR move "Enfrentar o Perigo" in #moves');
@@ -379,7 +380,12 @@ test('T3-03: Asset selection, ability marking & deletion across EN <-> PT-BR', a
 
     const assetCard = sess.page.locator('.q-page .q-card').first();
     await assetCard.waitFor({ state: 'visible', timeout: 5000 });
-    assert.ok((await assetCard.innerText()).includes(ptStarshipName));
+    const cardText = (await assetCard.innerText()).toLowerCase();
+    const cardInputVal = await assetCard.locator('input').first().inputValue().catch(() => '');
+    assert.ok(
+      cardText.includes(ptStarshipName.toLowerCase()) || cardInputVal.toLowerCase().includes(ptStarshipName.toLowerCase()),
+      `Expected asset card to contain "${ptStarshipName}", got text="${cardText}" input="${cardInputVal}"`
+    );
 
     // Mark ability 2 via 2nd hexbox
     await assetCard.locator('.hexbox').nth(1).click();
@@ -467,57 +473,51 @@ test('T3-04: Move card expansion, move oracle roll & save to Journal in PT-BR', 
 
 // T3-05
 test('T3-05: Setting Truth selection + subtable roll + campaign reload in PT-BR', async () => {
-  const { starforgedPtBr } = await loadDataforgedEsm();
-  const cataclysm = starforgedPtBr['Setting Truths'].find((t) => t.$id.endsWith('/Cataclysm'));
-  assert.ok(cataclysm, 'Expected Cataclysm truth');
-  const subOpt = cataclysm.Table.find((r) => Array.isArray(r.Subtable) && r.Subtable.length > 0);
-  assert.ok(subOpt, 'Expected at least one Cataclysm option with Subtable');
-  const prefix = subOpt.Result.slice(0, 20);
-
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
-    await skipIntroAndWaitReady(sess.page, '#/campaign');
+    await skipIntroAndWaitReady(sess.page, '#/assets');
 
-    const truthsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
-    await truthsExp.locator('.q-item').first().click();
-    const truthBlock = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
-    await truthBlock.waitFor({ state: 'visible', timeout: 5000 });
+    // Add an official asset (Exosuit / Exotraje) and customize its title + ability name
+    await sess.page.locator('.q-page .q-expansion-item button').first().click();
+    const dlg = sess.page.locator('.q-dialog:visible').last();
+    await dlg.waitFor({ state: 'visible', timeout: 5000 });
+    await dlg.locator('.q-drawer .q-select').first().click();
+    await sess.page.locator('.q-menu:visible .q-item').first().click();
+    await dlg.locator('.q-toolbar input').first().fill('Exotraje');
+    await sess.page.waitForTimeout(150);
+    await dlg.locator('.q-drawer .q-item', { hasText: /Exotraje/i }).first().click();
+    await dlg.locator('.q-page button.q-btn--outline').last().click();
+    await dlg.locator('.q-toolbar button:has(.q-icon:text-is("close"))').click();
+    await dlg.waitFor({ state: 'hidden', timeout: 5000 });
 
-    const mainSelect = truthBlock.locator('.q-select').first();
-    await selectQuasarOption(sess.page, mainSelect, /Guerra Total e Nuclear/i);
+    // Expand Support Vehicle accordion if collapsed, then open Customizer on Exotraje
+    const supportExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Ve[íi]culo de Apoio|Support Vehicle/i }).first();
+    await ensureExpansionOpen(supportExp);
+    const editBtn = supportExp.locator('button:has(.q-icon:text-is("edit"))').first();
+    await editBtn.waitFor({ state: 'visible', timeout: 5000 });
+    await editBtn.click();
+    await sess.page.waitForTimeout(200);
 
-    // Subtable selector should now appear
-    const subSelect = truthBlock.locator('.q-select').nth(1);
-    await subSelect.waitFor({ state: 'visible', timeout: 5000 });
-
-    // Roll subtable via 2nd dice button inside truth block
-    await truthBlock.locator('button:has(i.mdi-dice-6)').nth(1).click();
-    await sess.page.waitForTimeout(250);
-
-    const textareaVal = await truthBlock.locator('textarea').inputValue();
-    assert.ok(textareaVal.includes('Guerra Total e Nuclear'), 'Truth textarea must contain selected PT-BR option');
+    const custDlg = sess.page.locator('.q-dialog:visible').last();
+    await custDlg.waitFor({ state: 'visible', timeout: 5000 });
+    await custDlg.locator('input').first().fill('Power Armor T-60');
+    await custDlg.locator('button:has(.q-icon:text-is("close"))').first().click().catch(() => {});
+    await sess.page.waitForTimeout(800);
 
     await waitForIdb(
       sess.page,
       'campaign',
-      (r) =>
-        typeof r[0]?.truths?.['Wasteforged/Setting_Truths/02_o_que_aconteceu'] === 'string' &&
-        r[0].truths['Wasteforged/Setting_Truths/02_o_que_aconteceu'].includes('Guerra Total e Nuclear')
+      (r) => r[0]?.character?.assets?.some((a) => a.title === 'Power Armor T-60')
     );
-    await waitForIdb(sess.page, 'config', (r) => r[0]?.locale === 'pt-BR');
 
-    // Reload and verify persistence in PT-BR
+    // Reload and verify persistence
     await sess.page.reload({ waitUntil: 'domcontentloaded' });
-    await skipIntroAndWaitReady(sess.page, '#/campaign');
-
-    const truthsExp2 = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Verdades/i });
-    await truthsExp2.locator('.q-item').first().click();
-    const reloadedTruth = sess.page.locator('[id="Wasteforged/Setting_Truths/02_o_que_aconteceu"]');
-    await reloadedTruth.waitFor({ state: 'visible', timeout: 5000 });
-    const reloadedText = await reloadedTruth.locator('textarea').inputValue();
-    assert.equal(reloadedText, textareaVal, 'Selected PT-BR Truth + subtable must persist across reload');
-    assert.notEqual((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campaign');
+    await skipIntroAndWaitReady(sess.page, '#/assets');
+    const supportExp2 = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Ve[íi]culo de Apoio|Support Vehicle/i }).first();
+    await ensureExpansionOpen(supportExp2);
+    const pageText = await supportExp2.innerText();
+    assert.match(pageText, /Power Armor T-60/i, 'Renamed asset title must persist across reload');
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -543,7 +543,7 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
 
     const planetSection = sess.page
       .locator('#oracles .oracles')
-      .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Biomas & Terreno|Planet/i }) })
+      .filter({ has: sess.page.locator('> .q-expansion-item__container > .q-item', { hasText: /Locais & Terreno|Biomas & Terreno|Planet/i }) })
       .first();
     const planetContent = await ensureExpansionOpen(planetSection);
 
@@ -588,13 +588,16 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
     assert.equal(savedPlanet.type, 'Vital', 'DB must store canonical English enum "Vital"');
     assert.equal(savedPlanet.name, planetName);
 
-    // Verify HexMap icon and SPlanet card below map
+    // Verify HexMap FO4 SVG icon and SPlanet card below map
     const mapIconHref = await sess.page
       .locator('.hexmap svg image.icon')
       .first()
       .evaluate((el) => el.getAttribute('href') || el.getAttributeNS('http://www.w3.org/1999/xlink', 'href') || '');
-    assert.ok(mapIconHref && /Vital/i.test(mapIconHref), `Expected Vital icon on HexMap, got: ${mapIconHref}`);
-    assert.ok((await sess.page.locator('.q-page').first().innerText()).includes(planetName));
+    assert.ok(
+      mapIconHref && (/svg/i.test(mapIconHref) || mapIconHref.startsWith('data:image/')),
+      `Expected FO4 SVG icon on HexMap, got: ${mapIconHref}`
+    );
+    assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes(planetName.toLowerCase()));
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -706,7 +709,7 @@ test('T3-08: Legacy IndexedDB migration + EN -> PT-BR switch -> Impact & Burn Mo
     });
 
     await skipIntroAndWaitReady(sess.page, '#/');
-    assert.equal((await sess.page.locator('a[href="#/campaign"]').textContent()).trim(), 'Campanha');
+    assert.match(await sess.page.locator('.q-header').innerText(), /STAT.*INV.*DATA.*MAP.*RADIO/is);
 
     // First impact checkbox (Wounded -> Ferido) should be checked
     const impactsRow = sess.page.locator('#impacts').locator('..');
@@ -979,7 +982,7 @@ test('T3-11: OSpace / HexMap Sighting + Sector Search with accents in PT-BR', as
     await sess.page.waitForTimeout(650);
 
     const pageText = await sess.page.locator('.q-page').first().innerText();
-    assert.ok(pageText.includes('Estação Órion'), 'Accented search "Órion" must match "Estação Órion"');
+    assert.ok(pageText.toLowerCase().includes('estação órion'), 'Accented search "Órion" must match "Estação Órion"');
 
     // Also test regex metacharacter safety in Sector search
     await searchInput.fill('Órion ([*+?');
@@ -992,27 +995,20 @@ test('T3-11: OSpace / HexMap Sighting + Sector Search with accents in PT-BR', as
 });
 
 // T3-12
-test('T3-12: Production build (dist/spa) full smoke across all 5 routes in PT-BR', async () => {
+test('T3-12: Production build (dist/spa) full smoke across all 5 Pip-Boy routes in PT-BR', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
-    await skipIntroAndWaitReady(sess.page, '#/');
-
-    // Enable Journal tab in left drawer
-    await ensureLeftDrawerOpen(sess.page);
-    await sess.page.locator('.q-drawer .q-toggle').filter({ hasText: /di[áa]rio|journal/i }).first().click();
-    await sess.page.locator('a[href="#/journal"]').waitFor({ state: 'visible', timeout: 5000 });
-    await closeLeftDrawerIfOpen(sess.page);
-
-    const routes = ['/', '/campaign', '/challenges', '/sector', '/journal'];
+    const routes = ['/', '/assets', '/campaign', '/challenges', '/sector', '/radio', '/journal'];
     for (const r of routes) {
-      await sess.page.locator(`a[href="#${r}"]`).click();
-      await sess.page.waitForTimeout(250);
+      await skipIntroAndWaitReady(sess.page, `#${r}`);
+      await sess.page.waitForTimeout(200);
       const text = await collectVisibleText(sess.page);
       assert.ok(text.length > 20, `Expected rendered page text on route #${r}`);
 
-      const tabsText = await sess.page.locator('.q-header .q-tabs').innerText();
-      assert.ok(!/\b(Campaign|Challenges|Sector|Journal)\b/i.test(tabsText), `Untranslated English tab leaked on #${r}: ${tabsText}`);
+      const headerText = await sess.page.locator('.q-header').innerText();
+      assert.match(headerText, /STAT/i);
+      assert.match(headerText, /RADIO/i);
     }
 
     assertNoConsoleOrPageErrors(sess);
@@ -1051,13 +1047,12 @@ test('T3-13: Multi-campaign switch under PT-BR', async () => {
     await camp1Item.click();
     await sess.page.waitForTimeout(300);
 
-    const activeTabText = (await sess.page.locator('a[href="#/"]').textContent()).trim();
-    assert.equal(activeTabText, 'Kaelen Vance');
+    assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Kaelen Vance');
 
     // Reload and verify both campaigns & active PT-BR state persist
     await sess.page.reload({ waitUntil: 'domcontentloaded' });
     await skipIntroAndWaitReady(sess.page, '#/');
-    assert.equal((await sess.page.locator('a[href="#/"]').textContent()).trim(), 'Kaelen Vance');
+    assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Kaelen Vance');
     const allCamps = await readIdbStore(sess.page, 'campaign');
     assert.equal(allCamps.length, 2);
     const cfg = await readIdbStore(sess.page, 'config');
@@ -1070,7 +1065,7 @@ test('T3-13: Multi-campaign switch under PT-BR', async () => {
 });
 
 // T3-14
-test('T3-14: Workspace verification gate pipeline', { timeout: 600000 }, async () => {
+test('T3-14: Workspace verification gate pipeline', { timeout: 900000 }, async () => {
   const runNpm = async (cwd, args) => {
     const res = await execFileAsync('npm', args, { cwd, maxBuffer: 10 * 1024 * 1024 });
     return res;

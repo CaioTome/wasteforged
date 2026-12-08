@@ -164,6 +164,61 @@
               "Vehicle Integrity"
             ]
           }
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Command_Vehicle/Flagship",
+          "Name": "Nau Capitânia",
+          "Asset Type": "Starforged/Assets/Command_Vehicle",
+          "Display": {
+            "Title": "Nau Capitânia",
+            "Color": "#824b60"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Command_Vehicle/Flagship/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Command_Vehicle/Flagship/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 5,
+            "Value": 5,
+            "Conditions": [
+              "Battered",
+              "Cursed"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/1",
+              "Text": "Sua nau capitânia marítima é armada com canhões, transporta tripulação, carga e passageiros, e pode equipar ativos de veículo de apoio e módulo. Além disso, possui até 5 de porão que atua como suprimentos para você e seus aliados ao agir ou sofrer custos relacionados a equipamentos e provisões do navio.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/2",
+              "Text": "Quando você fizer [Concluir uma Expedição](Starforged/Moves/Exploration/Finish_an_Expedition) (perigosa ou maior) em uma jornada marítima e obtiver um acerto, essa expedição fortaleceu seus laços com o navio e a tripulação. Você e seus aliados podem marcar 1 traço na trilha de legado de vínculos.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Command_Vehicle/Flagship/Abilities/3",
+              "Text": "Você hasteia uma bandeira distinta. Imagine o desenho dela. Uma vez por situação, quando você hastear as cores em um momento dramático, você e seus aliados recebem +1 de ímpeto.",
+              "Enabled": false
+            }
+          ]
         }
       ],
       "Display": {
@@ -3237,6 +3292,531 @@
               "Enabled": false
             }
           ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Armored_Prow",
+          "Name": "Proa Blindada",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Proa Blindada",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Module/Armored_Prow/Condition_Meter",
+            "Name": "Casco",
+            "Min": 0,
+            "Max": 4,
+            "Value": 4,
+            "Conditions": []
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/1",
+              "Text": "Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) ou [Reagir Sob Fogo](Starforged/Moves/Combat/React_Under_Fire) atravessando um obstáculo ou barreira, some +1. Se você fizer [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage) como resultado dessa ação, some também +1.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/2",
+              "Text": "Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) abalroando seu inimigo, escolha a força do impacto: 1, 2 ou 3. Então, some +essa quantidade. Em um sucesso forte, marque progresso. Em um sucesso fraco ou falha, além do resultado do movimento, faça [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage) e sofra dano igual à força do impacto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Armored_Prow/Abilities/3",
+              "Text": "Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) levando sua embarcação à velocidade de abalroamento e avançando direto contra uma ameaça, role +integridade ou +coração, o que for maior. Em um sucesso forte, receba +1 de ímpeto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Chase_Guns",
+          "Name": "Canhões de Perseguição",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Canhões de Perseguição",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/1",
+              "Text": "Sua embarcação está equipada na proa e na popa com canhões poderosos. Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) contra um alvo que o persegue ou foge, receba +1 de ímpeto em um sucesso forte.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/2",
+              "Text": "Uma vez por combate, quando você fizer [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) disparando seus canhões de perseguição para ajustar o alcance do alvo, some +1. Em um sucesso forte, some +1 se você imediatamente fizer [Atacar](Starforged/Moves/Combat/Strike), e continue somando +1 em cada [Atacar](Starforged/Moves/Combat/Strike) subsequente enquanto mantiver o controle. Se você obtiver um sucesso forte com par ao usar esta habilidade, você danifica um componente vital; marque progresso.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Chase_Guns/Abilities/3",
+              "Text": "Quando você fizer [Enfrentar a Derrota](Starforged/Moves/Combat/Face_Defeat) em um combate e definir um novo objetivo para escapar, você pode (apenas uma vez) imediatamente fazer [Confrontar](Starforged/Moves/Combat/Clash) disparando seus canhões de perseguição enquanto manobra para longe do inimigo; se o fizer, rerrole quaisquer dados. Em um sucesso forte, receba +2 de ímpeto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Harpoon_Cannon",
+          "Name": "Canhão de Arpão",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Canhão de Arpão",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/1",
+              "Text": "Você pode fazer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) disparando seu canhão de arpão em um inimigo ou ameaça grande. Em um acerto, o alvo fica preso pelo arpão. Durante a situação, se você fizer um movimento para manobrar contra, atacar ou abordar um alvo preso, some +1. Se você rolar 1 no dado de ação ao agir contra um alvo preso, o cabo se parte, rompe ou atua contra você; faça [Pagar o Preço](Starforged/Moves/Fate/Pay_the_Price) e você não recebe mais o bônus contra aquele alvo.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/2",
+              "Text": "Como acima, e se você disparar o canhão a curta distância, some +2. Se for à distância, receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Harpoon_Cannon/Abilities/3",
+              "Text": "Quando você fizer [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) manobrando contra um alvo arpoado para enredá-lo ou atrapalhá-lo, receba +1 de ímpeto em um sucesso forte e imagine o caos resultante.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Improved_Gunnery",
+          "Name": "Artilharia Aprimorada",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Artilharia Aprimorada",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/1",
+              "Text": "Seus conveses abrigam uma bateria intimidadora de canhões pesados. Quando você fizer [Compelir](Starforged/Moves/Adventure/Compel) ou [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray) abrindo as portinholas de artilharia como promessa de violência, some +1 e receba +1 de ímpeto em um acerto. Em um sucesso forte com par, receba mais +1 de ímpeto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/2",
+              "Text": "Sua tripulação bem treinada opera os canhões com eficiência letal. Quando você fizer [Atacar](Starforged/Moves/Combat/Strike), escolha um:\n\n* Fogo coordenado: Some +1 e receba +1 de ímpeto em um acerto.\n* Desencadear o inferno: Marque progresso em um acerto, mas faça [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) (-1) ou [Sacrificar Recursos](Starforged/Moves/Suffer/Sacrifice_Resources) (-1).",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Gunnery/Abilities/3",
+              "Text": "Uma vez por combate, quando você fizer [Confrontar](Starforged/Moves/Combat/Clash) comprometendo-se em uma troca de fogo de tudo ou nada, some +1, conte um sucesso fraco como sucesso forte e marque progresso em um acerto. Em uma falha, você deve sofrer uma consequência terrível.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Improved_Hold",
+          "Name": "Porão Aprimorado",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Porão Aprimorado",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/1",
+              "Text": "Quando você fizer [Reabastecer](Starforged/Moves/Recover/Resupply) para obter equipamento ou provisões para o porão da embarcação, você e seus aliados recebem +1 de ímpeto para cada +2 de suprimentos obtidos por essa ação.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/2",
+              "Text": "O porão da sua embarcação conta com reservas. Quando você fizer [Sacrificar Recursos](Starforged/Moves/Suffer/Sacrifice_Resources) e os suprimentos do porão caírem para 0, role primeiro +integridade em vez de marcar despreparado. Em um sucesso forte, receba +1 de suprimentos. Em um sucesso fraco ou falha, marque despreparado.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Hold/Abilities/3",
+              "Text": "Seu porão possui compartimentos secretos. Quando a embarcação passar por uma inspeção ou busca, faça [Consultar o Oráculo](Starforged/Moves/Fate/Ask_the_Oracle) para saber se os compartimentos permanecem ocultos, com probabilidade [provável](Starforged/Moves/Fate/Ask_the_Oracle). Se a resposta for não, os inspetores ficam suspeitos, mas você pode fazer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) para distraí-los ou desviar sua atenção; se o fizer, rerrole quaisquer dados.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Improved_Lookout",
+          "Name": "Posto de Vigia Aprimorado",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Posto de Vigia Aprimorado",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/1",
+              "Text": "Enquanto o posto de vigia estiver guarnecido, você é avisado com antecedência. Quando você fizer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) (+centelha) para navegar cuidadosamente por uma rota perigosa, ou fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) para avistar uma ameaça oculta ou distante, você pode rerrolar um dado de desafio.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/2",
+              "Text": "Uma vez por situação, quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) estudando um avistamento ou local notável à distância, some +1 e receba +1 de ímpeto em um acerto. Em um sucesso forte com par, imagine um aspecto da situação ou vulnerabilidade do inimigo que você pode usar a seu favor; receba mais +1 de ímpeto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Lookout/Abilities/3",
+              "Text": "Quando você se deparar com uma visão rara e inspiradora e usar o posto de vigia para ter uma vista melhor, escolha um:\n\n* Ganhar percepção: receba +1 de ímpeto.\n* Ganhar inspiração: receba +1 de espírito.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Improved_Sick_Bay",
+          "Name": "Enfermaria Aprimorada",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Enfermaria Aprimorada",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/1",
+              "Text": "Quando os feridos ou enfermos receberem cuidados após uma crise a bordo, role +suprimentos. Em um acerto, o atendimento é eficaz; escolha dois em um sucesso forte e um em um sucesso fraco. Em uma falha, você deve arcar com o custo; faça [Pagar o Preço](Starforged/Moves/Fate/Pay_the_Price).\n\n* Construir lealdade: Marque 1 traço na sua trilha de legado de vínculos.\n* Reerguer ânimos: Você e seus aliados recebem +1 de saúde ou +2 de ímpeto.\n* Voltar ao trabalho: Receba +1 de integridade.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/2",
+              "Text": "Quando você fizer [Curar](Starforged/Moves/Recover/Heal), reduza o custo de um sucesso fraco para -1 em vez de -2.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Improved_Sick_Bay/Abilities/3",
+              "Text": "Quando você ou um aliado marcarem o impacto permanentemente ferido, há uma chance de reverter o dano. Se você fizer [Curar](Starforged/Moves/Recover/Heal) e obtiver um sucesso forte, limpe o impacto (além dos outros benefícios do movimento). Então, imagine a cicatriz que permanece.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Ironclad_Hull",
+          "Name": "Casco Couraçado",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Casco Couraçado",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Module/Ironclad_Hull/Condition_Meter",
+            "Name": "Casco",
+            "Min": 0,
+            "Max": 4,
+            "Value": 0,
+            "Conditions": []
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/1",
+              "Text": "Sua embarcação possui 4 de casco. Quando você fizer [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage), pode ignorar dano até o valor do seu casco. Se o fizer, sofra -1 de casco. Com 0 de casco, marque este módulo como quebrado. Gaste 3 pontos de reparo ao fazer [Reparar](Starforged/Moves/Recover/Repair) para consertar um casco couraçado quebrado e 1 ponto para recuperar +1 de casco.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/2",
+              "Text": "Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) ou [Reagir Sob Fogo](Starforged/Moves/Combat/React_Under_Fire) deixando seu casco couraçado absorver o impacto, role +casco e receba +1 de ímpeto em um sucesso forte. Em um sucesso forte com par, você é impenetrável; receba mais +2 de ímpeto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Ironclad_Hull/Abilities/3",
+              "Text": "Quando você fizer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) por águas revoltas ou baixios perigosos, pode confiar no seu casco couraçado. Se o fizer, role +casco. Você pode rerrolar o dado de ação se o valor dele for menor que o seu casco.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Lucky_Figurehead",
+          "Name": "Carranca da Sorte",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Carranca da Sorte",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Module/Lucky_Figurehead/Inputs/linked_stat",
+              "Name": "Atributo Vinculado",
+              "Input Type": "Text",
+              "Adjustable": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Lucky_Figurehead/Inputs/form",
+              "Name": "Forma",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/1",
+              "Text": "Escolha um dos seus atributos para representar o tema da carranca. Quando você partir de um porto ou ancoradouro, pode rolar +atributo vinculado. Você não pode queimar ímpeto nessa rolagem. Em um sucesso forte, a sorte da carranca concede uma dádiva; você e seus aliados recebem +2 de ímpeto e +1 de espírito. Em um sucesso fraco, você e seus aliados recebem +1 de ímpeto. Em uma falha, a sorte está virada; você e seus aliados fazem [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) (-1) e a carranca não oferece benefícios até a próxima vez que você testar sua sorte.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/2",
+              "Text": "Quando você fizer um movimento +atributo vinculado a bordo e obtiver uma falha com par, você pode rerrolar ambos os dados de desafio.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Lucky_Figurehead/Abilities/3",
+              "Text": "Quando você precisar fazer [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage), pode (antes ou depois de rolar) marcar este módulo como quebrado e ignorar todo o dano.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Rigged_For_Speed",
+          "Name": "Aparelhado para Velocidade",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Aparelhado para Velocidade",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/1",
+              "Text": "O calado raso, velas de qualidade e tripulação treinada tornam sua embarcação veloz e ágil. Quando você fizer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) (+gume) e obtiver um sucesso forte, receba +1 de ímpeto; em um sucesso forte com 6 no dado de ação, receba +2 de ímpeto em vez de +1.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/2",
+              "Text": "Quando você fizer [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray), escolha um (antes de rolar):\n\n* Velas de combate: Some +1 e receba +1 de ímpeto em um sucesso forte.\n* Velas cheias: Receba +2 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Rigged_For_Speed/Abilities/3",
+              "Text": "Quando você fizer um movimento para encurtar distância, escapar de uma ameaça ou manobrar por vantagem, pode levar a tripulação e a embarcação ao limite. Se o fizer (decida após rolar), rerrole quaisquer dados e conte um sucesso fraco como sucesso forte. Então, faça [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage) (-2).",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Module/Submersible_Mode",
+          "Name": "Modo Submersível",
+          "Asset Type": "Starforged/Assets/Module",
+          "Display": {
+            "Title": "Modo Submersível",
+            "Color": "#7f5a90"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "States": [
+            {
+              "Name": "Quebrado",
+              "Enabled": false,
+              "Permanent": false,
+              "Disables asset": true,
+              "Impact": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/1",
+              "Text": "Sua embarcação pode navegar oculta abaixo da superfície. Quando você fizer um movimento contra um inimigo ou ameaça para evitar detecção, some +1. Se você fizer [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray) emboscando um inimigo desavisado, some +1 e marque progresso em um sucesso forte.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/2",
+              "Text": "Quando você viajar submerso ao fazer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) (+sombra), você pode rerrolar o dado de ação. Em um sucesso forte com par, imagine uma característica subaquática notável. Se você então fizer [Explorar um Ponto de Passagem](Starforged/Moves/Exploration/Explore_a_Waypoint), rerrole quaisquer dados.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Module/Submersible_Mode/Abilities/3",
+              "Text": "Quando você estiver posicionado para fazer [Atacar](Starforged/Moves/Combat/Strike) um inimigo enquanto submerso, pode rolar +sombra. Se o fizer, escolha um (antes de rolar):\n\n* [Atacar](Starforged/Moves/Combat/Strike) com precisão: Rerrole quaisquer dados.\n* [Atacar](Starforged/Moves/Combat/Strike) com força: Marque progresso em um acerto.\n\nEm um sucesso forte com par, você também permanece indetectado; receba +2 de ímpeto e some +1 no seu próximo [Atacar](Starforged/Moves/Combat/Strike).",
+              "Enabled": false
+            }
+          ]
         }
       ],
       "Display": {
@@ -4319,6 +4899,274 @@
               "Vehicle Integrity"
             ]
           }
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat",
+          "Name": "Lancha do Capitão",
+          "Asset Type": "Starforged/Assets/Support_Vehicle",
+          "Display": {
+            "Title": "Lancha do Capitão",
+            "Color": "#495790"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 3,
+            "Value": 3,
+            "Conditions": [
+              "Battered"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/1",
+              "Text": "Seu transporte pessoal esguio e veloz pode carregar um pequeno número de tripulantes ou passageiros. Quando você fizer um movimento para fugir de um perigo, perseguir um alvo ou correr contra o tempo, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/2",
+              "Text": "Seu barco é armado com canhões leves. Quando você fizer [Confrontar](Starforged/Moves/Combat/Clash) disparando os canhões, pode somar +integridade. Se o fizer, receba +1 de ímpeto em um acerto, mas marque um progresso a menos.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Captains_Boat/Abilities/3",
+              "Text": "Seu barco é decorado com insígnias impressionantes ou imponentes. Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) buscando causar boa impressão ao chegar a um local ou evento, pode rolar +integridade. Se o fizer, receba +1 de ímpeto ou +1 de espírito em um acerto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell",
+          "Name": "Sino de Mergulho",
+          "Asset Type": "Starforged/Assets/Support_Vehicle",
+          "Display": {
+            "Title": "Sino de Mergulho",
+            "Color": "#495790"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 3,
+            "Value": 3,
+            "Conditions": [
+              "Battered"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/1",
+              "Text": "Seu sino de mergulho leva passageiros às profundezas em uma câmara cheia de ar. Ele oferece refúgio ao mergulhar no leito marinho ou explorar naufrágios, ruínas ou cavernas subaquáticas. Quando você partir do sino em um mergulho perigoso ou retornar ao sino após um mergulho, receba +1 de ímpeto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/2",
+              "Text": "Seu sino de mergulho tem casco rígido. Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) para testar sua resistência contra as profundezas esmagadoras, role +integridade e some +1. Quando precisar fazer [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage) contra pressão ou impacto, receba +1 de ímpeto ou +1 de integridade em um sucesso forte.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Diving_Bell/Abilities/3",
+              "Text": "Quando você usar o sino de mergulho para fazer [Explorar um Ponto de Passagem](Starforged/Moves/Exploration/Explore_a_Waypoint), some +1.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine",
+          "Name": "Máquina Voadora",
+          "Asset Type": "Starforged/Assets/Support_Vehicle",
+          "Display": {
+            "Title": "Máquina Voadora",
+            "Color": "#495790"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 3,
+            "Value": 3,
+            "Conditions": [
+              "Battered"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/1",
+              "Text": "Sua máquina voadora pode carregar você e um passageiro em missões aéreas. Quando você fizer um movimento para fazer reconhecimento ou observar do alto, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/2",
+              "Text": "Quando você realizar uma manobra arriscada para superar um obstáculo ou perigo, pode somar +integridade e receber +2 de ímpeto em um sucesso forte. Se o fizer, conte um sucesso fraco como falha.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Flying_Machine/Abilities/3",
+              "Text": "Quando você fizer reconhecimento aéreo ao fazer [Definir um Curso](Starforged/Moves/Exploration/Set_a_Course), some +1. Em um sucesso forte com par, você avista um local notável ou oportunidade no caminho. Marque 1 traço na sua trilha de legado de descobertas, imagine o que encontra e resolva o encontro. Então, siga para seu destino.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Support_Vehicle/Longboat",
+          "Name": "Barco Longo",
+          "Asset Type": "Starforged/Assets/Support_Vehicle",
+          "Display": {
+            "Title": "Barco Longo",
+            "Color": "#495790"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Longboat/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Support_Vehicle/Longboat/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 4,
+            "Value": 4,
+            "Conditions": [
+              "Battered"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/1",
+              "Text": "Seu barco longo transporta tripulação, passageiros e carga de e para sua embarcação principal. Quando você (ou um grupo de desembarque sob seu comando) usar a embarcação para carregar provisões ao fazer [Reabastecer](Starforged/Moves/Recover/Resupply), pode rolar +integridade. Se o fizer, receba +1 de suprimentos ou +1 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/2",
+              "Text": "Seu barco longo é reforçado para suportar tempestades, baixios e fogo de canhão. Quando você fizer [Resistir a Dano](Starforged/Moves/Suffer/Withstand_Damage) e obtiver uma falha, rerrole quaisquer dados. Quando você fizer [Reparar](Starforged/Moves/Recover/Repair) em um barco longo avariado, limpe o impacto por 1 ponto de reparo (em vez de 2).",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Longboat/Abilities/3",
+              "Text": "Sua tripulação é treinada para aproximação furtiva. Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) usando seu barco longo para abordar uma embarcação inimiga ou desembarcar em costas hostis, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship",
+          "Name": "Navio à Vela",
+          "Asset Type": "Starforged/Assets/Support_Vehicle",
+          "Display": {
+            "Title": "Navio à Vela",
+            "Color": "#495790"
+          },
+          "Usage": {
+            "Shared": true
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Condition_Meter",
+            "Name": "Integridade",
+            "Min": 0,
+            "Max": 5,
+            "Value": 5,
+            "Conditions": []
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/1",
+              "Text": "Quando você assumir o comando deste navio, imagine sua natureza e atribua uma integridade máxima (5 para Pesado, 4 para Médio ou 3 para Leve). Se esta for sua embarcação principal, ela possui até 5 de porão que atua como suprimentos para você e seus aliados ao agir ou sofrer custos relacionados a equipamentos e provisões do navio.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/2",
+              "Text": "Este navio incidental não pode ser marcado como avariado nem amaldiçoado e não pode ser aprimorado com módulos.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Support_Vehicle/Sailing_Ship/Abilities/3",
+              "Text": "Se o navio for destruído, afundado, perdido, abandonado ou promovido ao status de Nau Capitânia, descarte esta carta.",
+              "Enabled": true
+            }
+          ]
         }
       ],
       "Display": {
@@ -12086,6 +12934,462 @@
               "Enabled": false
             }
           ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Cannoneer",
+          "Name": "Canhoneiro",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Canhoneiro",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Cannoneer/Abilities/1",
+              "Text": "Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) usando as armas de um veículo e segurar o disparo para efeito máximo, decida a quantidade de ímpeto que arrisca (1, 2 ou 3) e some +essa quantidade. Em um sucesso forte, marque progresso. Em um sucesso fraco ou falha, faça [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) igual a 1 + a quantidade arriscada (além de qualquer outro custo).",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Cannoneer/Abilities/2",
+              "Text": "Quando você fizer um movimento disparando ou dirigindo o fogo das armas de um veículo e queimar ímpeto para melhorar seu resultado, role o dado de ação. Em um 5 ou 6, não reinicie o ímpeto. Caso contrário, receba +1 de ímpeto após reiniciar.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Cannoneer/Abilities/3",
+              "Text": "Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) preparando ou carregando munição especial para as armas de um veículo, role +suprimentos. Em um acerto, receba +1 de ímpeto. Então, na primeira vez que fizer um movimento disparando essa munição, rerrole quaisquer dados.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Harpooner",
+          "Name": "Arpoador",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Arpoador",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Requirement": "Se você empunhar um arpão manual...",
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Harpooner/Abilities/1",
+              "Text": "Quando você fizer um movimento para arremessar ou cravar seu arpão em um alvo grande, some +1 e receba +1 de ímpeto em um acerto. Quando você fizer um movimento para atacar inimigos de tamanho humano, o arpão é uma arma poderosa porém desajeitada; some +2, mas sofra -1 de ímpeto em um sucesso fraco ou falha (além de qualquer outro custo).",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Harpooner/Abilities/2",
+              "Text": "Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) um inimigo grande em combate aproximado, pode cravar seu arpão fundo. Se o fizer, marque progresso em um acerto. Se o combate continuar e você optar por arrancar o arpão, deve fazer [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) (+ferro), obter um acerto e abrir mão de uma das escolhas concedidas por esse movimento.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Harpooner/Abilities/3",
+              "Text": "Quando você fizer [Reabastecer](Starforged/Moves/Recover/Resupply) caçando presas grandes, some +1 e receba +1 de suprimentos em um acerto. Em uma falha com par, sempre há um peixe maior; você atrai a atenção de uma ameaça notável.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Musician",
+          "Name": "Músico",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Músico",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Musician/Abilities/1",
+              "Text": "Quando você fizer [Alentar](Starforged/Moves/Recover/Hearten), [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) encorajando a si mesmo ou a outros com uma apresentação musical, some +1. Em um sucesso forte com par, marque também 1 traço na sua trilha de legado de vínculos.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Musician/Abilities/2",
+              "Text": "Quando você obtiver um acerto ao fazer [Estadiar](Starforged/Moves/Recover/Sojourn) durante sua primeira visita a uma comunidade e fizer [Alentar](Starforged/Moves/Recover/Hearten) homenageando-os com uma canção, você pode realizar um movimento de recuperação extra.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Musician/Abilities/3",
+              "Text": "Quando você sofrer ou presenciar uma perda trágica e tocar uma canção para homenagear os mortos, role +coração. Em um sucesso forte, escolha ambos. Em um sucesso fraco, escolha um. Em uma falha, a apresentação deixa você ou outros perturbados; faça [Pagar o Preço](Starforged/Moves/Fate/Pay_the_Price).\n\n* Honrar os perdidos: marque 2 traços na sua trilha de legado de vínculos.\n* Oferecer conforto ou inspiração: você e seus aliados recebem +2 de espírito ou +2 de ímpeto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Musketeer",
+          "Name": "Mosqueteiro",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Mosqueteiro",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Musketeer/Abilities/1",
+              "Text": "Quando você fizer um movimento para atirar em um alvo específico à distância e obtiver uma falha, você ajusta a mira na sua presa. Na próxima vez que fizer um movimento para atirar no mesmo alvo, some +2.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Musketeer/Abilities/2",
+              "Text": "Quando você fizer [Confrontar](Starforged/Moves/Combat/Clash), pode tentar virar o rumo do combate com um tiro difícil, porém ousado. Se o fizer, role um dado de desafio extra e mantenha os dois maiores. Um sucesso fraco então conta como sucesso forte. Em um sucesso forte com par, marque progresso.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Musketeer/Abilities/3",
+              "Text": "Quando você fizer [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) avançando para combate corpo a corpo com baioneta calada, ou fizer [Reagir Sob Fogo](Starforged/Moves/Combat/React_Under_Fire) mantendo inimigos à distância ou aparando ataques aproximados com seu rifle, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Peddler",
+          "Name": "Mascate",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Mascate",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Peddler/Abilities/1",
+              "Text": "Uma vez por visita, quando você negociar mercadorias valiosas em uma comunidade, role +centelha. Em um sucesso forte, escolha dois. Em um sucesso fraco, escolha um. Em uma falha, você faz um mau negócio; faça [Pagar o Preço](Starforged/Moves/Fate/Pay_the_Price).\n\n* Trocar por serviços: Faça um movimento de recuperação (exceto Estadiar) com sucesso forte automático.\n* Trocar por influência ou solidariedade: Marque 1 traço na sua trilha de legado de vínculos.\n* Trocar por bens ou moedas: Marque 1 traço na sua trilha de legado de missões.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Peddler/Abilities/2",
+              "Text": "Como acima, e em um par, você descobre a chance de obter um recurso ou item único (em sucesso forte) ou problemático (em falha). Imagine a oportunidade. Se você garanti-la, marque 2 traços na sua trilha de legado de missões.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Peddler/Abilities/3",
+              "Text": "Quando você fizer [Desenvolver Relacionamento](Starforged/Moves/Connection/Develop_Your_Relationship) com uma conexão por meio de uma troca mutuamente benéfica, marque progresso duas vezes no relacionamento.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Pistoleer",
+          "Name": "Pistoleiro",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Pistoleiro",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Requirement": "Se você empunhar um par de pistolas...",
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Pistoleer/Abilities/1",
+              "Text": "Quando você fizer [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray) com pistolas em punho, ou [Batalhar](Starforged/Moves/Combat/Battle) desencadeando um turbilhão de disparos, some +1. Em um acerto, receba +2 de ímpeto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Pistoleer/Abilities/2",
+              "Text": "Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) ou [Confrontar](Starforged/Moves/Combat/Clash) com uma rajada de tiros, você pode rolar seu dado de ação até três vezes (ou rolar três dados de ação de uma vez), mantendo o maior. Em um sucesso forte, marque progresso. Em um sucesso fraco ou falha, após resolver o resultado do ataque, faça imediatamente [Conferir seu Equipamento](Starforged/Moves/Adventure/Check_Your_Gear) para ver se ainda tem pistolas e munição prontas. Se não tiver, este ativo fica inutilizável pelo restante do combate.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Pistoleer/Abilities/3",
+              "Text": "Quando você participar de uma negociação tensa ou hostil com suas pistolas à mostra, receba +2 de ímpeto no início da interação.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Scattershot",
+          "Name": "Escopeteiro",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Escopeteiro",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Scattershot/Abilities/1",
+              "Text": "Sua escopeta está carregada com um único tiro, que você pode usar para fazer [Atacar](Starforged/Moves/Combat/Strike) ou [Confrontar](Starforged/Moves/Combat/Clash) contra um alvo grande, um grupo de inimigos aglomerados ou um oponente a curta distância. Quando o fizer, rerrole quaisquer dados. Para usar a escopeta mais de uma vez no mesmo combate, você deve primeiro obter um acerto ao fazer [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) (+gume), abrindo mão de uma das escolhas desse movimento para recarregar e preparar o próximo disparo.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Scattershot/Abilities/2",
+              "Text": "Quando você fizer um movimento disparando sua escopeta para danificar ou destruir um objeto inanimado, ou para criar uma distração, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Scattershot/Abilities/3",
+              "Text": "Quando você fizer [Tomar Ação Decisiva](Starforged/Moves/Combat/Take_Decisive_Action) com um disparo devastador ou exigindo rendição sob a mira da escopeta carregada, você pode rerrolar um dado de desafio.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Scholar",
+          "Name": "Erudito",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Erudito",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Path/Scholar/Inputs/field_one",
+              "Name": "Campo de Estudo",
+              "Input Type": "Text",
+              "Adjustable": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Scholar/Inputs/field_two",
+              "Name": "Campo de Estudo",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Scholar/Abilities/1",
+              "Text": "Escolha um campo de estudo para representar sua especialidade acadêmica. Quando você fizer [Reunir Informações](Starforged/Moves/Adventure/Gather_Information) conduzindo pesquisa aprofundada dentro do seu campo de estudo, ou fizer [Alentar](Starforged/Moves/Recover/Hearten) no conforto do aprendizado dedicado, some +1 e receba +1 de ímpeto em um acerto. Em um par, você monta uma teoria esclarecedora ou perturbadora; imagine a natureza dessa revelação e marque 1 traço na sua trilha de legado de descobertas.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Scholar/Abilities/2",
+              "Text": "Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) ou [Ganhar Terreno](Starforged/Moves/Combat/Gain_Ground) pela observação rápida de uma situação dentro do seu campo de estudo, ou fizer [Compelir](Starforged/Moves/Adventure/Compel) usando sua especialidade para falar com verdade ou lógica, some +1.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Scholar/Abilities/3",
+              "Text": "Você se dedica a outra disciplina. Escolha um segundo campo de estudo.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Shipwright",
+          "Name": "Construtor Naval",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Construtor Naval",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Shipwright/Abilities/1",
+              "Text": "Quando você pessoalmente fizer [Reparar](Starforged/Moves/Recover/Repair) em um veículo, ou dirigir esses reparos, receba 1 ponto de reparo extra ou +1 de ímpeto em um acerto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Shipwright/Abilities/2",
+              "Text": "Você pode fazer [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray) (+centelha) estudando a construção ou configuração de uma embarcação inimiga. Em um sucesso forte, você identifica uma vulnerabilidade ou um meio de superar as vantagens dela; imagine o que descobre e receba +2 de ímpeto. Então, apenas uma vez, você ou um aliado podem rerrolar quaisquer dados ao usar essa percepção em um movimento.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Shipwright/Abilities/3",
+              "Text": "Quando você fizer [Reabastecer](Starforged/Moves/Recover/Resupply) reaproveitando peças ou materiais de uma embarcação ou destroço, rerrole quaisquer dados de desafio. Em um sucesso forte com par, você pode recuperar uma capacidade daquela embarcação. Se o fizer, receba gratuitamente um ativo de módulo ou veículo de apoio, ou uma melhoria gratuita em um módulo ou veículo existente.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Spy",
+          "Name": "Espião",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Espião",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Spy/Abilities/1",
+              "Text": "Quando você se infiltrar em um local ou evento, aumente seu reinício de ímpeto em 1 pela duração da missão.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Spy/Abilities/2",
+              "Text": "Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) ou [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) para adotar um disfarce ou estabelecer uma identidade falsa, some +1. Em um acerto, some +1 ao usar essa identidade para enganar ou influenciar outros. Se você obtiver uma falha com par ao usar uma identidade falsa, seu disfarce é desmascarado de forma completa e dramática.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Spy/Abilities/3",
+              "Text": "Quando você mentir para fazer [Criar uma Conexão](Starforged/Moves/Connection/Make_a_Connection), pode rerrolar um dado de desafio. Se você fizer [Forjar um Vínculo](Starforged/Moves/Connection/Forge_a_Bond) em um relacionamento construído sobre mentiras, escolha um:\n\n* Manter a farsa: Você pode rerrolar um dado de desafio.\n* Revelar a verdade: Em um sucesso forte, torne a recompensa de legado um ranque maior (1 caixa extra se já for épico).",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Waterborn",
+          "Name": "Filho das Águas",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Filho das Águas",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Path/Waterborn/Condition_Meter",
+            "Name": "Ar",
+            "Min": 0,
+            "Max": 5,
+            "Value": 5,
+            "Conditions": []
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Waterborn/Abilities/1",
+              "Text": "Você tem afinidade com as profundezas. Pode passar longos períodos submerso sem precisar respirar e possui 5 de ar. Quando você se esforçar para fazer um movimento debaixo d’água, pode sofrer -1 de ar e somar +1. Quando seu ar chegar a 0, você deve fazer [Suportar Dano](Starforged/Moves/Suffer/Endure_Harm) (-2) antes de fazer qualquer movimento que envolva ação física. Ao retornar à superfície ou a um ambiente com ar, restaure seu ar para 5.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Waterborn/Abilities/2",
+              "Text": "Uma vez por incursão em ambientes subaquáticos, você pode trocar ar por ímpeto, ou vice-versa. Sofra -2 de ar e receba +2 de ímpeto, ou faça [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) (-2) e receba +2 de ar.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Waterborn/Abilities/3",
+              "Text": "Quando você fizer um movimento para manobrar enquanto mergulha ou nada, receba +1 de ímpeto em um sucesso forte.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Path/Windbinder",
+          "Name": "Domador dos Ventos",
+          "Asset Type": "Starforged/Assets/Path",
+          "Display": {
+            "Title": "Domador dos Ventos",
+            "Color": "#3f7372"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Path/Windbinder/Abilities/1",
+              "Text": "Quando você dobrar os ventos à sua vontade, role +gume. Em um sucesso forte, os ventos são favoráveis; você e seus aliados recebem +2 de ímpeto agora e somam +1 ao fazer um movimento para navegar ou manobrar. Em um sucesso fraco, os ventos são bons; receba +2 de ímpeto. Em uma falha, os ventos caprichosos são contrários; você e seus aliados fazem [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) (-2) e enfrentam perigos climáticos conforme apropriado. Independentemente do resultado, os ventos se estabilizam após algumas horas.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Path/Windbinder/Abilities/2",
+              "Text": "Como acima, e some +1 quando você dobrar os ventos.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Path/Windbinder/Abilities/3",
+              "Text": "Uma vez por situação, você pode invocar um ciclone poderoso. Assuma uma falha automática conforme definido acima, mas cause destruição aos seus inimigos; marque progresso em uma missão relacionada ou marque progresso duas vezes em um objetivo em combate.",
+              "Enabled": false
+            }
+          ]
         }
       ],
       "Display": {
@@ -13853,6 +15157,465 @@
               "Companion Health"
             ]
           }
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Albatross",
+          "Name": "Albatroz",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Albatroz",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Albatross/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Albatross/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 3,
+            "Value": 3,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Albatross/Abilities/1",
+              "Text": "Seu companheiro albatroz traz boa sorte, mas o destino dele está ligado ao seu. Quando você estiver no mar, aumente seu reinício de ímpeto em 1. Se o albatroz for morto, descarte este ativo e sofra um impacto permanente.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Albatross/Abilities/2",
+              "Text": "Quando o albatroz voar à frente da sua embarcação ou pousar no mastro enquanto você faz [Concluir uma Expedição](Starforged/Moves/Exploration/Finish_an_Expedition), a sorte dele está ao seu lado. Você pode rerrolar um dado de desafio.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Albatross/Abilities/3",
+              "Text": "Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) no mar pedindo uma dádiva favorável ao espírito encarnado pelo albatroz, você pode rolar +saúde dele. Se o fizer, receba +1 de ímpeto em um acerto. Em um sucesso forte com par, marque também 1 traço na sua trilha de legado de vínculos ao aprofundar sua conexão com seu companheiro.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Chattering_Skull",
+          "Name": "Crânio Tagarela",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Crânio Tagarela",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Chattering_Skull/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/1",
+              "Text": "Este crânio animado não usa um medidor de saúde, mas é tão vulnerável à destruição ou perda quanto qualquer objeto. Quando você fizer um movimento na presença dele, adicione um dado amaldiçoado (d10) à rolagem. Se esse dado cair em 10, você obtém percepção da tagarelice incessante do crânio conforme abaixo:\n\n* Se você rolou uma falha, rerrole todos os dados. Se falhar novamente, o crânio o leva pelo caminho errado.\n* Se você rolou um acerto, receba +1 de ímpeto e some +1 no seu próximo movimento relacionado.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/2",
+              "Text": "Quando você rolar um par com 10 no dado amaldiçoado, você descobre um aspecto surpreendente ou terrível da história ou natureza do crânio; marque 1 caixa na sua trilha de legado de vínculos.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Chattering_Skull/Abilities/3",
+              "Text": "Uma vez por situação, quando você fizer um movimento contra um inimigo, obstáculo ou mistério sobrenatural, você pode usar o valor do dado amaldiçoado no lugar do seu dado de ação.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Dolphin",
+          "Name": "Golfinho",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Golfinho",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Dolphin/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Dolphin/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 4,
+            "Value": 4,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Dolphin/Abilities/1",
+              "Text": "Seu companheiro golfinho é um amigo prestativo, mas frequentemente errante. Quando você chamar o golfinho, role +coração. Em um acerto, ele aparece e permanecerá na área por uma ou duas horas. Você pode (apenas uma vez) rerrolar quaisquer dados em um movimento para superar um obstáculo ou perigo com a ajuda dele. Em um sucesso forte, receba também +2 de ímpeto. Em uma falha, ele está longe ou incapaz de responder; faça [Pagar o Preço](Starforged/Moves/Fate/Pay_the_Price).",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Dolphin/Abilities/2",
+              "Text": "Quando você fizer um movimento para detectar ou escapar de uma ameaça enquanto nada na companhia do golfinho, role +saúde dele e receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Dolphin/Abilities/3",
+              "Text": "Quando você fizer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) e obtiver uma falha com par, você pode imaginar o golfinho surgindo espontaneamente para guiá-lo para fora do perigo. Se o fizer, rerrole ambos os dados de desafio.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Dragon",
+          "Name": "Dragão",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Dragão",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Dragon/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Dragon/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 5,
+            "Value": 5,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Dragon/Abilities/1",
+              "Text": "Seu companheiro dragão afasta problemas. Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) deixando-o vagar livremente, role +saúde dele. Você deve fazer [Sacrificar Recursos](Starforged/Moves/Suffer/Sacrifice_Resources) (-1) cerca de uma vez por dia para saciar seu apetite feroz; caso contrário, faça o movimento [Companheiro Sofre um Golpe](Starforged/Moves/Suffer/Companion_Takes_a_Hit) (-2).",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Dragon/Abilities/2",
+              "Text": "O dragão aceita você como cavaleiro. Ele voa sob sua direção e ataca seus inimigos com presas, cauda, garras e sopro flamejante. Quando você fizer um movimento da sela para liderar uma expedição ou usar o dragão como arma, você pode rolar +saúde dele. Se então rolar 1 ou 2 no dado de ação, o dragão deve suportar o impacto de qualquer custo ou contra-ataque.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Dragon/Abilities/3",
+              "Text": "Quando você fizer o movimento [Companheiro Sofre um Golpe](Starforged/Moves/Suffer/Companion_Takes_a_Hit), receba +1 de ímpeto em um sucesso forte.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Jungle_Cat",
+          "Name": "Felino da Selva",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Felino da Selva",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Jungle_Cat/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Jungle_Cat/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 4,
+            "Value": 4,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/1",
+              "Text": "Seu companheiro felino da selva salta para o combate ao seu lado. Quando você fizer [Atacar](Starforged/Moves/Combat/Strike) com a ajuda do felino, ou fizer um movimento para intimidar seus inimigos, some +1. Se você fizer [Confrontar](Starforged/Moves/Combat/Clash), receba +1 de ímpeto em um acerto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/2",
+              "Text": "O felino da selva guia o caminho em jornadas terrestres traiçoeiras. Quando você fizer [Empreender uma Expedição](Starforged/Moves/Exploration/Undertake_an_Expedition) por terras selvagens, some +1. Em um sucesso forte com par, o felino o guia até uma oportunidade que passaria despercebida; imagine o que você encontra e receba +2 de ímpeto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Jungle_Cat/Abilities/3",
+              "Text": "Quando você fizer [Suportar Estresse](Starforged/Moves/Suffer/Endure_Stress) na companhia do felino da selva, ou fizer [Alentar](Starforged/Moves/Recover/Hearten) na companhia dele, some +1. Em um sucesso forte com par, você encontra inspiração ou consolo; receba +ímpeto igual à saúde dele.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Monkey",
+          "Name": "Macaco",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Macaco",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Monkey/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Monkey/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 3,
+            "Value": 3,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Monkey/Abilities/1",
+              "Text": "Seu companheiro macaco arruma suas próprias encrencas. Uma vez por situação, quando você obtiver uma falha, você pode sofrer o custo imaginando o macaco causando travessuras ou se metendo em perigo. Se o fizer, role +saúde dele. Em um sucesso forte, o macaco involuntariamente vira a situação a seu favor; receba +2 de ímpeto. Em um sucesso fraco, ele fornece uma distração ou pequeno benefício; receba +1 de ímpeto. Em uma falha, ele enfrenta seu próprio custo ou piora a situação.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Monkey/Abilities/2",
+              "Text": "Quando você fizer um movimento enviando o macaco para cumprir uma tarefa envolvendo furto, infiltração ou sabotagem, role +saúde dele. Em um acerto, receba +1 de ímpeto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Monkey/Abilities/3",
+              "Text": "Quando você fizer [Reabastecer](Starforged/Moves/Recover/Resupply) pedindo ao macaco para procurar ou vasculhar, some +1.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Parrot",
+          "Name": "Papagaio",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Papagaio",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Parrot/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Parrot/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 2,
+            "Value": 2,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Parrot/Abilities/1",
+              "Text": "Seu companheiro papagaio oferece sabedoria aleatória. Quando você buscar inspiração, contexto ou direção, use seus dados de oráculo para escolher uma tabela (1–25: [Ação](Starforged/Oracles/Core/Action), 26–50: [Tema](Starforged/Oracles/Core/Theme), 51–75: [Descritor](Starforged/Oracles/Core/Descriptor), 76–100: [Foco](Starforged/Oracles/Core/Focus)). Então, role para descobrir o que seu papagaio diz. Se você conectar esse resultado à sua situação atual para obter uma nova percepção, receba +1 de ímpeto.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Parrot/Abilities/2",
+              "Text": "Uma vez por combate, quando você obtiver uma falha, você pode imaginar como o papagaio surge na cena para causar uma distração oportuna. Se o fizer, transforme o resultado em um sucesso forte.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Parrot/Abilities/3",
+              "Text": "O papagaio grasna um aviso quando o perigo está próximo. Quando você fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) para detectar uma ameaça, ou fizer [Entrar na Luta](Starforged/Moves/Combat/Enter_the_Fray) contra uma emboscada, some +saúde dele.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/Rat",
+          "Name": "Rato",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "Rato",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Inputs": [
+            {
+              "$id": "Starforged/Assets/Companion/Rat/Inputs/name",
+              "Name": "Nome",
+              "Input Type": "Text",
+              "Adjustable": false
+            }
+          ],
+          "Condition Meter": {
+            "$id": "Starforged/Assets/Companion/Rat/Condition_Meter",
+            "Name": "Saúde",
+            "Min": 0,
+            "Max": 2,
+            "Value": 2,
+            "Conditions": [
+              "Out Of Action"
+            ]
+          },
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/Rat/Abilities/1",
+              "Text": "Seu companheiro rato mostra o caminho. Quando você fizer um movimento para fugir de um perigo a bordo de uma embarcação ou dentro de um local confinado e deixar seu rato liderar, some +saúde dele.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Rat/Abilities/2",
+              "Text": "Quando você fizer um movimento soltando o rato para causar distração ou tumulto em meio a uma multidão ou espaço público, some +1 e receba +1 de ímpeto em um acerto. Em um sucesso forte com par, ele cria um caos inesperado; receba +1 de ímpeto adicional.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/Rat/Abilities/3",
+              "Text": "Você pode fazer [Explorar um Ponto de Passagem](Starforged/Moves/Exploration/Explore_a_Waypoint) (mesmo fora de uma expedição) enviando o rato para vasculhar uma área confinada promissora em busca de algo de interesse ou valor. Se o fizer, role +saúde dele. Em uma falha, os instintos dele o avisaram a tempo; você pode rerrolar um dado de desafio.",
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Companion/The_Kraken",
+          "Name": "O Kraken",
+          "Asset Type": "Starforged/Assets/Companion",
+          "Display": {
+            "Title": "O Kraken",
+            "Color": "#5b8266"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Requirement": "Enquanto for seu companheiro, o Kraken não pode ser ferido.",
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/1",
+              "Text": "Quando você invocar o Kraken, preencha um segmento de um relógio de quatro segmentos. O Kraken atenderá a um único comando para destruir ou superar qualquer inimigo ou obstáculo. Se você estiver em um combate, faça [Tomar Ação Decisiva](Starforged/Moves/Combat/Take_Decisive_Action) com um sucesso forte automático. Quando o relógio encher, faça [Consultar o Oráculo](Starforged/Moves/Fate/Ask_the_Oracle) (usando a tabela sim/não) para saber se o Kraken se volta contra você, com probabilidade 50/50. Em um sim, descarte este ativo; o Kraken agora é um inimigo épico. Em um não, limpe um segmento do relógio.",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/2",
+              "Text": "Quando você fizer um movimento usando a ameaça de invocar o Kraken como barganha, some +2.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Companion/The_Kraken/Abilities/3",
+              "Text": "Apenas uma vez, quando você fizer [Cumprir seu Voto](Starforged/Moves/Quest/Fulfill_Your_Vow) (formidável ou maior) a serviço do Kraken e obtiver um acerto, escolha um: limpe todos os segmentos do relógio, ou descarte este ativo e marque três caixas na sua trilha de legado de vínculos.",
+              "Enabled": false
+            }
+          ]
         }
       ],
       "Display": {
@@ -15414,6 +17177,43 @@
                   }
                 }
               ],
+              "Enabled": false
+            }
+          ]
+        },
+        {
+          "Source": {
+            "Title": "Sundered Isles",
+            "Authors": [
+              "Shawn Tomkin"
+            ],
+            "Date": "062024"
+          },
+          "$id": "Starforged/Assets/Deed/Old_Salt",
+          "Name": "Lobo do Mar",
+          "Asset Type": "Starforged/Assets/Deed",
+          "Display": {
+            "Title": "Lobo do Mar",
+            "Color": "#8f6b48"
+          },
+          "Usage": {
+            "Shared": false
+          },
+          "Requirement": "Assim que você preencher 4 caixas em cada uma das trilhas de legado de descobertas e vínculos...",
+          "Abilities": [
+            {
+              "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/1",
+              "Text": "Você está acostumado à vida no mar. Quando você zarpar após uma estadia em terra firme, receba +2 de ímpeto ou +2 de espírito, ou +1 de cada. Quando desembarcar em terra firme, faça [Perder Ímpeto](Starforged/Moves/Suffer/Lose_Momentum) (-1).",
+              "Enabled": true
+            },
+            {
+              "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/2",
+              "Text": "Quando você fizer [Garantir uma Vantagem](Starforged/Moves/Adventure/Secure_an_Advantage) para traçar uma rota por meio do estudo cuidadoso de correntes e clima, ou fizer [Enfrentar Perigo](Starforged/Moves/Adventure/Face_Danger) a bordo para superar ou evitar um perigo ambiental como uma tempestade ou onda gigante, some +1 e receba +1 de ímpeto em um acerto.",
+              "Enabled": false
+            },
+            {
+              "$id": "Starforged/Assets/Deed/Old_Salt/Abilities/3",
+              "Text": "Quando você fizer um movimento para caçar, enfrentar, estudar, pacificar ou conquistar o favor de uma criatura marinha, some +1. Em um sucesso forte com par, imagine a percepção ou afinidade surpreendente que você adquire; marque 1 traço na sua trilha de legado de descobertas ou vínculos.",
               "Enabled": false
             }
           ]

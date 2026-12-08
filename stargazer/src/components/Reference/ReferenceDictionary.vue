@@ -5,8 +5,7 @@
       class="q-my-sm"
       :label="$t('reference.searchPlaceholder')"
       dense
-      standout="bg-blue-grey text-white"
-      :input-style="{ color: '#ECEFF4' }"
+      outlined
       clearable
     >
       <template v-slot:prepend>
