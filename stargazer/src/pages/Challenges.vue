@@ -129,7 +129,6 @@ import SojournModal from 'src/components/Widgets/SojournModal.vue';
 import { NewClock, NewProgressTrack } from 'src/lib/tracks';
 import { useConfig } from 'src/store/config';
 import { useQuasar } from 'quasar';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 import { tuneWastelandRadio } from 'src/lib/structures';
 
 export default defineComponent({
@@ -141,8 +140,9 @@ export default defineComponent({
     const $q = useQuasar();
 
     const tuneSessionRadio = () => {
-      const lt = evaluateLivingTruths(campaign.data);
-      const radio = tuneWastelandRadio(campaign.data.character.clocks || [], { livingTruths: lt });
+      const radio = tuneWastelandRadio(campaign.data.character.clocks || [], {
+        weirdnessMode: campaign.data.weirdnessMode ?? 'padrao',
+      });
       campaign.appendToJournal(0, radio.formattedHtml);
       $q.notify({ message: '📻 Rádio do Ermo sintonizada e registrada no Diário!', color: 'info', timeout: 2000 });
     };

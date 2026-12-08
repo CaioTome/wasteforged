@@ -1,6 +1,6 @@
 <template>
   <div class="q-gutter-y-sm">
-    <!-- Barra de Modo do Dado de Bizarrices & Verdades Vivas -->
+    <!-- Barra de Modo do Dado de Bizarrices -->
     <div class="q-pa-xs rounded-borders bg-dark q-gutter-y-xs">
       <div class="row items-center justify-between q-gutter-xs">
         <span class="text-caption text-grey-4">☢ Dado de Bizarrices (depth === 0):</span>
@@ -13,9 +13,6 @@
           emit-value
           style="min-width: 170px"
         />
-      </div>
-      <div v-if="truthBadges.length > 0" class="row items-center q-gutter-xs">
-        <q-badge v-for="b in truthBadges" :key="b" outline color="info">{{ b }}</q-badge>
       </div>
     </div>
 
@@ -165,7 +162,6 @@
             <b>☢ BIZARRICE ({{ encounterResult.weirdness.dice }}: {{ encounterResult.weirdness.roll }}):</b>
             {{ encounterResult.weirdness.text }}
           </div>
-          <div v-for="n in encounterResult.livingTruthNotes" :key="n" class="text-caption text-info">{{ n }}</div>
 
           <div class="row q-gutter-xs q-pt-xs">
             <q-btn
@@ -252,8 +248,6 @@
         Dado de Bizarrices ({{ currentResult.weirdness.dice }}): {{ currentResult.weirdness.roll }} — normal
       </div>
 
-      <div v-for="n in currentResult.livingTruthNotes" :key="n" class="text-caption text-info">{{ n }}</div>
-
       <!-- Campos Individuais com botão Rerrolar -->
       <div class="q-gutter-y-xs">
         <div
@@ -329,7 +323,6 @@ import { WeirdnessMode } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
 import { NewClock, NewProgressTrack } from 'src/lib/tracks';
 import { mdToHtml } from 'src/lib/util';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 import {
   ICombinatorialEncounterResult,
   IStructureRunResult,
@@ -350,10 +343,8 @@ export default defineComponent({
     const activeTab = ref<'missoes' | 'exploracao' | 'social' | 'encontros' | 'radio'>('missoes');
     const currentResult = ref<IStructureRunResult | null>(null);
 
-    const livingTruths = computed(() => evaluateLivingTruths(campaign.data));
-
     const weirdnessMode = computed<WeirdnessMode>({
-      get: () => campaign.data.weirdnessMode || livingTruths.value.weirdnessMode || 'padrao',
+      get: () => campaign.data.weirdnessMode ?? 'padrao',
       set: (val: WeirdnessMode) => {
         campaign.data.weirdnessMode = val;
       },
@@ -367,14 +358,6 @@ export default defineComponent({
       { label: 'Anômalo (1d4=4, 25%)', value: 'anomalo' },
     ];
 
-    const truthBadges = computed(() => {
-      const out: string[] = [];
-      if (livingTruths.value.filterMutants) out.push('Verdade 8: Sem Mutantes');
-      if (livingTruths.value.nightPredatorsActive) out.push('🌙 Predadores Noturnos');
-      if (livingTruths.value.persistentHazardActive) out.push('☢ Ameaça Ambiental Ativa');
-      return out;
-    });
-
     const missionFiles = computed(() =>
       STRUCTURE_FILES.filter((f) => f.categoria === 'missoes' && f.tipo === 'estrutura-missao')
     );
@@ -384,7 +367,6 @@ export default defineComponent({
     };
 
     const getCtx = () => ({
-      livingTruths: livingTruths.value,
       weirdnessMode: weirdnessMode.value,
     });
 
@@ -520,7 +502,6 @@ export default defineComponent({
       activeTab,
       weirdnessMode,
       weirdnessOptions,
-      truthBadges,
       missionFiles,
       shortMissionLabel,
       currentResult,

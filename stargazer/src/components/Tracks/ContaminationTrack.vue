@@ -141,10 +141,10 @@
         </q-card-section>
         <q-card-section class="text-body2 q-gutter-y-sm">
           <div v-if="isGhoul">
-            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Carisma</b> para resistir ao <b>Surto Feral</b>!
+            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Coração</b> para resistir ao <b>Surto Feral</b>!
           </div>
           <div v-else>
-            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Corpo</b> ou <b>+Carisma</b> para resistir ao <b>Colapso Celular</b>!
+            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Ferro</b> ou <b>+Coração</b> para resistir ao <b>Colapso Celular</b>!
           </div>
 
           <div v-if="collapseRollText" class="q-pa-sm rounded-borders bg-dark text-subtitle2 wf-mono">
@@ -156,10 +156,10 @@
             v-if="!isGhoul"
             outline
             color="warning"
-            label="Rolar +Corpo"
-            @click="rollCollapse('iron', 'Corpo')"
+            label="Rolar +Ferro"
+            @click="rollCollapse('iron', 'Ferro')"
           />
-          <q-btn outline color="primary" label="Rolar +Carisma" @click="rollCollapse('heart', 'Carisma')" />
+          <q-btn outline color="primary" label="Rolar +Coração" @click="rollCollapse('heart', 'Coração')" />
           <q-btn flat label="Fechar" @click="showCollapseDialog = false" />
         </q-card-actions>
       </q-card>

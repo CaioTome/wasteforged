@@ -79,11 +79,11 @@
             :size="btnSize"
           />
 
-          <q-input class="col-1" type="number" :label="$t('stats.other')" dense borderless v-model="otherAttr">
+          <q-input class="col-1" type="number" :label="$t('stats.other')" dense borderless v-model.number="otherAttr">
             <q-tooltip>{{ $t('roller.customAttrTip') }}</q-tooltip>
           </q-input>
 
-          <q-input class="col-1" type="number" :label="$t('roller.adds')" dense borderless v-model="adds" />
+          <q-input class="col-1" type="number" :label="$t('roller.adds')" dense borderless v-model.number="adds" />
         </div>
       </q-card-section>
 
@@ -163,7 +163,6 @@ import { useCampaign } from 'src/store/campaign';
 
 import { d, moveRoll, NewRollData, updateResults } from 'src/lib/roll';
 import { icon } from 'src/lib/icons';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 import { IWeirdnessRollResult, rollWeirdnessDie } from 'src/lib/structures';
 
 export default defineComponent({
@@ -237,14 +236,18 @@ export default defineComponent({
     const data = ref(NewRollData());
     const roll = () => {
       burnt.value = false;
-      if (select.value === 'other') attribute.value = otherAttr.value;
-      data.value = moveRoll(attribute.value, adds.value, campaign.data.character.tracks.momentum.value);
+      if (select.value === 'other') attribute.value = Number(otherAttr.value) || 0;
+      data.value = moveRoll(
+        Number(attribute.value) || 0,
+        Number(adds.value) || 0,
+        Number(campaign.data.character.tracks.momentum.value) || 0
+      );
     };
 
     const burnt = ref(false);
     const burn = () => {
-      const m = campaign.data.character.tracks.momentum.value;
-      const r = campaign.data.character.tracks.momentum.reset;
+      const m = Number(campaign.data.character.tracks.momentum.value) || 0;
+      const r = Number(campaign.data.character.tracks.momentum.reset) || 0;
       if (data.value.result && data.value.result !== 'Strong Hit' && data.value.action.score < m) {
         data.value.action.score = m;
         campaign.data.character.tracks.momentum.value = r;
@@ -254,7 +257,7 @@ export default defineComponent({
     };
 
     const adIcon = computed(() => {
-      const m = campaign.data.character.tracks.momentum.value;
+      const m = Number(campaign.data.character.tracks.momentum.value) || 0;
       return m < 0 && Math.abs(m) === data.value.action.die
         ? `mdi-dice-${data.value.action.die}-outline`
         : `mdi-dice-${data.value.action.die}`;
@@ -266,9 +269,8 @@ export default defineComponent({
     const d100 = () => {
       d100Res.value = d(100);
       if (withWeirdness.value) {
-        const lt = evaluateLivingTruths(campaign.data);
-        const mode = campaign.data.weirdnessMode || lt.weirdnessMode;
-        weirdnessRollRes.value = mode === 'desligado' ? null : rollWeirdnessDie(mode, '[ironsworn-base/bizarrices-cursed-die]', { livingTruths: lt });
+        const mode = campaign.data.weirdnessMode ?? 'padrao';
+        weirdnessRollRes.value = mode === 'desligado' ? null : rollWeirdnessDie(mode, '[ironsworn-base/bizarrices-cursed-die]');
       } else {
         weirdnessRollRes.value = null;
       }
@@ -282,14 +284,12 @@ export default defineComponent({
       if (cd1) data.value.challenge.die1.roll = d(10);
       if (cd2) data.value.challenge.die2.roll = d(10);
 
-      data.value.action.score = +data.value.action.die + +adds.value + +attribute.value;
+      data.value.action.score = Number(data.value.action.die) + (Number(adds.value) || 0) + (Number(attribute.value) || 0);
       if (data.value.action.score > 10) data.value.action.score = 10; // Action score can't be higher than 10
 
       // Account for negative momentum
-      if (
-        campaign.data.character.tracks.momentum.value < 0 &&
-        Math.abs(campaign.data.character.tracks.momentum.value) === Math.abs(data.value.action.die)
-      ) {
+      const curMomentum = Number(campaign.data.character.tracks.momentum.value) || 0;
+      if (curMomentum < 0 && Math.abs(curMomentum) === Math.abs(data.value.action.die)) {
         data.value.action.score -= data.value.action.die;
       }
 
@@ -308,13 +308,15 @@ export default defineComponent({
     };
 
     const mInc = () => {
-      if (campaign.data.character.tracks.momentum.value < campaign.data.character.tracks.momentum.max)
-        campaign.data.character.tracks.momentum.value++;
+      const cur = Number(campaign.data.character.tracks.momentum.value) || 0;
+      const max = Number(campaign.data.character.tracks.momentum.max);
+      if (cur < max) campaign.data.character.tracks.momentum.value = cur + 1;
     };
 
     const mDec = () => {
-      if (campaign.data.character.tracks.momentum.value > campaign.data.character.tracks.momentum.min)
-        campaign.data.character.tracks.momentum.value--;
+      const cur = Number(campaign.data.character.tracks.momentum.value) || 0;
+      const min = Number(campaign.data.character.tracks.momentum.min);
+      if (cur > min) campaign.data.character.tracks.momentum.value = cur - 1;
     };
 
     return {

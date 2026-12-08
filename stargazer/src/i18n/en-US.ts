@@ -494,9 +494,6 @@ const enUS = {
   campaign: {
     name: 'Campaign Name',
     factions: 'Factions',
-    truths: 'Truths',
-    selectTruth: 'Select one, write your own, or roll...',
-    noTruthFound: 'No truth found for {label}',
     questStarter: 'Quest Starter',
     copyQuestStarter: 'Copy Quest Starter',
     defaults: {

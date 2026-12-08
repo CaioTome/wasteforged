@@ -106,7 +106,7 @@
       </q-card-section>
 
       <q-card-actions align="center">
-        <q-btn :label="$t('common.save')" flat color="primary" @click="loadImage" />
+        <q-btn :label="$t('common.save')" flat color="primary" :disable="!imageToLoad" @click="loadImage" />
         <q-btn :label="$t('common.close')" flat color="warning" dense @click="showImageLoad = false" />
       </q-card-actions>
     </q-card>
@@ -169,7 +169,9 @@ export default defineComponent({
           message: t('journal.sortConfirmMsg'),
           cancel: true,
         })
-        .onOk(() => campaign.data.journal.sort((a: IJournalEntry, b: IJournalEntry) => b.title.localeCompare(a.title)));
+        .onOk(() =>
+          campaign.data.journal.sort((a: IJournalEntry, b: IJournalEntry) => (a.title || '').localeCompare(b.title || ''))
+        );
 
     enum imageFloat {
       Left = 'left',
@@ -178,11 +180,12 @@ export default defineComponent({
     }
     const imageFloatSelect = ref(imageFloat.None);
     const imageFloatOpts = computed(() => enumOptions(Object.values(imageFloat), 'journal.imageFloat'));
-    const imageToLoad = ref(null);
+    const imageToLoad = ref<File | null>(null);
     const journalEntryID = ref(0);
     const showImageLoad = ref(false);
     const loadImage = () => {
-      const f: File = imageToLoad.value as unknown as File;
+      if (!imageToLoad.value) return;
+      const f: File = imageToLoad.value;
 
       const reader = new FileReader();
       reader.onload = (ev) => {

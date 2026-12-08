@@ -72,7 +72,7 @@ const REFERENCE_EN: IReferenceSection[] = [
       {
         title: 'Weirdness Die (1d10)',
         summary: 'Extra d10 rolled on root Structures/Oracles (depth === 0).',
-        details: 'Triggers an anomalous/mutant twist according to the campaign Weirdness Truth (e.g. 10 = 10%, 9–10 = 20%).',
+        details: 'Triggers an anomalous/mutant twist according to the campaign Weirdness Mode (e.g. 10 = 10%, 9–10 = 20%).',
       },
     ],
   },
@@ -142,17 +142,17 @@ const REFERENCE_PT: IReferenceSection[] = [
     icon: 'mdi-account-details',
     items: [
       {
-        title: 'Agilidade',
+        title: 'Gume',
         summary: 'Rapidez, mobilidade, reflexos e destreza à distância ou em direção tática.',
         details: 'Usado para esquivar de perigos, dirigir sob pressão, ataques à distância e manobras rápidas.',
       },
       {
-        title: 'Carisma',
+        title: 'Coração',
         summary: 'Coragem, força de vontade, empatia, liderança e sociabilidade.',
         details: 'Usado para Estadiar, inspirar aliados, forjar vínculos, resistir ao desespero e manter a humanidade.',
       },
       {
-        title: 'Corpo',
+        title: 'Ferro',
         summary: 'Força física, resistência biológica, brutalidade e combate corpo a corpo.',
         details: 'Usado para ataques corpo a corpo, forçar barreiras, Suportar Ferimentos/Contaminação e intimidar.',
       },
@@ -162,7 +162,7 @@ const REFERENCE_PT: IReferenceSection[] = [
         details: 'Usado para esgueirar-se por ruínas, disfarces, emboscadas, blefes e sabotagens.',
       },
       {
-        title: 'Mente',
+        title: 'Centelha',
         summary: 'Conhecimento técnico, percepção, perícia médica/mecânica e raciocínio.',
         details: 'Usado para investigar pistas, hackear terminais, reparar equipamentos, Curar e navegar pelo Ermo.',
       },
@@ -229,7 +229,7 @@ const REFERENCE_PT: IReferenceSection[] = [
     items: [
       {
         title: 'Dado de Bizarrices (1d10 sem cascata)',
-        summary: 'Rolado apenas uma vez na geração raiz (depth === 0) conforme a Verdade 13.',
+        summary: 'Rolado apenas uma vez na geração raiz (depth === 0) conforme o Modo de Bizarrices da campanha.',
         details:
           'Desligado (0%) · Sombrio (5% em 20) · Padrão (10% em 10) · Ermo Insólito (20% em 9–10) · Anômalo (25% em 4 no d4).',
       },

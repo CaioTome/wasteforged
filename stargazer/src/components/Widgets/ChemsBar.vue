@@ -191,16 +191,16 @@ export default defineComponent({
     });
 
     const statOptions = [
-      { label: 'Agilidade', value: 'edge' },
-      { label: 'Carisma', value: 'heart' },
-      { label: 'Corpo', value: 'iron' },
+      { label: 'Gume', value: 'edge' },
+      { label: 'Coração', value: 'heart' },
+      { label: 'Ferro', value: 'iron' },
       { label: 'Sombra', value: 'shadow' },
-      { label: 'Mente', value: 'wits' },
+      { label: 'Centelha', value: 'wits' },
     ];
 
     const activeStatLabel = computed(() => {
       const found = statOptions.find((s) => s.value === (chems.value.activeStat || 'iron'));
-      return found?.label || 'Corpo';
+      return found?.label || 'Ferro';
     });
 
     const payCost = (): boolean => {

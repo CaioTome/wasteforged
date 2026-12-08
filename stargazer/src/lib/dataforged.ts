@@ -3,15 +3,11 @@ import {
   getStarforgedData as getDataforgedDataset,
   starforged as canonicalStarforged,
   IMoveCategory,
-  ISettingTruth,
   Starforged,
   StarforgedLocale,
 } from 'dataforged';
 import { AppLocale } from 'src/components/models';
 import wasteforgedCore from 'src/data/wasteforged-core.json';
-
-export const wasteforgedTruths: ISettingTruth[] =
-  wasteforgedCore.settingTruths as unknown as ISettingTruth[];
 
 export const wasteforgedMoveCategories: IMoveCategory[] =
   wasteforgedCore.moveCategories as unknown as IMoveCategory[];
@@ -42,7 +38,7 @@ function buildWasteforgedPtBr(): Starforged {
   cachedWasteforgedPtBr = {
     ...basePt,
     'Move Categories': wasteforgedMoveCategories,
-    'Setting Truths': [...wasteforgedTruths, ...basePt['Setting Truths']],
+    'Setting Truths': [],
     'Oracle Categories': oracleCategories,
   };
   return cachedWasteforgedPtBr;

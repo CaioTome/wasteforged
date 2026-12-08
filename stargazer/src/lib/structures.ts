@@ -1,7 +1,6 @@
 import { IClock, WeirdnessMode } from 'src/components/models';
 import rawStructures from 'src/data/wasteforged-structures.json';
 import { d } from 'src/lib/roll';
-import { ILivingTruthsState } from 'src/lib/livingTruths';
 
 export interface IWasteforgedRow {
   min: number;
@@ -41,7 +40,6 @@ export interface IWasteforgedOracleFile {
 }
 
 export interface IStructureContext {
-  livingTruths?: ILivingTruthsState;
   weirdnessMode?: WeirdnessMode;
 }
 
@@ -55,7 +53,6 @@ export interface IWeirdnessRollResult {
 export interface IResolvedTagResult {
   text: string;
   weirdness?: IWeirdnessRollResult;
-  livingTruthNotes: string[];
 }
 
 export interface IStructureFieldResult {
@@ -70,7 +67,6 @@ export interface IStructureRunResult {
   narrative: string;
   flowMarkdown?: string;
   weirdness?: IWeirdnessRollResult;
-  livingTruthNotes: string[];
 }
 
 export interface ICombinatorialEncounterResult {
@@ -80,7 +76,6 @@ export interface ICombinatorialEncounterResult {
   motivation: string;
   bossTrait?: string;
   weirdness?: IWeirdnessRollResult;
-  livingTruthNotes: string[];
 }
 
 export const ALL_WASTEFORGED_FILES: IWasteforgedOracleFile[] = rawStructures as unknown as IWasteforgedOracleFile[];
@@ -185,9 +180,8 @@ export function rollWeirdnessDie(
 }
 
 export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IResolvedTagResult {
-  const livingTruthNotes: string[] = [];
   if (depth > 8) {
-    return { text: ref, livingTruthNotes };
+    return { text: ref };
   }
 
   const trimmed = ref.trim();
@@ -197,7 +191,6 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
     const t = resolveTag('[ironsworn-base/acao-e-tema#tema]', depth + 1, ctx);
     return {
       text: `${a.text} + ${t.text}`,
-      livingTruthNotes: [...a.livingTruthNotes, ...t.livingTruthNotes],
     };
   }
   if (/^⏵?\s*Descritor\s*\+\s*Foco$/i.test(trimmed)) {
@@ -205,7 +198,6 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
     const fc = resolveTag('[ironsworn-base/descritor-e-foco#foco]', depth + 1, ctx);
     return {
       text: `${ds.text} + ${fc.text}`,
-      livingTruthNotes: [...ds.livingTruthNotes, ...fc.livingTruthNotes],
     };
   }
 
@@ -214,15 +206,8 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
   let rootAllowWeirdness = false;
   const output = trimmed.replace(TAG_REF_RE, (_full, rawPath: string, rawAnchor?: string) => {
     hasTag = true;
-    let targetPath = rawPath;
-    let targetAnchor = rawAnchor;
-
-    // Filtro de Verdades Vivas: Natureza Selvagem Comum -> redireciona inimigos mutantes
-    if (ctx?.livingTruths?.filterMutants && targetPath === 'ashes-inspired/inimigos-mutantes') {
-      targetPath = 'ashes-inspired/inimigos-humanos';
-      targetAnchor = undefined;
-      livingTruthNotes.push('Verdade 8 (Natureza Comum): ameaça mutante redirecionada para bandos humanos.');
-    }
+    const targetPath = rawPath;
+    const targetAnchor = rawAnchor;
 
     const file = FILE_BY_PATH.get(targetPath);
     if (!file) return `[${targetPath}${targetAnchor ? '#' + targetAnchor : ''}]`;
@@ -243,29 +228,18 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
 
     // Resolve recursivamente se o texto tiver novas tags ou shorthands
     const inner = resolveTag(rawText, depth + 1, ctx);
-    livingTruthNotes.push(...inner.livingTruthNotes);
     return inner.text;
   });
 
-  // Check Verdade 2 (Predadores da Escuridão) em encontros mutantes
-  if (
-    ctx?.livingTruths?.nightPredatorsActive &&
-    !ctx.livingTruths.filterMutants &&
-    /inimigos-mutantes/.test(trimmed)
-  ) {
-    livingTruthNotes.push('🌙 Predadores da Escuridão: mutantes evitam sol direto e caçam com velocidade à noite.');
-  }
-
   let weirdness: IWeirdnessRollResult | undefined;
   if (depth === 0 && hasTag && rootAllowWeirdness) {
-    const mode = ctx?.weirdnessMode ?? ctx?.livingTruths?.weirdnessMode ?? 'padrao';
+    const mode = ctx?.weirdnessMode ?? 'padrao';
     weirdness = rollWeirdnessDie(mode, '[ironsworn-base/bizarrices-cursed-die]', ctx);
   }
 
   return {
     text: sanitizeResolvedValue(output),
     weirdness,
-    livingTruthNotes: Array.from(new Set(livingTruthNotes)),
   };
 }
 
@@ -296,10 +270,8 @@ export function runStructure(filePath: string, ctx?: IStructureContext): IStruct
   const tpl = file.structureTemplate;
   if (!tpl) return null;
 
-  const allNotes: string[] = [];
   const fields: IStructureFieldResult[] = tpl.fields.map((f) => {
     const res = resolveTag(f.ref, 1, ctx);
-    allNotes.push(...res.livingTruthNotes);
     return {
       name: f.name,
       ref: f.ref,
@@ -307,14 +279,10 @@ export function runStructure(filePath: string, ctx?: IStructureContext): IStruct
     };
   });
 
-  if (ctx?.livingTruths?.persistentHazardActive && file.categoria === 'exploracao') {
-    allNotes.push('☢ Verdade 3 (Ameaça Ativa): expedições ao ar livre sem proteção exigem Suportar Contaminação.');
-  }
-
   // Dado de Bizarrices estritamente em depth === 0!
   let weirdness: IWeirdnessRollResult | undefined;
   if (file.dado_bizarrices) {
-    const mode = ctx?.weirdnessMode ?? ctx?.livingTruths?.weirdnessMode ?? 'padrao';
+    const mode = ctx?.weirdnessMode ?? 'padrao';
     weirdness = rollWeirdnessDie(mode, tpl.weirdnessRef || '[ironsworn-base/bizarrices-cursed-die]', ctx);
   }
 
@@ -324,7 +292,6 @@ export function runStructure(filePath: string, ctx?: IStructureContext): IStruct
     narrative: interpolateNarrative(tpl.narrative, fields),
     flowMarkdown: tpl.flowMarkdown,
     weirdness,
-    livingTruthNotes: Array.from(new Set(allNotes)),
   };
 }
 
@@ -344,7 +311,6 @@ export function rerollStructureField(
     ...current,
     fields: nextFields,
     narrative: interpolateNarrative(tplNarrative, nextFields),
-    livingTruthNotes: Array.from(new Set([...current.livingTruthNotes, ...res.livingTruthNotes])),
   };
 }
 
@@ -352,10 +318,8 @@ export function rollCombinatorialEncounter(
   options: { categoryRef?: string; includeBossTrait?: boolean } = {},
   ctx?: IStructureContext
 ): ICombinatorialEncounterResult {
-  const notes: string[] = [];
   const catRef = options.categoryRef || '[ashes-inspired/inimigos-tabela-mestra#categoria-da-ameaca]';
   const catRes = resolveTag(catRef, 1, ctx);
-  notes.push(...catRes.livingTruthNotes);
 
   const scaleRes = resolveTag('[ashes-inspired/inimigos-tabela-mestra#tamanho-do-grupo-ranque-sugerido]', 1, ctx);
   const modRes = resolveTag('[ashes-inspired/inimigos-modificadores-e-motivacoes#modificador-de-perigo]', 1, ctx);
@@ -375,7 +339,7 @@ export function rollCombinatorialEncounter(
     bossTrait = resolveTag('[ashes-inspired/inimigos-modificadores-e-motivacoes#tracos-de-chefe-nemesis]', 1, ctx).text;
   }
 
-  const mode = ctx?.weirdnessMode ?? ctx?.livingTruths?.weirdnessMode ?? 'padrao';
+  const mode = ctx?.weirdnessMode ?? 'padrao';
   const weirdness = rollWeirdnessDie(mode, '[ashes-inspired/mutacoes-e-anomalias]', ctx);
 
   return {
@@ -385,7 +349,6 @@ export function rollCombinatorialEncounter(
     motivation: motRes.text,
     bossTrait,
     weirdness,
-    livingTruthNotes: Array.from(new Set(notes)),
   };
 }
 

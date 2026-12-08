@@ -202,38 +202,6 @@ const ASSET_LOCAL_ICONS: Record<string, string> = {
   vanguard: 'mdi-shield-half-full',
 };
 
-const TRUTH_ICONS: Record<string, string> = {
-  // 13 Verdades do Ermo (Wasteforged)
-  'como era antes': 'mdi-city-variant',
-  'o que aconteceu': 'mdi-nuke',
-  'perigos e estado do mundo': 'mdi-biohazard',
-  refugios: 'mdi-shield-home',
-  tecnologia: 'mdi-memory',
-  governos: 'mdi-bank',
-  religiao: 'mdi-atom-variant',
-  'fauna e flora': 'mdi-sprout',
-  civilizacoes: 'mdi-home-group',
-  'magia e sobrenatural': 'mdi-auto-fix',
-  militar: 'mdi-tank',
-  recursos: 'mdi-water-pump',
-  bizarrices: 'mdi-radioactive',
-  // Starforged fallback
-  cataclysm: 'mdi-nuke',
-  exodus: 'mdi-rocket-launch',
-  communities: 'mdi-home-group',
-  iron: 'mdi-anvil',
-  laws: 'mdi-gavel',
-  religion: 'mdi-candelabra',
-  magic: 'mdi-auto-fix',
-  'communication and data': 'mdi-radio-tower',
-  medicine: 'mdi-medical-bag',
-  'artificial intelligence': 'mdi-robot',
-  war: 'mdi-sword-cross',
-  lifeforms: 'mdi-paw',
-  precursors: 'mdi-pillar',
-  horrors: 'mdi-skull',
-};
-
 const matchFirst = (value: string, patterns: ReadonlyArray<[RegExp, string]>): string | null => {
   const normalized = normalizeForMatch(value);
   for (const [pattern, key] of patterns) {
@@ -318,10 +286,5 @@ export const icon = {
       return 'mdi-crosshairs-question';
     }
     return 'mdi-card-bulleted-outline';
-  },
-
-  truth: (name: string): string => {
-    const norm = normalizeForMatch(name.trim());
-    return TRUTH_ICONS[norm] || 'mdi-book-open-variant';
   },
 };

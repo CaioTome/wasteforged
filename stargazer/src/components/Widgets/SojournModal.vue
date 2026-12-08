@@ -61,11 +61,11 @@
           </div>
         </div>
 
-        <!-- Passo 2: Rolar Estadiar (+Carisma) -->
+        <!-- Passo 2: Rolar Estadiar (+Coração) -->
         <div class="q-pa-sm rounded-borders bg-dark q-gutter-y-xs">
           <div class="row items-center justify-between">
-            <div class="text-subtitle2 text-weight-bold">2. Rolar Estadiar (+Carisma)</div>
-            <q-badge color="primary" text-color="dark" class="wf-mono">Carisma: +{{ charisma }}</q-badge>
+            <div class="text-subtitle2 text-weight-bold">2. Rolar Estadiar (+Coração)</div>
+            <q-badge color="primary" text-color="dark" class="wf-mono">Coração: +{{ heartStat }}</q-badge>
           </div>
 
           <div class="row items-center justify-between q-gutter-xs">
@@ -133,6 +133,7 @@
               color="positive"
               icon="mdi-heart-plus"
               label="Curar Ferimentos (+3 Saúde / limpa Ferido)"
+              :disable="recoveriesLeft <= 0"
               @click="applyRecovery('healHealth')"
             />
             <q-btn
@@ -143,6 +144,7 @@
               color="light-green-5"
               icon="mdi-radioactive"
               label="Curar Contaminação (-1X ou -1 caixa)"
+              :disable="recoveriesLeft <= 0"
               @click="applyRecovery('healContamination')"
             />
             <q-btn
@@ -153,6 +155,7 @@
               color="info"
               icon="mdi-campfire"
               label="Reconfortar (+3 Espírito / limpa Abalado)"
+              :disable="recoveriesLeft <= 0"
               @click="applyRecovery('hearten')"
             />
             <q-btn
@@ -163,6 +166,7 @@
               color="amber"
               icon="mdi-tools"
               label="Reparar (+7 pts em Veículo/Armadura)"
+              :disable="recoveriesLeft <= 0"
               @click="applyRecovery('repair')"
             />
             <q-btn
@@ -173,6 +177,7 @@
               color="primary"
               icon="mdi-package-up"
               label="Reabastecer (+2 Supr. / limpa Despreparado)"
+              :disable="recoveriesLeft <= 0"
               @click="applyRecovery('resupply')"
             />
           </div>
@@ -222,15 +227,18 @@ import { computed, defineComponent, ref, watch } from 'vue';
 import { useQuasar } from 'quasar';
 
 import { useCampaign } from 'src/store/campaign';
+import { getAssetCategory } from 'src/lib/assets';
 import { moveRoll } from 'src/lib/roll';
-import { NewProgressTrack } from 'src/lib/tracks';
+import { NewProgressTrack, recalculateMomentumLimits } from 'src/lib/tracks';
 import {
   CHEMIST_ASSET_ID,
   GHOUL_ASSET_ID,
   NewScrapLedger,
   applyContaminationTreatment,
   findCharacterAsset,
+  getAbstractWealthValue,
   getEffectiveMaxHealth,
+  spendAbstractWealth,
 } from 'src/lib/wasteforgedHelpers';
 
 export default defineComponent({
@@ -239,7 +247,7 @@ export default defineComponent({
     modelValue: { type: Boolean, default: false },
   },
   emits: ['update:modelValue'],
-  setup(_, { emit }) {
+  setup(props, { emit }) {
     const campaign = useCampaign();
     const $q = useQuasar();
 
@@ -250,6 +258,21 @@ export default defineComponent({
     const rollSummary = ref('');
     const recoveriesLeft = ref(0);
     const appliedLog = ref<string[]>([]);
+
+    watch(
+      () => props.modelValue,
+      (open) => {
+        if (open) {
+          adds.value = 0;
+          inOwnEnclave.value = false;
+          upkeepPaid.value = false;
+          rollOutcome.value = '';
+          rollSummary.value = '';
+          recoveriesLeft.value = 0;
+          appliedLog.value = [];
+        }
+      }
+    );
 
     const fallbackLedger = NewScrapLedger();
     watch(
@@ -264,12 +287,15 @@ export default defineComponent({
 
     const ledger = computed(() => campaign.data.character.scrapLedger || fallbackLedger);
 
-    const availableScrap = computed(() =>
-      ledger.value.entries.reduce((sum, e) => sum + Math.max(0, e.value - (e.spent || 0)), 0)
-    );
+    const availableScrap = computed(() => {
+      if (ledger.value.detailedMode === false) {
+        return getAbstractWealthValue(campaign.data.character.wealth);
+      }
+      return ledger.value.entries.reduce((sum, e) => sum + Math.max(0, e.value - (e.spent || 0)), 0);
+    });
 
     const supplyTrack = computed(() => campaign.data.character.tracks.supply);
-    const charisma = computed(() => campaign.data.character.stats.heart);
+    const heartStat = computed(() => campaign.data.character.stats.heart);
 
     const hasSettlementLeader = computed(() =>
       Boolean(findCharacterAsset(campaign.data.character, 'wasteforged-deed-lider-de-assentamento'))
@@ -287,14 +313,30 @@ export default defineComponent({
 
     const spendScrap = (points: number): boolean => {
       if (availableScrap.value < points) return false;
+      if (ledger.value.detailedMode === false) {
+        return spendAbstractWealth(campaign.data.character.wealth, points);
+      }
+      // Verifica se há pontos gastáveis sem fracionar Itens Únicos (!divisible)
       let rem = points;
-      for (const entry of ledger.value.entries) {
-        const avail = entry.value - entry.spent;
+      const plan: Array<{ idx: number; take: number }> = [];
+      for (let i = 0; i < ledger.value.entries.length && rem > 0; i++) {
+        const entry = ledger.value.entries[i];
+        const avail = entry.value - (entry.spent || 0);
         if (avail <= 0) continue;
+        if (!entry.divisible) {
+          if (avail <= rem) {
+            plan.push({ idx: i, take: avail });
+            rem -= avail;
+          }
+          continue;
+        }
         const take = Math.min(avail, rem);
-        entry.spent += take;
+        plan.push({ idx: i, take });
         rem -= take;
-        if (rem <= 0) break;
+      }
+      if (rem > 0) return false;
+      for (const step of plan) {
+        ledger.value.entries[step.idx].spent += step.take;
       }
       return true;
     };
@@ -348,15 +390,19 @@ export default defineComponent({
         const found = set.find((i) => i.name === name && i.marked);
         if (found) {
           found.marked = false;
+          recalculateMomentumLimits(campaign.data.character);
           return true;
         }
       }
       return false;
     };
 
+    const REPAIRABLE_CATEGORIES = new Set(['Command Vehicle', 'Support Vehicle', 'Module']);
+
     const applyRecovery = (kind: 'healHealth' | 'healContamination' | 'hearten' | 'repair' | 'resupply') => {
+      if (recoveriesLeft.value <= 0) return;
       const char = campaign.data.character;
-      if (recoveriesLeft.value > 0) recoveriesLeft.value -= 1;
+      recoveriesLeft.value -= 1;
 
       if (kind === 'healHealth') {
         const cleared = clearImpact('Wounded');
@@ -382,6 +428,7 @@ export default defineComponent({
         let pts = 7;
         for (const asset of char.assets) {
           if (pts <= 0) break;
+          if (!REPAIRABLE_CATEGORIES.has(getAssetCategory(asset))) continue;
           if (asset.battered && pts >= 2) {
             asset.battered = false;
             pts -= 2;
@@ -434,7 +481,7 @@ export default defineComponent({
       ledger,
       availableScrap,
       supplyTrack,
-      charisma,
+      heartStat,
       hasSettlementLeader,
       activeClocks,
       payUpkeepAndReset,

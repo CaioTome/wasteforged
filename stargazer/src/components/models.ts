@@ -91,7 +91,7 @@ export interface IConfig {
   sector: number;
   index: IIndexItem[];
   edit: boolean;
-  saving: boolean;
+  saving?: boolean;
   journalTab?: boolean;
   skipBoot?: boolean;
   wealthTrack?: boolean;
@@ -476,7 +476,7 @@ export interface ICampaign {
   character: ICharacter;
   progressTracks: IProgressTrack[];
   journal: IJournalEntry[];
-  truths: ITruths;
+  truths?: ITruths;
   sectors: ISector[];
   factions: IFaction[];
   relationships?: IRelationship[];

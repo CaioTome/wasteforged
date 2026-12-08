@@ -8,7 +8,7 @@
           WASTEFORGED <span class="title-pipe">|</span> CRÔNICAS DO ERMO
         </q-toolbar-title>
 
-        <q-btn v-if="config.data.saving" icon="save" flat dense disable />
+        <q-btn v-if="isSaving" icon="save" flat dense disable />
         <q-btn icon="search" flat dense @click="showQuickSearch = true">
           <q-tooltip>{{ $t('quickSearch.tooltip') }}</q-tooltip>
         </q-btn>
@@ -19,20 +19,6 @@
         <q-toggle v-if="$q.screen.gt.xs" icon="delete" v-model="config.data.edit">
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
-
-        <q-btn
-          v-if="livingTruths.nightPredatorsActive"
-          dense
-          flat
-          no-caps
-          size="sm"
-          :icon="campaign.data.nightTime ? 'mdi-weather-night' : 'mdi-weather-sunny'"
-          :color="campaign.data.nightTime ? 'deep-purple-3' : 'amber-4'"
-          :label="campaign.data.nightTime ? 'Noite' : 'Dia'"
-          @click="campaign.data.nightTime = !campaign.data.nightTime"
-        >
-          <q-tooltip>Indicador Dia / Noite (Verdade 2: Predadores da Escuridão)</q-tooltip>
-        </q-btn>
 
         <template v-if="$q.screen.gt.xs">
           <q-btn dense flat icon="mdi-sitemap" @click="jumpToRightSection('structures')">
@@ -92,8 +78,8 @@
       <q-list>
         <q-item
           class="items-center"
-          v-for="(item, index) in config.data.index.sort((a, b) => (a.name || '').localeCompare(b.name))"
-          :key="index"
+          v-for="item in sortedCampaignIndex"
+          :key="item.id"
           :active="item.id == campaign.data?.id"
           clickable
           v-ripple
@@ -501,7 +487,7 @@
         </q-card-section>
 
         <q-card-actions align="center">
-          <q-btn :label="$t('common.loadLower')" color="primary" @click="loadData" flat />
+          <q-btn :label="$t('common.loadLower')" color="primary" :disable="!fileToLoad" @click="loadData" flat />
           <q-btn :label="$t('common.closeLower')" color="warning" @click="showDataLoad = false" flat />
         </q-card-actions>
       </q-card>
@@ -529,7 +515,7 @@
         </q-card-section>
 
         <q-card-actions align="center">
-          <q-btn :label="$t('common.loadLower')" color="primary" @click="loadAssetData" flat />
+          <q-btn :label="$t('common.loadLower')" color="primary" :disable="!assetsToLoad" @click="loadAssetData" flat />
           <q-btn :label="$t('common.closeLower')" color="warning" @click="showAssetLoad = false" flat />
         </q-card-actions>
       </q-card>
@@ -557,7 +543,7 @@
         </q-card-section>
 
         <q-card-actions align="center">
-          <q-btn :label="$t('common.loadLower')" color="primary" @click="loadOracleData" flat />
+          <q-btn :label="$t('common.loadLower')" color="primary" :disable="!oraclesToLoad" @click="loadOracleData" flat />
           <q-btn :label="$t('common.closeLower')" color="warning" @click="showOracleLoad = false" flat />
         </q-card-actions>
       </q-card>
@@ -658,6 +644,7 @@ import { ERegion, IThemeConfig } from 'src/components/models';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
 import {
   activeRightSection,
+  isSaving,
   openRightDrawer,
   rightDrawerOpen,
   rightSectionTrigger,
@@ -678,7 +665,6 @@ import Journal from 'src/components/Journal/Journal.vue';
 import ReferenceDictionary from 'src/components/Reference/ReferenceDictionary.vue';
 import QuickSearchModal from 'src/components/Widgets/QuickSearchModal.vue';
 import { useOracles } from 'src/store/oracles';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 
 export default defineComponent({
   components: { WasteforgedStructures, Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal },
@@ -699,29 +685,29 @@ export default defineComponent({
     const campaignToDeleteName = ref('');
     const showCampaignDelete = ref(false);
 
-    const fileToLoad = ref(null);
+    const fileToLoad = ref<File | null>(null);
     const showDataLoad = ref(false);
     const loadData = () => {
-      const f: File = fileToLoad.value as unknown as File;
-      campaign.loadData(f);
+      if (!fileToLoad.value) return;
+      campaign.loadData(fileToLoad.value);
       showDataLoad.value = false;
     };
 
     const customAssets = useAssets();
-    const assetsToLoad = ref(null);
+    const assetsToLoad = ref<File | null>(null);
     const showAssetLoad = ref(false);
     const loadAssetData = () => {
-      const f: File = assetsToLoad.value as unknown as File;
-      customAssets.loadData(f);
+      if (!assetsToLoad.value) return;
+      customAssets.loadData(assetsToLoad.value);
       showAssetLoad.value = false;
     };
 
     const customOracles = useOracles();
-    const oraclesToLoad = ref(null);
+    const oraclesToLoad = ref<File | null>(null);
     const showOracleLoad = ref(false);
     const loadOracleData = () => {
-      const f: File = oraclesToLoad.value as unknown as File;
-      customOracles.loadData(f);
+      if (!oraclesToLoad.value) return;
+      customOracles.loadData(oraclesToLoad.value);
       showOracleLoad.value = false;
     };
 
@@ -796,7 +782,9 @@ export default defineComponent({
       return Boolean(config.data.crtMode) || /bebop|vault|pip/i.test(sectorName);
     });
 
-    const livingTruths = computed(() => evaluateLivingTruths(campaign.data));
+    const sortedCampaignIndex = computed(() =>
+      [...config.data.index].sort((a, b) => (a.name || '').localeCompare(b.name || ''))
+    );
 
     const { t } = useI18n();
     const formatCampaignIndexName = (name?: string): string => {
@@ -927,11 +915,12 @@ export default defineComponent({
       loadOracleData,
 
       showRoller,
+      isSaving,
       showQuickSearch,
       showAbout,
       btnSize,
       crt,
-      livingTruths,
+      sortedCampaignIndex,
       scrollTo,
       formatCampaignIndexName,
       themePresetOptions,

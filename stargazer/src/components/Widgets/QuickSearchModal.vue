@@ -136,7 +136,6 @@ import * as oracle from 'src/lib/oracles';
 import { mdToHtml } from 'src/lib/util';
 import { useConfig } from 'src/store/config';
 import { useCampaign } from 'src/store/campaign';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 import { ALL_WASTEFORGED_FILES, resolveTag, runStructure } from 'src/lib/structures';
 import { IOracleCategory } from 'dataforged';
 
@@ -278,8 +277,7 @@ export default defineComponent({
     );
 
     const rollWf = (item: { key: string; isStructure: boolean; path: string; slug?: string }) => {
-      const lt = evaluateLivingTruths(campaign.data);
-      const ctx = { livingTruths: lt, weirdnessMode: campaign.data.weirdnessMode || lt.weirdnessMode };
+      const ctx = { weirdnessMode: campaign.data.weirdnessMode ?? 'padrao' };
       if (item.isStructure) {
         const res = runStructure(item.path, ctx);
         rolledResults.value[item.key] = res ? res.narrative : '';

@@ -70,60 +70,6 @@
       </div>
     </q-expansion-item>
 
-    <q-separator class="q-my-sm" />
-
-    <!-- Truths -->
-    <q-expansion-item v-model="truthsOpen">
-      <template v-slot:header>
-        <q-item-section>
-          <div class="row items-center q-gutter-xs sf-header text-h4">
-            <span>{{ $t('campaign.truths') }} (13 Verdades do Ermo)</span>
-          </div>
-        </q-item-section>
-      </template>
-
-      <!-- 4 Predefinições Rápidas + Verdades Vivas -->
-      <div class="q-pa-sm rounded-borders bg-dark q-mb-md q-gutter-y-xs">
-        <div class="text-caption text-weight-bold text-grey-3">Predefinições Rápidas de Cenário:</div>
-        <div class="row q-gutter-xs">
-          <q-btn
-            v-for="preset in truthPresets"
-            :key="preset.id"
-            outline
-            dense
-            no-caps
-            size="sm"
-            color="primary"
-            :label="preset.label"
-            @click="selectTruthPreset(preset.id)"
-          />
-        </div>
-        <div class="row items-center q-gutter-xs q-pt-xs">
-          <q-badge color="secondary" class="wf-mono">Bizarrices: {{ livingTruths.weirdnessMode }}</q-badge>
-          <q-badge v-if="livingTruths.filterMutants" color="info" text-color="dark">
-            Verdade 8: Sem Mutantes
-          </q-badge>
-          <q-badge v-if="livingTruths.nightPredatorsActive" color="deep-purple-4" text-color="dark">
-            🌙 Verdade 2: Predadores Noturnos
-          </q-badge>
-          <q-badge v-if="livingTruths.persistentHazardActive" color="light-green-6" text-color="dark">
-            ☢ Verdade 3: Ameaça Persistente
-          </q-badge>
-          <q-badge v-if="livingTruths.magicMode !== 'none'" color="accent" text-color="dark">
-            ✨ Magia Ativa ({{ livingTruths.magicMode }})
-          </q-badge>
-        </div>
-      </div>
-
-      <truth
-        v-for="tItem in wasteforgedTruths"
-        :key="tItem.$id"
-        :label="tItem.Name"
-        :truthId="tItem.$id"
-        :id="tItem.$id"
-      />
-    </q-expansion-item>
-
     <!-- Import NPC from Sector Dialog -->
     <q-dialog v-model="showNpcImport" :maximized="$q.screen.lt.sm">
       <q-card class="card-bg" style="width: 560px; max-width: 95vw">
@@ -172,12 +118,9 @@ import { useCampaign } from 'src/store/campaign';
 
 import { NewFaction, NewRelationship } from 'src/lib/campaign';
 import { generateFaction, generateRelationship } from 'src/lib/generators';
-import { wasteforgedTruths } from 'src/lib/dataforged';
-import { TRUTH_PRESETS, TruthPresetId, applyTruthPreset, evaluateLivingTruths } from 'src/lib/livingTruths';
 import { deepCopy } from 'src/lib/util';
 import { translateKey } from 'src/i18n';
 
-import Truth from 'src/components/Truth.vue';
 import IInput from 'src/components/Widgets/IInput.vue';
 import Faction from 'src/components/Faction.vue';
 import Relationship from 'src/components/Relationship.vue';
@@ -192,14 +135,13 @@ interface SectorNpcOption {
 
 export default defineComponent({
   name: 'CampaignPage',
-  components: { Truth, IInput, Faction, Relationship },
+  components: { IInput, Faction, Relationship },
   setup() {
     const campaign = useCampaign();
     const $q = useQuasar();
 
     const factionsOpen = ref(false);
     const relationshipsOpen = ref(false);
-    const truthsOpen = ref(false);
     const showNpcImport = ref(false);
 
     const relationshipsList = computed((): IRelationship[] => {
@@ -296,18 +238,10 @@ export default defineComponent({
       });
     };
 
-    const livingTruths = computed(() => evaluateLivingTruths(campaign.data));
-
-    const selectTruthPreset = (presetId: TruthPresetId) => {
-      applyTruthPreset(campaign.data, presetId);
-      $q.notify({ message: 'Predefinição de Verdades aplicada!', color: 'positive', timeout: 1500 });
-    };
-
     return {
       campaign,
       factionsOpen,
       relationshipsOpen,
-      truthsOpen,
       showNpcImport,
       relationshipsList,
       sectorNpcs,
@@ -319,10 +253,6 @@ export default defineComponent({
       removeRelationship,
       isNpcImported,
       importNpc,
-      wasteforgedTruths,
-      truthPresets: TRUTH_PRESETS,
-      livingTruths,
-      selectTruthPreset,
     };
   },
 });

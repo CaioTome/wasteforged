@@ -4,6 +4,7 @@ import {
   IContaminationTrack,
   IScrapLedger,
   ISGAsset,
+  IWealthTrack,
 } from 'src/components/models';
 
 export const GHOUL_ASSET_ID = 'wasteforged-path-ghoul-filho-da-radiacao';
@@ -170,4 +171,23 @@ export const addContaminationTicks = (
     canChooseGhoulMetabolism,
     cellularCollapseTriggered,
   };
+};
+
+export const getAbstractWealthValue = (wealth?: IWealthTrack): number => {
+  if (!wealth || !Array.isArray(wealth.boxes)) return 0;
+  const totalTicks = wealth.boxes.reduce((sum, v) => sum + (Number(v) || 0), 0);
+  return Math.floor(totalTicks / 4);
+};
+
+export const spendAbstractWealth = (wealth: IWealthTrack | undefined, points: number): boolean => {
+  if (!wealth || !Array.isArray(wealth.boxes) || points <= 0) return false;
+  if (getAbstractWealthValue(wealth) < points) return false;
+  let ticks = points * 4;
+  for (let i = wealth.boxes.length - 1; i >= 0 && ticks > 0; i--) {
+    while (wealth.boxes[i] > 0 && ticks > 0) {
+      wealth.boxes[i]--;
+      ticks--;
+    }
+  }
+  return true;
 };

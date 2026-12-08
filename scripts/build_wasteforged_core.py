@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compila as 13 Verdades do Ermo e Movimentos de Wasteforged para stargazer/src/data/wasteforged-core.json."""
+"""Compila os Movimentos de Wasteforged para stargazer/src/data/wasteforged-core.json."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from pathlib import Path
 from typing import Any
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-TRUTHS_MD = ROOT_DIR / "docs" / "01-regras" / "01-introducao-e-verdades.md"
 MOVES_MD = ROOT_DIR / "docs" / "01-regras" / "04-movimentos.md"
 OUT_PATH = ROOT_DIR / "stargazer" / "src" / "data" / "wasteforged-core.json"
 
@@ -23,153 +22,20 @@ def slugify(text: str) -> str:
     return cleaned.strip("_")
 
 
-def parse_range(rng: str) -> tuple[int, int]:
-    parts = re.split(r"[–-]", rng.strip())
-    if len(parts) == 2:
-        return int(parts[0]), int(parts[1])
-    v = int(parts[0])
-    return v, v
-
-
-def parse_truths() -> list[dict[str, Any]]:
-    raw = TRUTHS_MD.read_text(encoding="utf-8")
-    truth_blocks = re.split(r"\n### (\d+)\.\s+(.+?)\n", raw)
-    # split returns [prefix, num1, title1, body1, num2, title2, body2, ...]
-    truths: list[dict[str, Any]] = []
-    for idx in range(1, len(truth_blocks), 3):
-        num = int(truth_blocks[idx])
-        raw_title = truth_blocks[idx + 1].strip()
-        body = truth_blocks[idx + 2]
-
-        clean_title = re.sub(r"\s*\*\([^)]+\)\*\s*", "", raw_title).strip()
-        truth_id = f"Wasteforged/Setting_Truths/{num:02d}_{slugify(clean_title)}"
-
-        options: list[dict[str, Any]] = []
-        shared_subtable: list[dict[str, Any]] = []
-        shared_subtable_filter: list[int] | None = None
-
-        lines = body.splitlines()
-        i = 0
-        current_opt: dict[str, Any] | None = None
-        in_shared_subtable = False
-
-        while i < len(lines):
-            line = lines[i]
-            stripped = line.strip()
-
-            # Top-level option: - [ ] **`01–33` Título.**
-            m_opt = re.match(r"^- \[ \]\s+\*\*`(\d+[–-]\d+)`\s+(.+?)\*\*(?:\s*\*\([^)]+\)\*)?\s*$", stripped)
-            if m_opt:
-                in_shared_subtable = False
-                lo, hi = parse_range(m_opt.group(1))
-                opt_title = m_opt.group(2).strip()
-                current_opt = {
-                    "$id": f"{truth_id}/{lo}-{hi}",
-                    "Floor": lo,
-                    "Ceiling": hi,
-                    "Result": opt_title,
-                    "Description": "",
-                    "Quest Starter": "",
-                }
-                options.append(current_opt)
-                i += 1
-                continue
-
-            # Nested option-specific subtable header:   *Sub-tabela ... (`1d100`)*
-            if line.startswith("  *Sub-tabela") and current_opt is not None:
-                in_shared_subtable = False
-                current_opt["Subtable"] = []
-                i += 1
-                continue
-
-            # Shared subtable header at truth level: *Sub-tabela ... (`1d100`)*
-            m_shared = re.match(r"^\*Sub-tabela\b(.*)\(`1d100`\)\*\s*$", line)
-            if m_shared:
-                in_shared_subtable = True
-                current_opt = None
-                filter_text = m_shared.group(1)
-                ranges_in_filter = re.findall(r"`(\d+)[–-](\d+)`", filter_text)
-                if ranges_in_filter:
-                    shared_subtable_filter = [int(r[0]) for r in ranges_in_filter]
-                else:
-                    shared_subtable_filter = None
-                i += 1
-                continue
-
-            # Nested option-specific subtable row:   - [ ] `01–50` **Texto:** ...
-            m_nested_row = re.match(r"^  - \[ \]\s+`(\d+[–-]\d+)`\s+(.+)$", line)
-            if m_nested_row and current_opt is not None:
-                lo, hi = parse_range(m_nested_row.group(1))
-                sub_text = m_nested_row.group(2).strip()
-                current_opt.setdefault("Subtable", []).append(
-                    {
-                        "$id": f"{current_opt['$id']}/Subtable/{lo}-{hi}",
-                        "Floor": lo,
-                        "Ceiling": hi,
-                        "Result": re.sub(r"\*\*", "", sub_text),
-                    }
-                )
-                i += 1
-                continue
-
-            # Shared subtable row: - [ ] `01–25` ...
-            m_shared_row = re.match(r"^- \[ \]\s+`(\d+[–-]\d+)`\s+(.+)$", stripped)
-            if m_shared_row and in_shared_subtable:
-                lo, hi = parse_range(m_shared_row.group(1))
-                sub_text = re.sub(r"\*\*", "", m_shared_row.group(2).strip())
-                shared_subtable.append(
-                    {
-                        "Floor": lo,
-                        "Ceiling": hi,
-                        "Result": sub_text,
-                    }
-                )
-                i += 1
-                continue
-
-            # Quest starter inside option:   > *Gancho:* ...
-            m_qs = re.match(r"^>\s*\*Gancho:\*\s*(.+)$", stripped)
-            if m_qs and current_opt is not None:
-                current_opt["Quest Starter"] = m_qs.group(1).strip()
-                i += 1
-                continue
-
-            # Description / mechanic / asset note inside option
-            if current_opt is not None and line.startswith("  ") and stripped and not stripped.startswith("- "):
-                cleaned_desc = stripped
-                if current_opt["Description"]:
-                    current_opt["Description"] += "\n\n" + cleaned_desc
-                else:
-                    current_opt["Description"] = cleaned_desc
-
-            i += 1
-
-        # Attach shared subtable to eligible options if no option-specific subtable already exists
-        if shared_subtable:
-            for opt in options:
-                if "Subtable" in opt:
-                    continue
-                if shared_subtable_filter is None or opt["Floor"] in shared_subtable_filter:
-                    opt["Subtable"] = [
-                        {
-                            "$id": f"{opt['$id']}/Subtable/{row['Floor']}-{row['Ceiling']}",
-                            **row,
-                        }
-                        for row in shared_subtable
-                    ]
-
-        truths.append(
-            {
-                "$id": truth_id,
-                "Name": clean_title,
-                "Table": options,
-                "Character": "",
-                "Suggestions": {},
-                "Display": {},
-                "Source": {"Title": "Wasteforged", "Page": num},
-            }
-        )
-    return truths
+def normalize_attributes_pt(text: str) -> str:
+    replacements = [
+        (r"\+agilidade\b", "+gume"),
+        (r"\+Agilidade\b", "+Gume"),
+        (r"\+carisma\b", "+coração"),
+        (r"\+Carisma\b", "+Coração"),
+        (r"\+corpo\b", "+ferro"),
+        (r"\+Corpo\b", "+Ferro"),
+        (r"\+mente\b", "+centelha"),
+        (r"\+Mente\b", "+Centelha"),
+    ]
+    for pattern, repl in replacements:
+        text = re.sub(pattern, repl, text)
+    return text
 
 
 CATEGORY_MAP = [
@@ -281,6 +147,7 @@ def parse_moves() -> list[dict[str, Any]]:
             return
         text = "\n".join(current_lines).strip()
         text = re.sub(r"\n?---\s*$", "", text).strip()
+        text = normalize_attributes_pt(text)
         if not text:
             current_move_title = None
             current_lines = []
@@ -350,16 +217,14 @@ def parse_moves() -> list[dict[str, Any]]:
 
 
 def main() -> int:
-    truths = parse_truths()
     move_cats = parse_moves()
     payload = {
-        "settingTruths": truths,
         "moveCategories": move_cats,
     }
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     total_moves = sum(len(c["Moves"]) for c in move_cats)
-    print(f"Compiled {len(truths)} truths and {total_moves} moves ({len(move_cats)} categories) -> {OUT_PATH.relative_to(ROOT_DIR)}")
+    print(f"Compiled {total_moves} moves ({len(move_cats)} categories) -> {OUT_PATH.relative_to(ROOT_DIR)}")
     return 0
 
 

@@ -71,7 +71,8 @@ export const useOracles = defineStore({
       if (status != true) alert(status);
     },
 
-    loadData(file: File) {
+    loadData(file: File | null) {
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
         const oracles = JSON.parse(ev.target?.result as string) as ICustomOracle[];

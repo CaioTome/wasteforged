@@ -28,6 +28,7 @@ import { useOracles } from './store/oracles';
 
 import { debounce, useQuasar } from 'quasar';
 import { sleep } from './lib/util';
+import { isSaving } from './lib/ui';
 
 export default defineComponent({
   name: 'App',
@@ -124,10 +125,10 @@ export default defineComponent({
     watch(
       () => campaign.$state,
       debounce(async () => {
-        config.data.saving = true;
+        isSaving.value = true;
         await campaign.save();
         await sleep(200);
-        config.data.saving = false;
+        isSaving.value = false;
       }, 1000),
       { deep: true }
     );

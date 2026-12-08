@@ -1,1219 +1,4 @@
 {
-  "settingTruths": [
-    {
-      "$id": "Wasteforged/Setting_Truths/01_como_era_antes",
-      "Name": "Como Era Antes",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/01_como_era_antes/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Nossa Realidade Contemporânea.",
-          "Description": "**O mundo antes da queda era idêntico ao nosso — movido a petróleo, internet, satélites e crises geopolíticas modernas.** As ruínas guardam celulares mortos, carros a combustão, armas convencionais e servidores inoperantes.",
-          "Quest Starter": "Um bunker de dados preserva servidores intactos com mapas da antiga infraestrutura — e duas facções querem o disco antes que a bateria auxiliar morra.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/1-33/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Disputa desesperada pelos últimos recursos naturais e energia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/1-33/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Guerra fria ideológica entre grandes blocos políticos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/1-33/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Guerra silenciosa entre megacorporações acima da lei"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/1-33/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Crise climática e revoltas civis generalizadas"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/01_como_era_antes/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Retrofuturismo Atômico.",
-          "Description": "**A humanidade apostou na energia nuclear miniaturizada, válvulas, robótica pesada e estética otimista de meados do século XX.** Veículos a fusão, terminais monocromáticos, autômatos domésticos e propaganda alegre ainda pontilham as ruínas.",
-          "Quest Starter": "Uma feira de exposições pré-queda permaneceu selada sob concreto; seus alto-falantes acabaram de religar anunciando \"o futuro chegou!\".",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Disputa desesperada pelos últimos recursos naturais e energia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Guerra fria ideológica entre grandes blocos políticos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Guerra silenciosa entre megacorporações acima da lei"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Crise climática e revoltas civis generalizadas"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/01_como_era_antes/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Cyberpunk Hipercorporativo.",
-          "Description": "**Megacorporações governavam metrópoles verticais de neon, implantes cibernéticos, redes neurais e IAs autônomas.** Quase toda a infraestrutura crítica pertencia a sistemas automatizados privados.",
-          "Quest Starter": "Um implante neural recuperado de um cadáver corporativo começou a projetar coordenadas criptografadas na visão de quem o toca.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Disputa desesperada pelos últimos recursos naturais e energia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Guerra fria ideológica entre grandes blocos políticos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Guerra silenciosa entre megacorporações acima da lei"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/01_como_era_antes/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Crise climática e revoltas civis generalizadas"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 1
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu",
-      "Name": "O Que Aconteceu",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Guerra Total e Nuclear.",
-          "Description": "**Em questão de horas, potências rivais lançaram seus arsenais completos, incinerando metrópoles, vitrificando solos e colapsando a rede global.**",
-          "Quest Starter": "Um silo considerado desativado abriu as comportas hoje de manhã e iniciou uma contagem regressiva automática.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/1-33/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Recente (`10–30 anos`): Muitos sobreviventes ainda lembram vividamente do mundo antigo."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/1-33/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Duas ou três gerações (`50–100 anos`): Apenas os mais velhos viram a queda; as ruínas ainda guardam muito saque."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/1-33/Subtable/51-80",
-              "Floor": 51,
-              "Ceiling": 80,
-              "Result": "Séculos atrás (`150–300 anos`): O mundo antigo já é história distorcida e novas culturas surgiram. *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/1-33/Subtable/81-100",
-              "Floor": 81,
-              "Ceiling": 100,
-              "Result": "Tempo esquecido (`500+ anos`): A era anterior virou mito e suas máquinas parecem relíquias antigas."
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Vírus Mutante e Armas Biológicas.",
-          "Description": "**Armas biológicas, patógenos engenheirados ou vazamentos de quarentena devastaram a população, deixando cidades inteiras de pé — mas tomadas por monstros irracionais e zonas de contágio.**",
-          "Quest Starter": "Um laboratório lacrado durante a quarentena final emitiu um sinal de \"contenção violada\" após um tremor de terra — e o sol está quase se pondo.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/34-67/Subtable/1-50",
-              "Floor": 1,
-              "Ceiling": 50,
-              "Result": "Predadores da Escuridão *(estilo Dying Light)*: Não suportam andar sob a luz solar direta, mas tornam-se rápidos, ágeis e implacáveis durante a noite e em ambientes escuros, caçando pelo som."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/34-67/Subtable/51-100",
-              "Floor": 51,
-              "Ceiling": 100,
-              "Result": "Aberrações Mutagênicas *(estilo Resident Evil)*: Seus corpos foram alterados de forma irreversível pelo patógeno, deixando de ser naturais e assumindo múltiplas formas letais, deformadas e imprevisíveis."
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Revolta das Máquinas e Falha Sistêmica.",
-          "Description": "**As redes automatizadas, drones de defesa e sistemas autônomos se voltaram contra a humanidade até derrubar toda a civilização. As máquinas principais já partiram ou silenciaram há muito tempo, mas algumas ainda vivem pelos ermos e continuam a se produzir de alguma forma desconhecida.**",
-          "Quest Starter": "Uma torre de retransmissão antiga acordou após décadas e começou a convocar autômatos adormecidos — e uma forja subterrânea voltou a soltar fumaça.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Recente (`10–30 anos`): Muitos sobreviventes ainda lembram vividamente do mundo antigo."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Duas ou três gerações (`50–100 anos`): Apenas os mais velhos viram a queda; as ruínas ainda guardam muito saque."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/68-100/Subtable/51-80",
-              "Floor": 51,
-              "Ceiling": 80,
-              "Result": "Séculos atrás (`150–300 anos`): O mundo antigo já é história distorcida e novas culturas surgiram. *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/02_o_que_aconteceu/68-100/Subtable/81-100",
-              "Floor": 81,
-              "Ceiling": 100,
-              "Result": "Tempo esquecido (`500+ anos`): A era anterior virou mito e suas máquinas parecem relíquias antigas."
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 2
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo",
-      "Name": "Perigos e Estado do Mundo",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Apenas Escassez e Humanos.",
-          "Description": "**O pior das consequências ambientais ficou para trás.** Após o cataclismo, o ambiente se recuperou em grande parte e apenas a falta de recursos e os próprios humanos restantes são uma ameaça real.\n\n*Impacto mecânico:* A **Trilha de Contaminação** só é acionada em focos isolados (doenças, venenos, esgotos ou áreas industriais antigas).",
-          "Quest Starter": "Dois vilarejos pacíficos entraram em cerco armado pela posse de um único armazém de grãos intacto."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Novas Ameaças Surgiram.",
-          "Description": "**Durante e após o cataclismo, o mundo gerou novos predadores, bolsões contaminados, anomalias ou máquinas errantes.** Grande parte da superfície é habitável com cautela, mas áreas afetadas cobram proteção adequada.\n\n*Impacto mecânico:* Regras padrão da **Trilha de Contaminação** (`10 caixas / 40 marcas`).",
-          "Quest Starter": "Uma caravana médica ficou presa dentro de um vale tomado por um fenômeno hostil que se deslocou fora de época.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/34-67/Subtable/1-30",
-              "Floor": 1,
-              "Ceiling": 30,
-              "Result": "Radiação persistente e tempestades radioativas *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/34-67/Subtable/31-55",
-              "Floor": 31,
-              "Ceiling": 55,
-              "Result": "Agentes químicos, névoas tóxicas e chuva ácida"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/34-67/Subtable/56-80",
-              "Floor": 56,
-              "Ceiling": 80,
-              "Result": "Vírus, esporos, fungos e pragas biológicas no ar, na água ou em mordidas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/34-67/Subtable/81-100",
-              "Floor": 81,
-              "Ceiling": 100,
-              "Result": "Clima extremo ou enxames mecânicos (inverno de cinzas, calor escaldante, patrulhas autônomas)"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "A Ameaça do Cataclismo Ainda Existe.",
-          "Description": "**O fim do mundo nunca terminou de fato.** A superfície continua profundamente hostil: a radiação letal, a praga ativa ou os enxames de máquinas ainda caçam qualquer sobrevivente exposto.\n\n*Impacto mecânico:* Viagens prolongadas sem proteção acumulam marcas na **Trilha de Contaminação** periodicamente (ou disparam emboscadas noturnas/ambientais constantes).",
-          "Quest Starter": "Os filtros e vedações do enclave falharam; o único estoque compatível fica no subsolo de uma instalação colapsada.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/68-100/Subtable/1-30",
-              "Floor": 1,
-              "Ceiling": 30,
-              "Result": "Radiação persistente e tempestades radioativas *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/68-100/Subtable/31-55",
-              "Floor": 31,
-              "Ceiling": 55,
-              "Result": "Agentes químicos, névoas tóxicas e chuva ácida"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/68-100/Subtable/56-80",
-              "Floor": 56,
-              "Ceiling": 80,
-              "Result": "Vírus, esporos, fungos e pragas biológicas no ar, na água ou em mordidas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/03_perigos_e_estado_do_mundo/68-100/Subtable/81-100",
-              "Floor": 81,
-              "Ceiling": 100,
-              "Result": "Clima extremo ou enxames mecânicos (inverno de cinzas, calor escaldante, patrulhas autônomas)"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 3
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/04_refugios",
-      "Name": "Refúgios",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/04_refugios/1-25",
-          "Floor": 1,
-          "Ceiling": 25,
-          "Result": "Diversos Bunkers Subterrâneos.",
-          "Description": "**Dezenas de bunkers subterrâneos (*Vaults*) foram escavados antes da queda, espalhados sob cidades, colinas e estradas — cada um com sua própria cultura, segredo ou tragédia.**\n\n*Ativo sugerido:* `Morador de Vault` *(Path)*.",
-          "Quest Starter": "Um bunker próximo abriu a porta pela primeira vez em gerações, mas seus moradores se recusam a explicar o que aconteceu no setor inferior.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/1-25/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Para todos: Abrigos públicos construídos para salvar o máximo de civis possível."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/1-25/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Para elites: Refúgios exclusivos reservados a políticos, magnatas e cientistas escolhidos."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/1-25/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Experimentos: Complexos que escondiam testes sociais, psicológicos ou biológicos cruéis. *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/1-25/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Mistos e desiguais: Alguns salvaram comunidades inteiras; outros eram prisões, cofres corporativos ou laboratórios."
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/04_refugios/26-50",
-          "Floor": 26,
-          "Ceiling": 50,
-          "Result": "Alguns Poucos Verdes.",
-          "Description": "**Há alguns poucos Verdes — vales protegidos, ilhas remotas ou bolsões intocados que não foram tão afetados pelo cataclismo e formam santuários cobiçados.**",
-          "Quest Starter": "Uma passagem secreta para um Verde lendário apareceu no mapa de um mercador moribundo.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/26-50/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Comunidades fechadas que vivem em paz, mas desconfiam de forasteiros"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/26-50/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Elites muradas que barram a entrada de sobreviventes do lado de fora"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/26-50/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Sistemas ou fenômenos antigos que afastam intrusos automaticamente"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/04_refugios/26-50/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Disputa aberta entre facções que querem tomar o último solo fértil"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/04_refugios/51-75",
-          "Floor": 51,
-          "Ceiling": 75,
-          "Result": "Sem Refúgios — O Mundo Agora Vive.",
-          "Description": "**Mesmo sem refúgios planejados, o mundo agora vive: a natureza se recuperou da melhor forma que pôde, engolindo arranha-céus em florestas densas, rios limpos e savanas selvagens sobre o concreto partido.**",
-          "Quest Starter": "Raízes colossais racharam o teto de um centro de pesquisas enterrado, expondo uma câmara selada há séculos."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/04_refugios/76-100",
-          "Floor": 76,
-          "Ceiling": 100,
-          "Result": "Sobrevivência no Improviso.",
-          "Description": "**Não existiu nenhum programa organizado de abrigos nem santuários naturais.** Os sobreviventes resistiram em porões, metrôs improvisados, telhados fortificados e vilarejos afastados por pura sorte e tenacidade.",
-          "Quest Starter": "Escavadores encontraram uma escotilha blindada enterrada sob uma fazenda — algo que oficialmente nunca deveria existir."
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 4
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/05_tecnologia",
-      "Name": "Tecnologia",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/05_tecnologia/1-25",
-          "Floor": 1,
-          "Ceiling": 25,
-          "Result": "Perdemos Demais — Era das Pedras Chipadas.",
-          "Description": "**A tecnologia da era anterior quase desapareceu do uso cotidiano.** A maioria luta com lanças, arcos, lâminas de sucata e ferramentas rústicas, tratando chips e peças antigas como relíquias ou amuletos.",
-          "Quest Starter": "Um caçador trouxe de uma ruína um artefato funcional da era anterior — e os anciãos debatem se devem destruí-lo ou guardá-lo em segredo.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/1-25/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Ordens tecnológicas fechadas que guardam o conhecimento como segredo sagrado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/1-25/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Sucateiros e oficinas independentes espalhados pelos enclaves *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/1-25/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Apenas elites, bunkers intactos ou corporações remanescentes"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/1-25/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ninguém de verdade — tudo é mantido por remendos, tentativa e erro"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/05_tecnologia/26-50",
-          "Floor": 26,
-          "Ceiling": 50,
-          "Result": "Elites Detêm as Tecnologias Mais Importantes.",
-          "Description": "**Equipamentos avançados da era anterior sobrevivem em cofres selados e nas mãos de elites, ordens técnicas e sucateiros habilidosos.** Mantê-los funcionando exige **Sucata** e manutenção constante.",
-          "Quest Starter": "Um carregamento intacto de componentes raros caiu de um transporte antigo — e três grupos correm para chegar primeiro.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/26-50/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Ordens tecnológicas fechadas que guardam o conhecimento como segredo sagrado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/26-50/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Sucateiros e oficinas independentes espalhados pelos enclaves *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/26-50/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Apenas elites, bunkers intactos ou corporações remanescentes"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/26-50/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ninguém de verdade — tudo é mantido por remendos, tentativa e erro"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/05_tecnologia/51-75",
-          "Floor": 51,
-          "Ceiling": 75,
-          "Result": "A Tecnologia Foi Reinventada.",
-          "Description": "**A humanidade aprendeu a improvisar e reconstruir com o que tem à mão.** Uma arma de pau, canos e pregos talvez não seja tão eficiente quanto uma fabricada no pré-cataclismo, mas ainda assim consegue atirar — e oficinas de sucata criam geradores eólicos, baterias caseiras e engenhocas engenhosas.",
-          "Quest Starter": "Uma engenheira local desenvolveu um transmissor de longo alcance feito de micro-ondas velhos — e recebeu uma resposta do outro lado do continente.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/51-75/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Ordens tecnológicas fechadas que guardam o conhecimento como segredo sagrado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/51-75/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Sucateiros e oficinas independentes espalhados pelos enclaves *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/51-75/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Apenas elites, bunkers intactos ou corporações remanescentes"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/51-75/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ninguém de verdade — tudo é mantido por remendos, tentativa e erro"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/05_tecnologia/76-100",
-          "Floor": 76,
-          "Ceiling": 100,
-          "Result": "Legado Industrial Abundante.",
-          "Description": "**Instalações autônomas ainda produzem ou o estoque pré-cataclismo foi tão vasto que equipamentos avançados circulam livremente até entre bandidos de estrada.**",
-          "Quest Starter": "Uma fábrica automatizada começou a despejar equipamentos de ponta gratuitos na estrada, todos com um rastreador oculto.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/76-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Ordens tecnológicas fechadas que guardam o conhecimento como segredo sagrado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/76-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Sucateiros e oficinas independentes espalhados pelos enclaves *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/76-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Apenas elites, bunkers intactos ou corporações remanescentes"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/05_tecnologia/76-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ninguém de verdade — tudo é mantido por remendos, tentativa e erro"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 5
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/06_governos",
-      "Name": "Governos",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/06_governos/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Anarquia e Lei do Mais Forte.",
-          "Description": "**Não existe autoridade central nem leis escritas.** Cada ponte, rua ou poço pertence a quem consegue defendê-lo à força.",
-          "Quest Starter": "Um senhor da guerra anunciou que vai cobrar \"imposto de passagem\" de todos os viajantes até o fim da semana."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/06_governos/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Variado — Conselhos, Tribos e Ligas Frágeis.",
-          "Description": "**Cada assentamento se organiza à sua maneira: alguns têm prefeitos, xerifes, conselhos ou chefes tribais, e alguns formam ligas de defesa mútua — mas fora dos muros, a lei quase não alcança.**",
-          "Quest Starter": "A conferência para unir quatro enclaves em uma liga de comércio foi interrompida pelo assassinato de um dos representantes."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/06_governos/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Uma Facção Dominante.",
-          "Description": "**Uma grande potência estruturada — república, império, coalizão ou teocracia — domina a região, cobra impostos, emite moeda própria, mantém tribunais e expande fronteiras pela burocracia e pela força.**",
-          "Quest Starter": "Fiscais da facção dominante chegaram ao seu enclave exigindo juramento de lealdade ou confisco das armas.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/06_governos/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "República ou Federação Burocrática com leis rígidas, fronteiras e eleições disputadas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/06_governos/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Cartel Mercantil que controla água, comida, energia e rotas de caravana"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/06_governos/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Autocracia Militar ou Império governado por generais e decretos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/06_governos/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Teocracia ou Tecnocracia que legitima o domínio absoluto pela fé ou pela ciência"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 6
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/07_religiao",
-      "Name": "Religião",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/07_religiao/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Mundo Secular e Pragmático.",
-          "Description": "**A religião organizada praticamente desapareceu após o cataclismo.** As pessoas confiam apenas no que podem tocar, reparar e negociar — vendo cultos e profetas com profundo ceticismo.",
-          "Quest Starter": "Um pregador itinerante está convencendo trabalhadores do purificador a abandonar os turnos em busca de uma \"cidade prometida\"."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/07_religiao/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Fé Antiga Sobreviveu.",
-          "Description": "**Tradições religiosas do mundo pré-cataclismo sobreviveram em mosteiros, capelas improvisadas e comunidades inteiras, oferecendo consolo, caridade — ou dogmas endurecidos pela queda.**",
-          "Quest Starter": "Uma antiga abadia transformada em hospital precisa de escolta para levar remédios a um vilarejo em território hostil."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/07_religiao/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Novos Deuses do Ermo.",
-          "Description": "**Das cinzas nasceram novas fés: cultos que veneram a radiação e o brilho atômico, IAs antigas como oráculos divinos, espíritos das máquinas ou a própria natureza renascida.**\n\n*Ativo sugerido:* `Devoto da Contaminação` *(Path)*.",
-          "Quest Starter": "Acólitos de um culto novo cercaram uma usina abandonada, declarando o reator vazando um \"altar sagrado\" que ninguém pode desligar."
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 7
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora",
-      "Name": "Fauna e Flora",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Natureza Selvagem Comum.",
-          "Description": "**A vida animal e vegetal seguiu seu curso natural, sem monstros nem mutações.** O perigo vem de predadores comuns e da vegetação que engoliu as estradas.",
-          "Quest Starter": "Uma matilha incomumente organizada está cercando acampamentos inteiros à noite."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Focos Isolados de Alteração.",
-          "Description": "**A maior parte da vida permanece reconhecível, mas perto de zonas contaminadas ou antigos laboratórios surgem criaturas deformadas, plantas agressivas e humanos infectados.**",
-          "Quest Starter": "Pescadores relataram criaturas gigantes bloqueando a represa que abastece o vale.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Insetos e crustáceos gigantes de carapaça dura *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Predadores mamíferos ou répteis alterados no topo da cadeia alimentar"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Flora carnívora, esporos e fungos móveis tomando as ruínas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Humanos alterados / Ghouls / Infectados em bandos selvagens ou clãs organizados"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Ecossistema Profundamente Alterado.",
-          "Description": "**A cadeia alimentar foi remodelada pelo Cataclismo: fauna gigante, predadores alterados, flora agressiva e humanos transformados fazem parte do cotidiano.**\n\n*Ativos sugeridos:* `Ghoul`, `Mutante Adaptado`, `Domador de Mutantes`.",
-          "Quest Starter": "Uma comunidade pacífica de sobreviventes alterados pede ajuda contra caçadores que querem incendiar sua estufa de fungos medicinais.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Insetos e crustáceos gigantes de carapaça dura *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Predadores mamíferos ou répteis alterados no topo da cadeia alimentar"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Flora carnívora, esporos e fungos móveis tomando as ruínas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/08_fauna_e_flora/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Humanos alterados / Ghouls / Infectados em bandos selvagens ou clãs organizados"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 8
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/09_civilizacoes",
-      "Name": "Civilizações",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/09_civilizacoes/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Sobreviventes Nômades.",
-          "Description": "**Nenhuma cidade dura muito tempo.** As pessoas vivem em comboios móveis, acampamentos temporários e abrigos improvisados.",
-          "Quest Starter": "Dois comboios rivais encontraram o mesmo vale fértil e estão prestes a guerrear por ele."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/09_civilizacoes/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Enclaves Fortificados e Rotas de Caravana.",
-          "Description": "**Pequenas cidades fortificadas formam ilhas de civilização conectadas por caravanas armadas e mensageiros corajosos.**\n\n*Ativos sugeridos:* `Líder de Assentamento`, `Comerciante`.",
-          "Quest Starter": "A caravana mensal atrasou cinco dias; o primeiro caminhão foi achado intacto no meio da estrada, sem nenhum corpo.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Estádios, pontes, viadutos e ferros-velhos fortificados com sucata *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Metrôs, túneis e subsolos protegidos do clima externo"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Em volta de purificadores, represas ou usinas ainda funcionais"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ao redor de Bunkers abertos ou Verdes"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/09_civilizacoes/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Reconstrução Urbana e Rotas Comerciais.",
-          "Description": "**Grandes cidades já possuem energia estável, imprensa, oficinas industriais e rotas patrulhadas, embora as fronteiras permaneçam hostis.**",
-          "Quest Starter": "Um apagão súbito derrubou as defesas perimetrais do maior distrito comercial da região.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Estádios, pontes, viadutos e ferros-velhos fortificados com sucata *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Metrôs, túneis e subsolos protegidos do clima externo"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Em volta de purificadores, represas ou usinas ainda funcionais"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/09_civilizacoes/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ao redor de Bunkers abertos ou Verdes"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 9
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural",
-      "Name": "Magia e Sobrenatural",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Sem Magia — Realismo Mundano.",
-          "Description": "**Não existe magia, telecinese nem forças sobrenaturais.** Tudo o que parece inexplicável tem origem material — ciência da era anterior, fenômenos ambientais ou ilusão humana.",
-          "Quest Starter": "Um \"profeta\" afirma curar ferimentos impossíveis com o toque das mãos — mas quem passa por ele desenvolve cicatrizes estranhas na nuca."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Alguns Poucos Indivíduos.",
-          "Description": "**Poucos indivíduos despertaram dons inexplicáveis (telepatia, telecinese, visões ou canalização de energia), vistos com fascínio ou medo pelo resto da população.**\n\n*Ativos sugeridos (com reskin livre):* `Cinético`, `Empata`, `Vidente`, `Pirocinético`.",
-          "Quest Starter": "Uma criança com dons inexplicáveis fugiu de uma escolta armada e se escondeu no seu acampamento.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Reis e Profetas: Venerados como líderes ou oráculos de enclaves."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Temidos e Caçados: Perseguidos por milícias e supersticiosos."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Escravizados e Explorados: Capturados por facções como armas vivas ou ferramentas."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ocultos em Ordens: Escondem seus dons e se reconhecem em segredo."
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Muitos Começaram a Usar Magia.",
-          "Description": "**O Cataclismo rasgou o véu da realidade ou despertou forças ocultas em larga escala. Magos, psíquicos, rituais e criaturas sobrenaturais (reskins de *Dragão*, *Kraken*, *Necromante*) disputam o mundo abertamente.**",
-          "Quest Starter": "Um círculo de conjuradores ergueu uma barreira arcana em volta da única fonte de água limpa da região.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Reis e Profetas: Venerados como líderes ou oráculos de enclaves."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Temidos e Caçados: Perseguidos por milícias e supersticiosos."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Escravizados e Explorados: Capturados por facções como armas vivas ou ferramentas."
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/10_magia_e_sobrenatural/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Ocultos em Ordens: Escondem seus dons e se reconhecem em segredo."
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 10
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/11_militar",
-      "Name": "Militar",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/11_militar/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Milícias Improvisadas.",
-          "Description": "**Não existem exércitos profissionais.** Cada comunidade se defende com moradores armados, guardas de caravana e caçadores locais.",
-          "Quest Starter": "Bandidos tomaram a torre de vigia da ponte e o vilarejo só tem seis voluntários e munição contada."
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/11_militar/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Ordens Armadas, Milícias e Mercenários.",
-          "Description": "**Algumas facções mantêm tropas treinadas — ordens militares, companhias mercenárias e redes clandestinas — disputando pontos estratégicos.**",
-          "Quest Starter": "Uma patrulha de elite montou bloqueio na rodovia confiscando qualquer equipamento valioso dos viajantes.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Equipamento superior da era anterior (armaduras pesadas, drones, armas avançadas) *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Números e guerrilha (milícias populares ou hordas disciplinadas)"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Comboios motorizados e mobilidade brutal nas estradas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Controle logístico (monopólio de munição, combustível ou fortificações)"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/11_militar/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Exércitos Organizados em Guerra Aberta.",
-          "Description": "**Frentes militares com blindados, artilharia e linhas de suprimento travam guerras abertas pelo domínio da região.**",
-          "Quest Starter": "Você precisa atravessar uma terra de ninguém ativa entre duas linhas de trincheira antes do bombardeio da madrugada.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Equipamento superior da era anterior (armaduras pesadas, drones, armas avançadas) *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Números e guerrilha (milícias populares ou hordas disciplinadas)"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Comboios motorizados e mobilidade brutal nas estradas"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/11_militar/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Controle logístico (monopólio de munição, combustível ou fortificações)"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 11
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/12_recursos",
-      "Name": "Recursos",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/12_recursos/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Escassez Extrema.",
-          "Description": "**Água potável, comida, munição e remédios são raríssimos; cada expedição é uma luta desesperada contra o desgaste.**",
-          "Quest Starter": "O último reservatório de água limpa do setor secou duas semanas antes do previsto.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/1-33/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Escambo direto de sucata, comida e favores"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/1-33/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Fichas, tampinhas (*Caps*) ou moedas lastreadas por mercadores de água *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/1-33/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Munição, baterias ou filtros utilizáveis no dia a dia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/1-33/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Moeda impressa ou crédito emitido por uma grande facção"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/12_recursos/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Purificadores e Economia de Sucata.",
-          "Description": "**A sobrevivência depende de purificadores antigos, cultivos adaptados e da coleta constante de Sucata nas ruínas para manter o mundo girando.**",
-          "Quest Starter": "O componente central do purificador queimou; existe uma peça compatível em um hospital inundado.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Escambo direto de sucata, comida e favores"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Fichas, tampinhas (*Caps*) ou moedas lastreadas por mercadores de água *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Munição, baterias ou filtros utilizáveis no dia a dia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Moeda impressa ou crédito emitido por uma grande facção"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/12_recursos/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Oásis, Produção e Comércio Estável.",
-          "Description": "**O básico é acessível na maioria dos enclaves; as grandes disputas giram em torno de tecnologia rara, combustível refinado e monopólios comerciais.**",
-          "Quest Starter": "Um cartel comercial comprou todas as reservas de remédios da região antes da estação difícil.",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Escambo direto de sucata, comida e favores"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Fichas, tampinhas (*Caps*) ou moedas lastreadas por mercadores de água *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Munição, baterias ou filtros utilizáveis no dia a dia"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/12_recursos/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Moeda impressa ou crédito emitido por uma grande facção"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 12
-      }
-    },
-    {
-      "$id": "Wasteforged/Setting_Truths/13_bizarrices",
-      "Name": "Bizarrices",
-      "Table": [
-        {
-          "$id": "Wasteforged/Setting_Truths/13_bizarrices/1-33",
-          "Floor": 1,
-          "Ceiling": 33,
-          "Result": "Realismo Cru.",
-          "Description": "**O mundo é duro, sombrio e verossímil — sem experimentos absurdos, coincidências surreais nem humor ácido.**\n\n*Impacto mecânico:* **Omita o Dado de Bizarrices** nas rolagens de oráculo e **Estruturas**.",
-          "Quest Starter": ""
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/13_bizarrices/34-67",
-          "Floor": 34,
-          "Ceiling": 67,
-          "Result": "Sinais Estranhos e Encontros Insólitos.",
-          "Description": "**O cenário é crível na maior parte do tempo, mas guarda bolsões de humor sombrio, projetos excêntricos da era anterior, cultos estranhos e anomalias pontuais.**\n\n*Impacto mecânico:* Role o **Dado de Bizarrices (`1d10`)** nos oráculos e **Estruturas** apropriados; ativa ao cair **`10`**.",
-          "Quest Starter": "",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/34-67/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Humor ácido e propaganda da era anterior fora de contexto *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/34-67/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Experimentos científicos absurdos que continuaram rodando sozinhos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/34-67/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Cultos excêntricos e sociedades temáticas nascidas de má interpretação do passado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/34-67/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Anomalias físicas e temporais que desafiam as leis naturais"
-            }
-          ]
-        },
-        {
-          "$id": "Wasteforged/Setting_Truths/13_bizarrices/68-100",
-          "Floor": 68,
-          "Ceiling": 100,
-          "Result": "Mundo Surreal e Anômalo.",
-          "Description": "**A lógica do mundo foi fraturada: fenômenos impossíveis, cultos absurdos, coincidências estranhas e encontros surreais fazem parte de toda jornada.**\n\n*Impacto mecânico:* Ative o **Dado de Bizarrices** em **`9–10`** (ou **`8–10`** em Zonas Anômalas), inclusive em oráculos abstratos e *Consultar o Oráculo*.",
-          "Quest Starter": "",
-          "Subtable": [
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/68-100/Subtable/1-25",
-              "Floor": 1,
-              "Ceiling": 25,
-              "Result": "Humor ácido e propaganda da era anterior fora de contexto *(Clássico)*"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/68-100/Subtable/26-50",
-              "Floor": 26,
-              "Ceiling": 50,
-              "Result": "Experimentos científicos absurdos que continuaram rodando sozinhos"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/68-100/Subtable/51-75",
-              "Floor": 51,
-              "Ceiling": 75,
-              "Result": "Cultos excêntricos e sociedades temáticas nascidas de má interpretação do passado"
-            },
-            {
-              "$id": "Wasteforged/Setting_Truths/13_bizarrices/68-100/Subtable/76-100",
-              "Floor": 76,
-              "Ceiling": 100,
-              "Result": "Anomalias físicas e temporais que desafiam as leis naturais"
-            }
-          ]
-        }
-      ],
-      "Character": "",
-      "Suggestions": {},
-      "Display": {},
-      "Source": {
-        "Title": "Wasteforged",
-        "Page": 13
-      }
-    }
-  ],
   "moveCategories": [
     {
       "$id": "Starforged/Moves/Session",
@@ -1313,7 +98,7 @@
           "Name": "Enfrentar o Perigo",
           "Category": "Starforged/Moves/Adventure",
           "Optional": false,
-          "Text": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +agilidade\n- Com determinação, comando ou sociabilidade: Role +carisma\n- Com força, resistência ou agressividade: Role +corpo\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +mente\n\nEm um **sucesso forte**, você é bem-sucedido. Receba +1 de ímpeto.\nEm um **sucesso fraco**, você consegue, mas não sem um custo. Faça um movimento de sofrimento (-1).\nEm uma **falha**, você falha, ou um sucesso momentâneo é arruinado por uma reviravolta terrível. **Pagar o Preço**.",
+          "Text": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +gume\n- Com determinação, comando ou sociabilidade: Role +coração\n- Com força, resistência ou agressividade: Role +ferro\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +centelha\n\nEm um **sucesso forte**, você é bem-sucedido. Receba +1 de ímpeto.\nEm um **sucesso fraco**, você consegue, mas não sem um custo. Faça um movimento de sofrimento (-1).\nEm uma **falha**, você falha, ou um sucesso momentâneo é arruinado por uma reviravolta terrível. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Enfrentar o Perigo"
@@ -1328,7 +113,7 @@
           "Name": "Garantir uma Vantagem",
           "Category": "Starforged/Moves/Adventure",
           "Optional": false,
-          "Text": "**Quando você avaliar uma situação, fizer preparativos ou tentar obter vantagem**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +agilidade\n- Com determinação, comando ou sociabilidade: Role +carisma\n- Com força, resistência ou agressividade: Role +corpo\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +mente\n\nEm um **sucesso**, você consegue. Em um **sucesso forte**, receba ambos. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, você falha ou suas suposições o traem. **Pagar o Preço**.",
+          "Text": "**Quando você avaliar uma situação, fizer preparativos ou tentar obter vantagem**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +gume\n- Com determinação, comando ou sociabilidade: Role +coração\n- Com força, resistência ou agressividade: Role +ferro\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +centelha\n\nEm um **sucesso**, você consegue. Em um **sucesso forte**, receba ambos. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, você falha ou suas suposições o traem. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Garantir uma Vantagem"
@@ -1343,7 +128,7 @@
           "Name": "Coletar Informações",
           "Category": "Starforged/Moves/Adventure",
           "Optional": false,
-          "Text": "**Quando você procurar pistas, conduzir uma investigação, analisar evidências ou fazer pesquisas**, role +mente.\n\nEm um **sucesso forte**, você descobre algo útil e específico. O caminho a seguir ou a ação necessária para progredir fica claro. Imagine o que você descobre. Então, receba +2 de ímpeto.\nEm um **sucesso fraco**, a informação traz uma nova perspectiva, mas também complica sua missão. Imagine o que você descobre. Então, receba +1 de ímpeto.\nEm uma **falha**, sua investigação revela uma ameaça terrível ou uma verdade indesejada que prejudica sua missão. **Pagar o Preço**.",
+          "Text": "**Quando você procurar pistas, conduzir uma investigação, analisar evidências ou fazer pesquisas**, role +centelha.\n\nEm um **sucesso forte**, você descobre algo útil e específico. O caminho a seguir ou a ação necessária para progredir fica claro. Imagine o que você descobre. Então, receba +2 de ímpeto.\nEm um **sucesso fraco**, a informação traz uma nova perspectiva, mas também complica sua missão. Imagine o que você descobre. Então, receba +1 de ímpeto.\nEm uma **falha**, sua investigação revela uma ameaça terrível ou uma verdade indesejada que prejudica sua missão. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Coletar Informações"
@@ -1361,7 +146,7 @@
           "Name": "Compelir",
           "Category": "Starforged/Moves/Adventure",
           "Optional": false,
-          "Text": "**Quando você tentar persuadir alguém ou lhe fizer uma oferta**, imagine sua abordagem. Se você…\n- Encantar, apaziguar, encorajar ou negociar: Role +carisma\n- Ameaçar ou incitar: Role +corpo\n- Mentir ou trapacear: Role +sombra\n\nEm um **sucesso forte**, a pessoa faz o que você quer ou concorda com suas condições. Receba +1 de ímpeto.\nEm um **sucesso fraco**, como acima, mas o acordo vem com uma exigência ou complicação. Imagine a contraproposta dela.\nEm uma **falha**, ela recusa ou faz uma exigência que custa muito caro. **Pagar o Preço**.",
+          "Text": "**Quando você tentar persuadir alguém ou lhe fizer uma oferta**, imagine sua abordagem. Se você…\n- Encantar, apaziguar, encorajar ou negociar: Role +coração\n- Ameaçar ou incitar: Role +ferro\n- Mentir ou trapacear: Role +sombra\n\nEm um **sucesso forte**, a pessoa faz o que você quer ou concorda com suas condições. Receba +1 de ímpeto.\nEm um **sucesso fraco**, como acima, mas o acordo vem com uma exigência ou complicação. Imagine a contraproposta dela.\nEm uma **falha**, ela recusa ou faz uma exigência que custa muito caro. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Compelir"
@@ -1417,7 +202,7 @@
           "Name": "Assumir um Propósito",
           "Category": "Starforged/Moves/Quest",
           "Optional": false,
-          "Text": "**Quando você assumir o compromisso de cumprir uma missão**, escreva seu propósito e dê um ranque a ele. Então, role +carisma. Se você assumir esse propósito a uma conexão, some +1; se compartilharem um vínculo, some +2.\n\nEm um **sucesso forte**, você fica encorajado e fica claro o que deve fazer em seguida. Receba +2 de ímpeto.\nEm um **sucesso fraco**, você está determinado, mas inicia a missão com mais perguntas do que respostas. Receba +1 de ímpeto e imagine o que faz para encontrar um caminho adiante.\nEm uma **falha**, você deve superar um obstáculo significativo antes de começar sua missão. Imagine o que está no seu caminho.",
+          "Text": "**Quando você assumir o compromisso de cumprir uma missão**, escreva seu propósito e dê um ranque a ele. Então, role +coração. Se você assumir esse propósito a uma conexão, some +1; se compartilharem um vínculo, some +2.\n\nEm um **sucesso forte**, você fica encorajado e fica claro o que deve fazer em seguida. Receba +2 de ímpeto.\nEm um **sucesso fraco**, você está determinado, mas inicia a missão com mais perguntas do que respostas. Receba +1 de ímpeto e imagine o que faz para encontrar um caminho adiante.\nEm uma **falha**, você deve superar um obstáculo significativo antes de começar sua missão. Imagine o que está no seu caminho.",
           "Trigger": {},
           "Display": {
             "Title": "Assumir um Propósito"
@@ -1488,7 +273,7 @@
           "Name": "Fazer uma Conexão",
           "Category": "Starforged/Moves/Connection",
           "Optional": false,
-          "Text": "**Quando você buscar um novo relacionamento ou der foco a um relacionamento existente (que não seja um aliado ou companheiro)**, role +carisma.\n\nEm um **sucesso forte**, você cria uma conexão. Dê a ela um papel e um ranque. Sempre que sua conexão ajudar você em um movimento estreitamente associado ao papel dela, some +1 e receba +1 de ímpeto em um sucesso.\nEm um **sucesso fraco**, como acima, mas essa conexão vem com uma complicação ou custo. Imagine o que ela revela ou exige.\nEm uma **falha**, você não faz a conexão e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você buscar um novo relacionamento ou der foco a um relacionamento existente (que não seja um aliado ou companheiro)**, role +coração.\n\nEm um **sucesso forte**, você cria uma conexão. Dê a ela um papel e um ranque. Sempre que sua conexão ajudar você em um movimento estreitamente associado ao papel dela, some +1 e receba +1 de ímpeto em um sucesso.\nEm um **sucesso fraco**, como acima, mas essa conexão vem com uma complicação ou custo. Imagine o que ela revela ou exige.\nEm uma **falha**, você não faz a conexão e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Fazer uma Conexão"
@@ -1518,7 +303,7 @@
           "Name": "Testar Seu Relacionamento",
           "Category": "Starforged/Moves/Connection",
           "Optional": false,
-          "Text": "**Quando seu relacionamento com uma conexão for testado por conflito, traição ou circunstância**, role +carisma. Se vocês compartilharem um vínculo, some +1.\n\nEm um **sucesso forte**, use **Desenvolver Relação**.\nEm um **sucesso fraco**, use **Desenvolver Relação**, mas também imagine uma exigência ou complicação como consequência desse teste.\nEm uma **falha**, ou se você não tiver interesse em manter esse relacionamento, escolha uma opção:\n- **Perder a conexão:** Imagine como isso afeta você e **Pagar o Preço**.\n- **Provar sua lealdade:** Imagine o que você oferece ou o que ela exige, e use **Assumir um Propósito** (formidável ou maior) para cumpri-lo. Até concluir a missão, não receba nenhum benefício dessa conexão. Se você recusar ou falhar, a conexão é desfeita permanentemente.",
+          "Text": "**Quando seu relacionamento com uma conexão for testado por conflito, traição ou circunstância**, role +coração. Se vocês compartilharem um vínculo, some +1.\n\nEm um **sucesso forte**, use **Desenvolver Relação**.\nEm um **sucesso fraco**, use **Desenvolver Relação**, mas também imagine uma exigência ou complicação como consequência desse teste.\nEm uma **falha**, ou se você não tiver interesse em manter esse relacionamento, escolha uma opção:\n- **Perder a conexão:** Imagine como isso afeta você e **Pagar o Preço**.\n- **Provar sua lealdade:** Imagine o que você oferece ou o que ela exige, e use **Assumir um Propósito** (formidável ou maior) para cumpri-lo. Até concluir a missão, não receba nenhum benefício dessa conexão. Se você recusar ou falhar, a conexão é desfeita permanentemente.",
           "Trigger": {},
           "Display": {
             "Title": "Testar Seu Relacionamento"
@@ -1559,7 +344,7 @@
           "Name": "Empreender uma Expedição",
           "Category": "Starforged/Moves/Exploration",
           "Optional": false,
-          "Text": "**Quando você desbravar uma rota pelo ermo perigoso, viajar por terreno hostil ou explorar um local misterioso**, dê um nome e um ranque à expedição.\n\nEntão, para cada segmento da expedição, imagine sua abordagem. Se você…\n- Avançar em velocidade: Role +agilidade\n- Manter-se fora do radar: Role +sombra\n- Permanecer vigilante: Role +mente\n\nEm um **sucesso forte**, você chega a um ponto de rota. Imagine o local e marque progresso conforme o ranque da expedição.\nEm um **sucesso fraco**, como acima, mas esse progresso tem um custo. Escolha uma opção:\n- Sofrer custos no trajeto: Faça um movimento de sofrimento (-2), ou dois movimentos de sofrimento (-1).\n- Enfrentar um perigo no ponto de rota: Imagine o que você encontra.\n\nEm uma **falha**, você é interceptado por uma crise ou chega a um ponto de rota para enfrentar uma adversidade ou ameaça imediata. Não marque progresso e use **Pagar o Preço**.",
+          "Text": "**Quando você desbravar uma rota pelo ermo perigoso, viajar por terreno hostil ou explorar um local misterioso**, dê um nome e um ranque à expedição.\n\nEntão, para cada segmento da expedição, imagine sua abordagem. Se você…\n- Avançar em velocidade: Role +gume\n- Manter-se fora do radar: Role +sombra\n- Permanecer vigilante: Role +centelha\n\nEm um **sucesso forte**, você chega a um ponto de rota. Imagine o local e marque progresso conforme o ranque da expedição.\nEm um **sucesso fraco**, como acima, mas esse progresso tem um custo. Escolha uma opção:\n- Sofrer custos no trajeto: Faça um movimento de sofrimento (-2), ou dois movimentos de sofrimento (-1).\n- Enfrentar um perigo no ponto de rota: Imagine o que você encontra.\n\nEm uma **falha**, você é interceptado por uma crise ou chega a um ponto de rota para enfrentar uma adversidade ou ameaça imediata. Não marque progresso e use **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Empreender uma Expedição"
@@ -1574,7 +359,7 @@
           "Name": "Explorar um Ponto de Rota",
           "Category": "Starforged/Moves/Exploration",
           "Optional": false,
-          "Text": "**Quando você se desviar de uma expedição para examinar um local notável**, role +mente.\n\nEm um **sucesso forte**, escolha uma opção. Em um **sucesso forte com resultado duplo**, você pode, em vez disso, **Fazer uma Descoberta**.\n- **Encontrar uma oportunidade:** Imagine uma revelação, situação, recurso ou encontro favorável. Então, receba +2 de ímpeto.\n- **Ganhar progresso:** Marque progresso na sua expedição, conforme o ranque dela.\n\nEm um **sucesso fraco**, você descobre algo interessante, mas está ligado a um perigo ou revela um aspecto sinistro desse lugar. Imagine o que você encontra. Então, receba +1 de ímpeto.\nEm uma **falha**, você encontra uma adversidade ou ameaça imediata e deve **Pagar o Preço**. Em uma **falha com resultado duplo**, você pode, em vez disso, **Enfrentar o Caos**.",
+          "Text": "**Quando você se desviar de uma expedição para examinar um local notável**, role +centelha.\n\nEm um **sucesso forte**, escolha uma opção. Em um **sucesso forte com resultado duplo**, você pode, em vez disso, **Fazer uma Descoberta**.\n- **Encontrar uma oportunidade:** Imagine uma revelação, situação, recurso ou encontro favorável. Então, receba +2 de ímpeto.\n- **Ganhar progresso:** Marque progresso na sua expedição, conforme o ranque dela.\n\nEm um **sucesso fraco**, você descobre algo interessante, mas está ligado a um perigo ou revela um aspecto sinistro desse lugar. Imagine o que você encontra. Então, receba +1 de ímpeto.\nEm uma **falha**, você encontra uma adversidade ou ameaça imediata e deve **Pagar o Preço**. Em uma **falha com resultado duplo**, você pode, em vez disso, **Enfrentar o Caos**.",
           "Trigger": {},
           "Display": {
             "Title": "Explorar um Ponto de Rota"
@@ -1666,7 +451,7 @@
           "Name": "Entrar em Combate",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você iniciar um combate ou for forçado a lutar**, imagine seu objetivo e dê a ele um ranque. Se o combate incluir desafios ou fases distintas, defina um objetivo com um ranque para cada um.\n\nEntão, role para ver se você está **no controle**. Se você estiver…\n- Em movimento ou manobrando: Role +agilidade\n- No comando ou encarando seu inimigo frente a frente: Role +carisma\n- No meio da ação, em curta distância: Role +corpo\n- Preparando-se para agir contra um inimigo desavisado: Role +sombra\n- Preso em uma armadilha ou avaliando a situação: Role +mente\n\nEm um **sucesso forte**, receba ambos. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Você está **no controle**\n\nEm uma **falha**, a luta começa com você **em apuros**.",
+          "Text": "**Quando você iniciar um combate ou for forçado a lutar**, imagine seu objetivo e dê a ele um ranque. Se o combate incluir desafios ou fases distintas, defina um objetivo com um ranque para cada um.\n\nEntão, role para ver se você está **no controle**. Se você estiver…\n- Em movimento ou manobrando: Role +gume\n- No comando ou encarando seu inimigo frente a frente: Role +coração\n- No meio da ação, em curta distância: Role +ferro\n- Preparando-se para agir contra um inimigo desavisado: Role +sombra\n- Preso em uma armadilha ou avaliando a situação: Role +centelha\n\nEm um **sucesso forte**, receba ambos. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Você está **no controle**\n\nEm uma **falha**, a luta começa com você **em apuros**.",
           "Trigger": {},
           "Display": {
             "Title": "Entrar em Combate"
@@ -1681,7 +466,7 @@
           "Name": "Ganhar Terreno",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você estiver no controle e agir em uma luta para reforçar sua posição ou avançar em direção a um objetivo**, imagine sua abordagem e role. Se você estiver…\n- Perseguindo, fugindo ou manobrando: Role +agilidade\n- Investindo com ousadia, socorrendo outros, negociando ou comandando: Role +carisma\n- Ganhando vantagem pela força, rompendo resistências ou fazendo uma ameaça: Role +corpo\n- Escondendo-se, preparando uma emboscada ou despistando: Role +sombra\n- Coordenando um plano, estudando a situação ou obtendo vantagem com esperteza: Role +mente\n\nEm um **sucesso**, você permanece **no controle**. Em um **sucesso forte**, escolha dois. Em um **sucesso fraco**, escolha um:\n- Marque progresso\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, seu inimigo toma a dianteira, a luta se desloca para outro local ou você encontra um novo perigo. Você fica **em apuros** e deve **Pagar o Preço**.",
+          "Text": "**Quando você estiver no controle e agir em uma luta para reforçar sua posição ou avançar em direção a um objetivo**, imagine sua abordagem e role. Se você estiver…\n- Perseguindo, fugindo ou manobrando: Role +gume\n- Investindo com ousadia, socorrendo outros, negociando ou comandando: Role +coração\n- Ganhando vantagem pela força, rompendo resistências ou fazendo uma ameaça: Role +ferro\n- Escondendo-se, preparando uma emboscada ou despistando: Role +sombra\n- Coordenando um plano, estudando a situação ou obtendo vantagem com esperteza: Role +centelha\n\nEm um **sucesso**, você permanece **no controle**. Em um **sucesso forte**, escolha dois. Em um **sucesso fraco**, escolha um:\n- Marque progresso\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, seu inimigo toma a dianteira, a luta se desloca para outro local ou você encontra um novo perigo. Você fica **em apuros** e deve **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Ganhar Terreno"
@@ -1696,7 +481,7 @@
           "Name": "Reagir sob Fogo",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você estiver em apuros e agir em uma luta para evitar o perigo ou superar um obstáculo**, imagine sua abordagem e role. Se você estiver…\n- Perseguindo, fugindo, esquivando, voltando à posição ou buscando cobertura: Role +agilidade\n- Mantendo-se firme contra o medo ou a tentação: Role +carisma\n- Bloqueando ou desviando à força, ou absorvendo o impacto: Role +corpo\n- Passando a se esconder ou criando uma distração: Role +sombra\n- Mudando o plano, achando uma saída ou contornando um obstáculo com astúcia: Role +mente\n\nEm um **sucesso forte**, você consegue e passa a estar **no controle**. Receba +1 de ímpeto.\nEm um **sucesso fraco**, você evita o pior do perigo ou supera o obstáculo, mas não sem um custo. Faça um movimento de sofrimento (-1). Você continua **em apuros**.\nEm uma **falha**, a situação piora. Você continua **em apuros** e deve **Pagar o Preço**.",
+          "Text": "**Quando você estiver em apuros e agir em uma luta para evitar o perigo ou superar um obstáculo**, imagine sua abordagem e role. Se você estiver…\n- Perseguindo, fugindo, esquivando, voltando à posição ou buscando cobertura: Role +gume\n- Mantendo-se firme contra o medo ou a tentação: Role +coração\n- Bloqueando ou desviando à força, ou absorvendo o impacto: Role +ferro\n- Passando a se esconder ou criando uma distração: Role +sombra\n- Mudando o plano, achando uma saída ou contornando um obstáculo com astúcia: Role +centelha\n\nEm um **sucesso forte**, você consegue e passa a estar **no controle**. Receba +1 de ímpeto.\nEm um **sucesso fraco**, você evita o pior do perigo ou supera o obstáculo, mas não sem um custo. Faça um movimento de sofrimento (-1). Você continua **em apuros**.\nEm uma **falha**, a situação piora. Você continua **em apuros** e deve **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Reagir sob Fogo"
@@ -1711,7 +496,7 @@
           "Name": "Atacar",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você estiver no controle e atacar um inimigo de perto**, role +corpo; **quando atacar à distância**, role +agilidade.\n\nEm um **sucesso forte**, marque progresso duas vezes. Você domina seu inimigo e permanece **no controle**.\nEm um **sucesso fraco**, marque progresso duas vezes, mas se expõe ao perigo. Você fica **em apuros**.\nEm uma **falha**, a luta se vira contra você. Você fica **em apuros** e deve **Pagar o Preço**.",
+          "Text": "**Quando você estiver no controle e atacar um inimigo de perto**, role +ferro; **quando atacar à distância**, role +gume.\n\nEm um **sucesso forte**, marque progresso duas vezes. Você domina seu inimigo e permanece **no controle**.\nEm um **sucesso fraco**, marque progresso duas vezes, mas se expõe ao perigo. Você fica **em apuros**.\nEm uma **falha**, a luta se vira contra você. Você fica **em apuros** e deve **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Atacar"
@@ -1726,7 +511,7 @@
           "Name": "Confrontar",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você estiver em apuros e revidar contra um inimigo de perto**, role +corpo; **quando trocar tiros à distância**, role +agilidade.\n\nEm um **sucesso forte**, marque progresso duas vezes. Você sobrepuja seu inimigo e passa a estar **no controle**.\nEm um **sucesso fraco**, marque progresso, mas recebe um contra-ataque ou revés. Você continua **em apuros** e deve **Pagar o Preço**.\nEm uma **falha**, seu inimigo domina essa troca. Você continua **em apuros** e deve **Pagar o Preço**.",
+          "Text": "**Quando você estiver em apuros e revidar contra um inimigo de perto**, role +ferro; **quando trocar tiros à distância**, role +gume.\n\nEm um **sucesso forte**, marque progresso duas vezes. Você sobrepuja seu inimigo e passa a estar **no controle**.\nEm um **sucesso fraco**, marque progresso, mas recebe um contra-ataque ou revés. Você continua **em apuros** e deve **Pagar o Preço**.\nEm uma **falha**, seu inimigo domina essa troca. Você continua **em apuros** e deve **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Confrontar"
@@ -1774,7 +559,7 @@
           "Name": "Batalhar",
           "Category": "Starforged/Moves/Combat",
           "Optional": false,
-          "Text": "**Quando você travar uma batalha e tudo acontecer em um borrão**, imagine seu objetivo e role. Se você principalmente…\n- Lutar à distância, ou usando sua velocidade e o ambiente a seu favor: Role +agilidade\n- Lutar confiando na sua coragem, liderança ou companheiros: Role +carisma\n- Lutar de perto para sobrepujar seu inimigo: Role +corpo\n- Lutar usando trapaças para confundir seu inimigo: Role +sombra\n- Lutar usando táticas cuidadosas para superar a inteligência do inimigo: Role +mente\n\nEm um **sucesso forte**, você alcança seu objetivo incondicionalmente. Você e quaisquer aliados que participaram da batalha podem receber +2 de ímpeto.\nEm um **sucesso fraco**, você alcança seu objetivo, mas não sem custo. **Pagar o Preço**.\nEm uma **falha**, você é derrotado ou o objetivo é perdido. **Pagar o Preço**.",
+          "Text": "**Quando você travar uma batalha e tudo acontecer em um borrão**, imagine seu objetivo e role. Se você principalmente…\n- Lutar à distância, ou usando sua velocidade e o ambiente a seu favor: Role +gume\n- Lutar confiando na sua coragem, liderança ou companheiros: Role +coração\n- Lutar de perto para sobrepujar seu inimigo: Role +ferro\n- Lutar usando trapaças para confundir seu inimigo: Role +sombra\n- Lutar usando táticas cuidadosas para superar a inteligência do inimigo: Role +centelha\n\nEm um **sucesso forte**, você alcança seu objetivo incondicionalmente. Você e quaisquer aliados que participaram da batalha podem receber +2 de ímpeto.\nEm um **sucesso fraco**, você alcança seu objetivo, mas não sem custo. **Pagar o Preço**.\nEm uma **falha**, você é derrotado ou o objetivo é perdido. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Batalhar"
@@ -1815,7 +600,7 @@
           "Name": "Suportar Ferimentos",
           "Category": "Starforged/Moves/Suffer",
           "Optional": false,
-          "Text": "**Quando você enfrentar ferimento físico, fadiga ou doença**, sofra -1 de saúde para dano menor, -2 para dano sério ou -3 para dano grave. Se sua saúde estiver em 0, use **Perder Ímpeto** igual a qualquer dano restante.\n\nEntão, se sua saúde estiver em 0 ou você escolher resistir ao ferimento, role +saúde ou +corpo, o que for maior.\n\nEm um **sucesso forte**, escolha uma opção:\n- **Sacudir a poeira:** Se você não estiver ferido, receba +1 de saúde\n- **Abraçar a dor:** Receba +1 de ímpeto\n\nEm um **sucesso fraco**, se você não estiver ferido, pode usar **Perder Ímpeto** (-1) em troca de +1 de saúde. Caso contrário, siga em frente.\nEm uma **falha**, é pior do que você pensava. Sofra -1 de saúde adicional ou use **Perder Ímpeto** (-2). Se sua saúde estiver em 0, você também deve marcar **ferido** ou **ferido permanentemente**, ou rolar na tabela abaixo.\n\n| d100 | Efeito de Ferimento Grave |\n| :--- | :--- |\n| 1–10 | Você sofre um ferimento mortal. **Encarar a Morte**. |\n| 11–20 | Você está morrendo. Dentro de uma ou duas horas, você precisa **Curar** e elevar sua saúde acima de 0, ou **Encarar a Morte**. |\n| 21–35 | Você fica inconsciente e fora de ação. Se for deixado em paz, recupera os sentidos em uma ou duas horas. Se ficar vulnerável a dano contínuo, **Encarar a Morte**. |\n| 36–50 | Você está cambaleando. Se se envolver em qualquer atividade vigorosa antes de recuperar o fôlego, role nesta tabela novamente (antes de resolver o outro movimento). |\n| 51–100 | Você ainda está de pé. |",
+          "Text": "**Quando você enfrentar ferimento físico, fadiga ou doença**, sofra -1 de saúde para dano menor, -2 para dano sério ou -3 para dano grave. Se sua saúde estiver em 0, use **Perder Ímpeto** igual a qualquer dano restante.\n\nEntão, se sua saúde estiver em 0 ou você escolher resistir ao ferimento, role +saúde ou +ferro, o que for maior.\n\nEm um **sucesso forte**, escolha uma opção:\n- **Sacudir a poeira:** Se você não estiver ferido, receba +1 de saúde\n- **Abraçar a dor:** Receba +1 de ímpeto\n\nEm um **sucesso fraco**, se você não estiver ferido, pode usar **Perder Ímpeto** (-1) em troca de +1 de saúde. Caso contrário, siga em frente.\nEm uma **falha**, é pior do que você pensava. Sofra -1 de saúde adicional ou use **Perder Ímpeto** (-2). Se sua saúde estiver em 0, você também deve marcar **ferido** ou **ferido permanentemente**, ou rolar na tabela abaixo.\n\n| d100 | Efeito de Ferimento Grave |\n| :--- | :--- |\n| 1–10 | Você sofre um ferimento mortal. **Encarar a Morte**. |\n| 11–20 | Você está morrendo. Dentro de uma ou duas horas, você precisa **Curar** e elevar sua saúde acima de 0, ou **Encarar a Morte**. |\n| 21–35 | Você fica inconsciente e fora de ação. Se for deixado em paz, recupera os sentidos em uma ou duas horas. Se ficar vulnerável a dano contínuo, **Encarar a Morte**. |\n| 36–50 | Você está cambaleando. Se se envolver em qualquer atividade vigorosa antes de recuperar o fôlego, role nesta tabela novamente (antes de resolver o outro movimento). |\n| 51–100 | Você ainda está de pé. |",
           "Trigger": {},
           "Display": {
             "Title": "Suportar Ferimentos"
@@ -1833,7 +618,7 @@
           "Name": "Suportar Contaminação",
           "Category": "Starforged/Moves/Suffer",
           "Optional": false,
-          "Text": "**Quando você sofrer exposição à contaminação** *(radiação, vírus mutante, esporos tóxicos ou patógeno)*, avance sua **Trilha de Contaminação** (10 caixas / 40 marcas) conforme a gravidade da fonte na ordem crescente — espelho exato da escala de Propósitos (*Problemático: 1 marca; Perigoso: 2 marcas; Formidável: 1 caixa; Extremo: 2 caixas; Épico: 3 caixas*). Estar protegido (*Power Armor, Traje Anti-Contaminação ou Rad-X*) reduz a fonte em **2 ranques para baixo** (*Perigoso* e *Problemático* são filtrados para `0`; múltiplas proteções reduzem no máximo 3 ranques, nunca zerando uma fonte Épica).\n\n- Sempre que a **10ª caixa** fechar (`40 marcas`), marque **1 Bloqueio (`X`)** na ponta direita da sua trilha de **Saúde** (reduzindo sua Saúde Máxima efetiva em `1`) e **zere a Trilha de Contaminação** (carregando marcas excedentes para o próximo ciclo).\n- Se sua Saúde Máxima já estiver em **`0`** (`5 Bloqueios`) ao fechar um novo ciclo, você entra em **Colapso Celular** — role **+corpo** ou **+carisma**:\n  - Em um **sucesso forte**, você resiste ao pior da contaminação e se mantém de pé com Saúde Máxima temporária de `1` até o fim da cena. Receba `+1` de ímpeto.\n  - Em um **sucesso fraco**, você sobrevive, mas marca o impacto **Permanentemente Ferido** (se quiser, sorteie uma sequela física/mutação narrativa em `04-oraculos/ashes-inspired/mutacoes-e-anomalias.md`).\n  - Em uma **falha**, seu corpo cede à contaminação; use **Encarar a Morte**. *(Se a ficção e as Verdades permitirem a transformação em **Ghoul**, o jogador pode optar por sobreviver adquirindo o ativo **Ghoul** — pagando 3 XP assim que possível ou substituindo um Caminho de origem — e reduzindo seus Bloqueios para `2X`.)*\n- **Personagem que já é *Ghoul* (Surto Feral):** Se um personagem com o ativo **Ghoul** atingir `5 Bloqueios` e fechar um novo ciclo, ele entra em **Surto Feral** em vez de Colapso Celular — role **+carisma** (em vez de `+corpo`); em uma falha, use **Encarar a Desolação**.",
+          "Text": "**Quando você sofrer exposição à contaminação** *(radiação, vírus mutante, esporos tóxicos ou patógeno)*, avance sua **Trilha de Contaminação** (10 caixas / 40 marcas) conforme a gravidade da fonte na ordem crescente — espelho exato da escala de Propósitos (*Problemático: 1 marca; Perigoso: 2 marcas; Formidável: 1 caixa; Extremo: 2 caixas; Épico: 3 caixas*). Estar protegido (*Power Armor, Traje Anti-Contaminação ou Rad-X*) reduz a fonte em **2 ranques para baixo** (*Perigoso* e *Problemático* são filtrados para `0`; múltiplas proteções reduzem no máximo 3 ranques, nunca zerando uma fonte Épica).\n\n- Sempre que a **10ª caixa** fechar (`40 marcas`), marque **1 Bloqueio (`X`)** na ponta direita da sua trilha de **Saúde** (reduzindo sua Saúde Máxima efetiva em `1`) e **zere a Trilha de Contaminação** (carregando marcas excedentes para o próximo ciclo).\n- Se sua Saúde Máxima já estiver em **`0`** (`5 Bloqueios`) ao fechar um novo ciclo, você entra em **Colapso Celular** — role **+ferro** ou **+coração**:\n  - Em um **sucesso forte**, você resiste ao pior da contaminação e se mantém de pé com Saúde Máxima temporária de `1` até o fim da cena. Receba `+1` de ímpeto.\n  - Em um **sucesso fraco**, você sobrevive, mas marca o impacto **Permanentemente Ferido** (se quiser, sorteie uma sequela física/mutação narrativa em `04-oraculos/ashes-inspired/mutacoes-e-anomalias.md`).\n  - Em uma **falha**, seu corpo cede à contaminação; use **Encarar a Morte**. *(Se a ficção e as Verdades permitirem a transformação em **Ghoul**, o jogador pode optar por sobreviver adquirindo o ativo **Ghoul** — pagando 3 XP assim que possível ou substituindo um Caminho de origem — e reduzindo seus Bloqueios para `2X`.)*\n- **Personagem que já é *Ghoul* (Surto Feral):** Se um personagem com o ativo **Ghoul** atingir `5 Bloqueios` e fechar um novo ciclo, ele entra em **Surto Feral** em vez de Colapso Celular — role **+coração** (em vez de `+ferro`); em uma falha, use **Encarar a Desolação**.",
           "Trigger": {},
           "Display": {
             "Title": "Suportar Contaminação"
@@ -1848,7 +633,7 @@
           "Name": "Suportar Estresse",
           "Category": "Starforged/Moves/Suffer",
           "Optional": false,
-          "Text": "**Quando você enfrentar desgaste mental, choque ou desespero**, sofra -1 de espírito para estresse menor, -2 para estresse sério ou -3 para estresse grave. Se seu espírito estiver em 0, use **Perder Ímpeto** igual a qualquer estresse restante.\n\nEntão, se seu espírito estiver em 0 ou você escolher resistir ao estresse, role +espírito ou +carisma, o que for maior.\n\nEm um **sucesso forte**, escolha uma opção:\n- **Sacudir a poeira:** Se você não estiver abalado, receba +1 de espírito\n- **Abraçar a escuridão:** Receba +1 de ímpeto\n\nEm um **sucesso fraco**, se você não estiver abalado, pode usar **Perder Ímpeto** (-1) em troca de +1 de espírito. Caso contrário, siga em frente.\nEm uma **falha**, é pior do que você pensava. Sofra -1 de espírito adicional ou use **Perder Ímpeto** (-2). Se seu espírito estiver em 0, você também deve marcar **abalado** ou **traumatizado**, ou rolar na tabela abaixo.\n\n| d100 | Efeito de Estresse Grave |\n| :--- | :--- |\n| 1–10 | Você é dominado. **Encarar a Desolação**. |\n| 11–25 | Você desiste. **Abandonar Seu Propósito**. |\n| 26–50 | Você cede ao medo ou à compulsão e age contra seus melhores instintos. |\n| 51–100 | Você persevera. |",
+          "Text": "**Quando você enfrentar desgaste mental, choque ou desespero**, sofra -1 de espírito para estresse menor, -2 para estresse sério ou -3 para estresse grave. Se seu espírito estiver em 0, use **Perder Ímpeto** igual a qualquer estresse restante.\n\nEntão, se seu espírito estiver em 0 ou você escolher resistir ao estresse, role +espírito ou +coração, o que for maior.\n\nEm um **sucesso forte**, escolha uma opção:\n- **Sacudir a poeira:** Se você não estiver abalado, receba +1 de espírito\n- **Abraçar a escuridão:** Receba +1 de ímpeto\n\nEm um **sucesso fraco**, se você não estiver abalado, pode usar **Perder Ímpeto** (-1) em troca de +1 de espírito. Caso contrário, siga em frente.\nEm uma **falha**, é pior do que você pensava. Sofra -1 de espírito adicional ou use **Perder Ímpeto** (-2). Se seu espírito estiver em 0, você também deve marcar **abalado** ou **traumatizado**, ou rolar na tabela abaixo.\n\n| d100 | Efeito de Estresse Grave |\n| :--- | :--- |\n| 1–10 | Você é dominado. **Encarar a Desolação**. |\n| 11–25 | Você desiste. **Abandonar Seu Propósito**. |\n| 26–50 | Você cede ao medo ou à compulsão e age contra seus melhores instintos. |\n| 51–100 | Você persevera. |",
           "Trigger": {},
           "Display": {
             "Title": "Suportar Estresse"
@@ -1925,7 +710,7 @@
           "Name": "Encarar a Morte",
           "Category": "Starforged/Moves/Threshold",
           "Optional": false,
-          "Text": "**Quando você encontrar uma situação em que a morte é um desfecho imediato e inevitável**, você está morto. **Quando você for levado à beira da morte com chance de recuperação ou redenção**, role +carisma.\n\nEm um **sucesso forte**, você é lançado de volta ao mundo dos vivos.\nEm um **sucesso fraco**, escolha uma opção:\n- Você morre, mas não antes de fazer um sacrifício nobre. Imagine seus momentos finais.\n- Há mais a ser feito. Imagine o que é revelado ou pedido a você às portas da morte e use **Assumir um Propósito** para concluir uma missão extrema. Você retorna ao mundo dos vivos e deve marcar **condenado**. Quando concluir a missão ligada à morte, apague o impacto.\n\nEm uma **falha**, você está morto.",
+          "Text": "**Quando você encontrar uma situação em que a morte é um desfecho imediato e inevitável**, você está morto. **Quando você for levado à beira da morte com chance de recuperação ou redenção**, role +coração.\n\nEm um **sucesso forte**, você é lançado de volta ao mundo dos vivos.\nEm um **sucesso fraco**, escolha uma opção:\n- Você morre, mas não antes de fazer um sacrifício nobre. Imagine seus momentos finais.\n- Há mais a ser feito. Imagine o que é revelado ou pedido a você às portas da morte e use **Assumir um Propósito** para concluir uma missão extrema. Você retorna ao mundo dos vivos e deve marcar **condenado**. Quando concluir a missão ligada à morte, apague o impacto.\n\nEm uma **falha**, você está morto.",
           "Trigger": {},
           "Display": {
             "Title": "Encarar a Morte"
@@ -1940,7 +725,7 @@
           "Name": "Encarar a Desolação",
           "Category": "Starforged/Moves/Threshold",
           "Optional": false,
-          "Text": "**Quando você for levado à beira da desolação**, role +carisma.\n\nEm um **sucesso forte**, você resiste e segue em frente.\nEm um **sucesso fraco**, escolha uma opção:\n- Seu espírito se quebra, mas não antes de você fazer um sacrifício nobre. Imagine seus momentos finais.\n- Você tem uma visão de um evento pavoroso prestes a acontecer. Imagine esse futuro sombrio e use **Assumir um Propósito** para evitá-lo por meio de uma missão extrema. Você recupera os sentidos e deve marcar **atormentado**. Quando concluir a missão ligada à alma, apague o impacto.\n\nEm uma **falha**, você sucumbe ao desespero ou ao horror e está perdido.",
+          "Text": "**Quando você for levado à beira da desolação**, role +coração.\n\nEm um **sucesso forte**, você resiste e segue em frente.\nEm um **sucesso fraco**, escolha uma opção:\n- Seu espírito se quebra, mas não antes de você fazer um sacrifício nobre. Imagine seus momentos finais.\n- Você tem uma visão de um evento pavoroso prestes a acontecer. Imagine esse futuro sombrio e use **Assumir um Propósito** para evitá-lo por meio de uma missão extrema. Você recupera os sentidos e deve marcar **atormentado**. Quando concluir a missão ligada à alma, apague o impacto.\n\nEm uma **falha**, você sucumbe ao desespero ou ao horror e está perdido.",
           "Trigger": {},
           "Display": {
             "Title": "Encarar a Desolação"
@@ -1981,7 +766,7 @@
           "Name": "Estadiar",
           "Category": "Starforged/Moves/Recover",
           "Optional": false,
-          "Text": "**Quando você passar um tempo se recuperando em uma comunidade**, role +carisma.\n\nEm um **sucesso forte**, este é um refúgio seguro. Você e seus aliados podem escolher, cada um, dois movimentos de recuperação: **Curar** *(ferimentos ou contaminação)*, **Reconfortar**, **Reparar** ou **Reabastecer**. Em vez de rolar, considere um sucesso forte automático para cada um. Um mesmo movimento pode ser escolhido mais de uma vez.\nEm um **sucesso fraco**, como acima, mas o tempo é curto ou os recursos estão escassos. Você e seus aliados fazem um movimento de recuperação cada, em vez de dois, com no máximo três movimentos no total entre o grupo.\nEm uma **falha**, escolha uma opção:\n- A comunidade precisa da sua ajuda ou faz uma exigência custosa em troca de abrigo seguro. Imagine o que pedem de você. Se você fizer isso, ou usar **Assumir um Propósito** para realizá-lo, resolva este movimento como um sucesso forte.\n- Você não encontra alívio e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você passar um tempo se recuperando em uma comunidade**, role +coração.\n\nEm um **sucesso forte**, este é um refúgio seguro. Você e seus aliados podem escolher, cada um, dois movimentos de recuperação: **Curar** *(ferimentos ou contaminação)*, **Reconfortar**, **Reparar** ou **Reabastecer**. Em vez de rolar, considere um sucesso forte automático para cada um. Um mesmo movimento pode ser escolhido mais de uma vez.\nEm um **sucesso fraco**, como acima, mas o tempo é curto ou os recursos estão escassos. Você e seus aliados fazem um movimento de recuperação cada, em vez de dois, com no máximo três movimentos no total entre o grupo.\nEm uma **falha**, escolha uma opção:\n- A comunidade precisa da sua ajuda ou faz uma exigência custosa em troca de abrigo seguro. Imagine o que pedem de você. Se você fizer isso, ou usar **Assumir um Propósito** para realizá-lo, resolva este movimento como um sucesso forte.\n- Você não encontra alívio e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Estadiar"
@@ -1996,7 +781,7 @@
           "Name": "Curar",
           "Category": "Starforged/Moves/Recover",
           "Optional": false,
-          "Text": "**Quando você receber cuidados médicos, prestar tratamento ou tratar contaminação**, imagine a situação e role. Se você…\n- Receber tratamento de alguém (que não seja um aliado): Role +corpo\n- Obter atendimento ou descontaminação em uma clínica/assentamento: Role +carisma\n- Cuidar dos próprios ferimentos ou contaminação: Role +corpo ou +mente, o que for menor\n- Obter tratamento para um companheiro: Role +carisma\n- Prestar cuidados: Role +mente\n\nEm um **sucesso forte**, os cuidados ajudam. Se você (ou o aliado sob seus cuidados) estiver **ferido**, apague o impacto e escolha: receba/dê **+2 de saúde** **ou** remova **1 caixa/bloqueio de Contaminação** *(apaga `1 Bloqueio X` da Saúde Máxima — ou `1 caixa` / `4 marcas` da Trilha de Contaminação caso não tenha bloqueios — **sem zerar** o progresso restante acumulado na trilha)*. Caso contrário, escolha: receba/dê **+3 de saúde** **ou** remova **1 caixa/bloqueio de Contaminação** *(sem zerar o progresso acumulado)*.\nEm um **sucesso fraco**, como acima, mas a recuperação custa tempo ou recursos extras. Escolha uma opção: **Perder Ímpeto** (-2) ou **Sacrificar Recursos** (-2).\nEm uma **falha**, a ajuda é ineficaz e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você receber cuidados médicos, prestar tratamento ou tratar contaminação**, imagine a situação e role. Se você…\n- Receber tratamento de alguém (que não seja um aliado): Role +ferro\n- Obter atendimento ou descontaminação em uma clínica/assentamento: Role +coração\n- Cuidar dos próprios ferimentos ou contaminação: Role +ferro ou +centelha, o que for menor\n- Obter tratamento para um companheiro: Role +coração\n- Prestar cuidados: Role +centelha\n\nEm um **sucesso forte**, os cuidados ajudam. Se você (ou o aliado sob seus cuidados) estiver **ferido**, apague o impacto e escolha: receba/dê **+2 de saúde** **ou** remova **1 caixa/bloqueio de Contaminação** *(apaga `1 Bloqueio X` da Saúde Máxima — ou `1 caixa` / `4 marcas` da Trilha de Contaminação caso não tenha bloqueios — **sem zerar** o progresso restante acumulado na trilha)*. Caso contrário, escolha: receba/dê **+3 de saúde** **ou** remova **1 caixa/bloqueio de Contaminação** *(sem zerar o progresso acumulado)*.\nEm um **sucesso fraco**, como acima, mas a recuperação custa tempo ou recursos extras. Escolha uma opção: **Perder Ímpeto** (-2) ou **Sacrificar Recursos** (-2).\nEm uma **falha**, a ajuda é ineficaz e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Curar"
@@ -2011,7 +796,7 @@
           "Name": "Reconfortar",
           "Category": "Starforged/Moves/Recover",
           "Optional": false,
-          "Text": "**Quando você socializar, compartilhar intimidade ou encontrar um momento de paz**, role +carisma.\n\nEm um **sucesso forte**, você encontra companhia ou conforto e seu espírito é fortalecido. Se estiver **abalado**, apague o impacto e receba +1 de espírito. Caso contrário, receba +2 de espírito. Se fizer este movimento enquanto estiver em **Estadiar**, receba +1 adicional.\nEm um **sucesso fraco**, como acima, mas essa indulgência é passageira. Imagine uma interrupção, complicação ou conflito interno. Então, use **Perder Ímpeto** (-1).\nEm uma **falha**, você não encontra conforto e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você socializar, compartilhar intimidade ou encontrar um momento de paz**, role +coração.\n\nEm um **sucesso forte**, você encontra companhia ou conforto e seu espírito é fortalecido. Se estiver **abalado**, apague o impacto e receba +1 de espírito. Caso contrário, receba +2 de espírito. Se fizer este movimento enquanto estiver em **Estadiar**, receba +1 adicional.\nEm um **sucesso fraco**, como acima, mas essa indulgência é passageira. Imagine uma interrupção, complicação ou conflito interno. Então, use **Perder Ímpeto** (-1).\nEm uma **falha**, você não encontra conforto e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Reconfortar"
@@ -2041,7 +826,7 @@
           "Name": "Reabastecer",
           "Category": "Starforged/Moves/Recover",
           "Optional": false,
-          "Text": "**Quando você tentar reforçar sua prontidão**, imagine a oportunidade e sua abordagem. Se você…\n- Negociar ou fazer um apelo: Role +carisma\n- Ameaçar ou tomar à força: Role +corpo\n- Roubar ou trapacear: Role +sombra\n- Vasculhar ou fabricar: Role +mente\n- Equipar-se com estoques de reserva do veículo ou base *(quando disponíveis)*: Role +suprimentos\n\nEm um **sucesso forte**, escolha uma opção:\n- Se estiver **despreparado**, apague o impacto e receba +1 de suprimentos. Caso contrário, receba +2 de suprimentos.\n- Se estiver precisando de um item, recurso ou serviço específico que possa ser obtido de forma razoável, você o adquire. Receba +1 de ímpeto.\n\nEm um **sucesso fraco**, como acima, mas você precisa lidar primeiro com um custo, complicação ou exigência. Imagine a natureza desse obstáculo.\nEm uma **falha**, você não ganha nada e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você tentar reforçar sua prontidão**, imagine a oportunidade e sua abordagem. Se você…\n- Negociar ou fazer um apelo: Role +coração\n- Ameaçar ou tomar à força: Role +ferro\n- Roubar ou trapacear: Role +sombra\n- Vasculhar ou fabricar: Role +centelha\n- Equipar-se com estoques de reserva do veículo ou base *(quando disponíveis)*: Role +suprimentos\n\nEm um **sucesso forte**, escolha uma opção:\n- Se estiver **despreparado**, apague o impacto e receba +1 de suprimentos. Caso contrário, receba +2 de suprimentos.\n- Se estiver precisando de um item, recurso ou serviço específico que possa ser obtido de forma razoável, você o adquire. Receba +1 de ímpeto.\n\nEm um **sucesso fraco**, como acima, mas você precisa lidar primeiro com um custo, complicação ou exigência. Imagine a natureza desse obstáculo.\nEm uma **falha**, você não ganha nada e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Reabastecer"
@@ -2056,7 +841,7 @@
           "Name": "Reparar",
           "Category": "Starforged/Moves/Recover",
           "Optional": false,
-          "Text": "**Quando você fizer ou obtiver reparos para seus veículos, módulos, companheiros mecânicos ou outros equipamentos**, imagine a situação e role. Se você…\n- Fizer seus próprios reparos ou instruir companheiros ou tripulantes a fazer reparos: Role +mente\n- Obtiver serviços de reparo em uma instalação: Role +carisma\n\nEm um **sucesso**, você ganha pontos de reparo apropriados à situação, conforme a tabela abaixo. Além disso, se você fizer seus próprios reparos, pode usar **Sacrificar Recursos** e trocar cada -1 de suprimentos por 1 ponto de reparo extra (até 3 pontos).\n\n| Situação | Sucesso Forte | Sucesso Fraco |\n| :--- | :---: | :---: |\n| Em uma instalação | 7 pontos | 5 pontos |\n| Estacionado / Acampado | 4 pontos | 2 pontos |\n| Em trânsito | 3 pontos | 1 ponto |\n| Sob fogo | 2 pontos | 0 pontos |\n\nGaste os pontos de reparo da seguinte forma. Pontos não utilizados são descartados:\n- Apagar o impacto **avariado** em um veículo: 2 pontos\n- Consertar um módulo **quebrado**: 2 pontos\n- Receber +1 de integridade em um veículo: 1 ponto\n- Receber +1 de saúde para um companheiro mecânico: 1 ponto\n- Reparar qualquer outro componente ou dispositivo: 3 pontos\n- Reparar qualquer outro equipamento ou dispositivo, mas com uma complicação ou mau funcionamento: 2 pontos\n\nEm uma **falha**, os reparos não são feitos e a situação piora. **Pagar o Preço**.",
+          "Text": "**Quando você fizer ou obtiver reparos para seus veículos, módulos, companheiros mecânicos ou outros equipamentos**, imagine a situação e role. Se você…\n- Fizer seus próprios reparos ou instruir companheiros ou tripulantes a fazer reparos: Role +centelha\n- Obtiver serviços de reparo em uma instalação: Role +coração\n\nEm um **sucesso**, você ganha pontos de reparo apropriados à situação, conforme a tabela abaixo. Além disso, se você fizer seus próprios reparos, pode usar **Sacrificar Recursos** e trocar cada -1 de suprimentos por 1 ponto de reparo extra (até 3 pontos).\n\n| Situação | Sucesso Forte | Sucesso Fraco |\n| :--- | :---: | :---: |\n| Em uma instalação | 7 pontos | 5 pontos |\n| Estacionado / Acampado | 4 pontos | 2 pontos |\n| Em trânsito | 3 pontos | 1 ponto |\n| Sob fogo | 2 pontos | 0 pontos |\n\nGaste os pontos de reparo da seguinte forma. Pontos não utilizados são descartados:\n- Apagar o impacto **avariado** em um veículo: 2 pontos\n- Consertar um módulo **quebrado**: 2 pontos\n- Receber +1 de integridade em um veículo: 1 ponto\n- Receber +1 de saúde para um companheiro mecânico: 1 ponto\n- Reparar qualquer outro componente ou dispositivo: 3 pontos\n- Reparar qualquer outro equipamento ou dispositivo, mas com uma complicação ou mau funcionamento: 2 pontos\n\nEm uma **falha**, os reparos não são feitos e a situação piora. **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Reparar"
@@ -2204,7 +989,7 @@
           "Name": "Enfrentar o Perigo (desafio de Cena)",
           "Category": "Starforged/Moves/Scene_Challenge",
           "Optional": false,
-          "Text": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente dentro de um desafio de cena**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +agilidade\n- Com determinação, comando ou sociabilidade: Role +carisma\n- Com força, resistência ou agressividade: Role +corpo\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +mente\n\nEm um **sucesso forte**, você é bem-sucedido e marca progresso. Em um **sucesso forte com resultado duplo**, marque progresso duas vezes.\nEm um **sucesso fraco**, você é bem-sucedido e marca progresso, mas também encontra uma complicação ou revés. Imagine o que acontece e preencha um segmento do relógio.\nEm uma **falha**, você falha, ou um sucesso momentâneo é arruinado por uma reviravolta dramática. Preencha um segmento do relógio e use **Pagar o Preço**. Em uma **falha com resultado duplo**, preencha dois segmentos e use **Pagar o Preço**.",
+          "Text": "**Quando você tentar algo arriscado ou reagir a uma ameaça iminente dentro de um desafio de cena**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +gume\n- Com determinação, comando ou sociabilidade: Role +coração\n- Com força, resistência ou agressividade: Role +ferro\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +centelha\n\nEm um **sucesso forte**, você é bem-sucedido e marca progresso. Em um **sucesso forte com resultado duplo**, marque progresso duas vezes.\nEm um **sucesso fraco**, você é bem-sucedido e marca progresso, mas também encontra uma complicação ou revés. Imagine o que acontece e preencha um segmento do relógio.\nEm uma **falha**, você falha, ou um sucesso momentâneo é arruinado por uma reviravolta dramática. Preencha um segmento do relógio e use **Pagar o Preço**. Em uma **falha com resultado duplo**, preencha dois segmentos e use **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Enfrentar o Perigo (desafio de Cena)"
@@ -2219,7 +1004,7 @@
           "Name": "Garantir uma Vantagem (desafio de Cena)",
           "Category": "Starforged/Moves/Scene_Challenge",
           "Optional": false,
-          "Text": "**Quando você avaliar uma situação, fizer preparativos ou tentar obter vantagem dentro de um desafio de cena**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +agilidade\n- Com determinação, comando ou sociabilidade: Role +carisma\n- Com força, resistência ou agressividade: Role +corpo\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +mente\n\nEm um **sucesso**, você é bem-sucedido. Em um **sucesso forte**, receba ambos. Em um **sucesso forte com resultado duplo**, receba ambos e marque progresso. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, você falha ou suas suposições o traem. Preencha um segmento do relógio e use **Pagar o Preço**. Em uma **falha com resultado duplo**, preencha dois segmentos e use **Pagar o Preço**.",
+          "Text": "**Quando você avaliar uma situação, fizer preparativos ou tentar obter vantagem dentro de um desafio de cena**, imagine sua ação e role. Se você agir…\n- Com velocidade, mobilidade ou agilidade: Role +gume\n- Com determinação, comando ou sociabilidade: Role +coração\n- Com força, resistência ou agressividade: Role +ferro\n- Com enganação, furtividade ou trapaça: Role +sombra\n- Com perícia, foco ou observação: Role +centelha\n\nEm um **sucesso**, você é bem-sucedido. Em um **sucesso forte**, receba ambos. Em um **sucesso forte com resultado duplo**, receba ambos e marque progresso. Em um **sucesso fraco**, escolha um:\n- Receba +2 de ímpeto\n- Some +1 no seu próximo movimento (que não seja um movimento de progresso)\n\nEm uma **falha**, você falha ou suas suposições o traem. Preencha um segmento do relógio e use **Pagar o Preço**. Em uma **falha com resultado duplo**, preencha dois segmentos e use **Pagar o Preço**.",
           "Trigger": {},
           "Display": {
             "Title": "Garantir uma Vantagem (desafio de Cena)"

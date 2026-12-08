@@ -12,7 +12,7 @@ import {
   IStarship,
   IVault,
 } from 'components/models';
-import { NewCampaign, NewCombatState, NewWealthTrack } from 'src/lib/campaign';
+import { NewCampaign, NewCombatState, NewJournal, NewWealthTrack } from 'src/lib/campaign';
 import { NewChemState, NewContaminationTrack, NewScrapLedger } from 'src/lib/wasteforgedHelpers';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
@@ -100,11 +100,26 @@ export const useCampaign = defineStore({
     },
 
     appendToJournal(index: number, text: string) {
+      if (!Array.isArray(this.data.journal) || this.data.journal.length === 0 || !this.data.journal[index]) {
+        if (!Array.isArray(this.data.journal)) this.data.journal = [];
+        this.data.journal.unshift(NewJournal());
+        this.data.journal[0].content += text;
+        return;
+      }
       this.data.journal[index].content += text;
     },
 
     exportJournal() {
       const doc = document.implementation.createHTMLDocument('Journal');
+      const meta = doc.createElement('meta');
+      meta.setAttribute('charset', 'utf-8');
+      doc.head.prepend(meta);
+      const style = doc.createElement('style');
+      style.textContent =
+        'body{background:#09170c;color:#18ff62;font-family:monospace,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55}' +
+        '.entry{border:1px solid #0c4d20;padding:1rem;margin-bottom:1rem;background:#040c06}' +
+        '.entry h3{margin-top:0;border-bottom:1px solid #0c4d20;padding-bottom:.4rem}';
+      doc.head.append(style);
 
       this.data.journal.forEach((j) => {
         const div = doc.createElement('div');
@@ -114,9 +129,9 @@ export const useCampaign = defineStore({
         doc.body.prepend(div);
       });
 
-      const text = new XMLSerializer().serializeToString(doc);
+      const text = '<!DOCTYPE html>\n' + new XMLSerializer().serializeToString(doc);
       const status = exportFile(`Wasteforged-journal-${now()}.html`, text, {
-        mimeType: 'text/html',
+        mimeType: 'text/html;charset=utf-8',
       });
       if (status != true) alert(status);
     },
@@ -248,7 +263,8 @@ export const useCampaign = defineStore({
       if (status != true) alert(status);
     },
 
-    loadData(file: File) {
+    loadData(file: File | null) {
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
         const campaigns = JSON.parse(ev.target?.result as string) as ICampaign[];

@@ -236,6 +236,7 @@ import { useQuasar } from 'quasar';
 import { IScrapEntry, IScrapLedger, IWealthTrack, ScrapTag } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
 import { NewWealthTrack } from 'src/lib/campaign';
+import { getAbstractWealthValue, spendAbstractWealth } from 'src/lib/wasteforgedHelpers';
 import WealthTrack from './WealthTrack.vue';
 
 export default defineComponent({
@@ -284,9 +285,12 @@ export default defineComponent({
 
     const supplyTrack = computed(() => campaign.data.character.tracks.supply);
 
-    const totalAvailableValue = computed(() =>
-      ledger.value.entries.reduce((sum, e) => sum + Math.max(0, e.value - (e.spent || 0)), 0)
-    );
+    const totalAvailableValue = computed(() => {
+      if (!detailedMode.value) {
+        return getAbstractWealthValue(wealthModel.value);
+      }
+      return ledger.value.entries.reduce((sum, e) => sum + Math.max(0, e.value - (e.spent || 0)), 0);
+    });
 
     const newName = ref('');
     const newValue = ref<1 | 2 | 3 | 4 | 5>(1);
@@ -326,6 +330,15 @@ export default defineComponent({
     const toggleCircle = (entry: IScrapEntry, circleNum: number) => {
       const unspent = entry.value - entry.spent;
       if (circleNum <= unspent) {
+        // Item Único com Valor > 1 não pode ser gasto parcialmente sem antes liquidar
+        if (!entry.divisible && entry.value > 1) {
+          $q.notify({
+            message: 'Item Único não pode ser gasto parcialmente. Clique em "Liquidar" para converter em sucata divisível.',
+            color: 'warning',
+            timeout: 2200,
+          });
+          return;
+        }
         // Gastar este ponto
         entry.spent = Math.min(entry.value, entry.spent + 1);
         lastSpentEntryId.value = entry.id;
@@ -362,14 +375,30 @@ export default defineComponent({
 
     const spendScrapPoints = (points: number): boolean => {
       if (totalAvailableValue.value < points) return false;
+      if (!detailedMode.value) {
+        return spendAbstractWealth(wealthModel.value, points);
+      }
+      // Nunca fraciona Item Único (!entry.divisible) quando avail > rem
       let rem = points;
-      for (const entry of ledger.value.entries) {
-        const avail = entry.value - entry.spent;
+      const plan: Array<{ idx: number; take: number }> = [];
+      for (let i = 0; i < ledger.value.entries.length && rem > 0; i++) {
+        const entry = ledger.value.entries[i];
+        const avail = entry.value - (entry.spent || 0);
         if (avail <= 0) continue;
+        if (!entry.divisible) {
+          if (avail <= rem) {
+            plan.push({ idx: i, take: avail });
+            rem -= avail;
+          }
+          continue;
+        }
         const take = Math.min(avail, rem);
-        entry.spent += take;
+        plan.push({ idx: i, take });
         rem -= take;
-        if (rem <= 0) break;
+      }
+      if (rem > 0) return false;
+      for (const step of plan) {
+        ledger.value.entries[step.idx].spent += step.take;
       }
       return true;
     };

@@ -134,7 +134,7 @@
             :text-color="devoutActive ? 'dark' : 'white'"
             class="text-weight-bold"
           >
-            {{ devoutActive ? '☢ Abraço do Brilho ATIVO (+1 Carisma)' : 'Abraço do Brilho (requer 1X ou 5+ caixas)' }}
+            {{ devoutActive ? '☢ Abraço do Brilho ATIVO (+1 Coração)' : 'Abraço do Brilho (requer 1X ou 5+ caixas)' }}
           </q-badge>
         </template>
 

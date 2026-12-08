@@ -54,7 +54,6 @@ import { computed, defineComponent, ref } from 'vue';
 import { useQuasar } from 'quasar';
 
 import { useCampaign } from 'src/store/campaign';
-import { evaluateLivingTruths } from 'src/lib/livingTruths';
 import { ORACLE_FILES, resolveTag } from 'src/lib/structures';
 
 export default defineComponent({
@@ -78,10 +77,8 @@ export default defineComponent({
 
     const rollSubtable = (filePath: string, slug: string) => {
       const key = `${filePath}#${slug}`;
-      const livingTruths = evaluateLivingTruths(campaign.data);
       const res = resolveTag(`[${key}]`, 0, {
-        livingTruths,
-        weirdnessMode: campaign.data.weirdnessMode || livingTruths.weirdnessMode,
+        weirdnessMode: campaign.data.weirdnessMode ?? 'padrao',
       });
       let text = res.text;
       if (res.weirdness?.triggered && res.weirdness.text) {

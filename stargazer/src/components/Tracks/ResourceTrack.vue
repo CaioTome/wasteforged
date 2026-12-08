@@ -90,11 +90,14 @@ export default defineComponent({
     });
 
     const decrement = () => {
-      data.value.max--;
+      data.value.max = Math.max(data.value.min + 1, data.value.max - 1);
+      data.value.value = Math.min(data.value.value, data.value.max);
+      ctx.emit('update:modelValue', data.value);
     };
 
     const increment = () => {
       data.value.max++;
+      ctx.emit('update:modelValue', data.value);
     };
 
     return {

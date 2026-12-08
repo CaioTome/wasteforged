@@ -45,7 +45,7 @@
         type="number"
         :max="10"
         :min="-6"
-        v-model="campaign.data.character.tracks.momentum.max"
+        v-model.number="campaign.data.character.tracks.momentum.max"
         dense
         borderless
       />
@@ -55,7 +55,7 @@
         type="number"
         :max="4"
         :min="0"
-        v-model="campaign.data.character.tracks.momentum.reset"
+        v-model.number="campaign.data.character.tracks.momentum.reset"
         dense
         borderless
       />
@@ -72,7 +72,7 @@
           type="number"
           :max="10"
           :min="-6"
-          v-model="campaign.data.character.tracks.momentum.max"
+          v-model.number="campaign.data.character.tracks.momentum.max"
           dense
           borderless
         />
@@ -82,7 +82,7 @@
           type="number"
           :max="4"
           :min="0"
-          v-model="campaign.data.character.tracks.momentum.reset"
+          v-model.number="campaign.data.character.tracks.momentum.reset"
           dense
           borderless
         />
@@ -367,7 +367,7 @@ export default defineComponent({
     };
 
     const burnMomentum = () => {
-      const n = +campaign.data.character.tracks.momentum.reset;
+      const n = Number(campaign.data.character.tracks.momentum.reset) || 0;
       campaign.data.character.tracks.momentum.value = n;
     };
 

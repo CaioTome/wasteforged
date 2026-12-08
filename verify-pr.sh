@@ -3,6 +3,15 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
+echo "==> [0/4] Validando dependências locais (node_modules)..."
+for dir in dataforged stargazer e2e; do
+  if [ ! -d "$ROOT_DIR/$dir/node_modules" ]; then
+    echo "ERRO: Dependências ausentes em '$dir/node_modules'." >&2
+    echo "Execute 'npm install' (ou 'npm ci') dentro de '$dir/' antes de rodar ./verify-pr.sh." >&2
+    exit 1
+  fi
+done
+
 echo "==> [1/4] Verificando dataforged (paridade estrutural e tradução)..."
 cd "$ROOT_DIR/dataforged"
 npm test

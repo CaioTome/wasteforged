@@ -32,7 +32,6 @@ export function NewConfig(): IConfig {
     sector: 0,
     index: [],
     edit: true,
-    saving: false,
     skipBoot: false,
     wealthTrack: true,
     crtMode: false,

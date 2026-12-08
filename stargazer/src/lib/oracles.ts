@@ -2,9 +2,7 @@ import { d } from './roll';
 import { StarNames } from 'src/data/starNames';
 import {
   Starforged,
-  ISettingTruth,
   IRow,
-  ISettingTruthOption,
   IOracleCategory,
   IOracleBase,
   IDisplayOracle,
@@ -46,12 +44,11 @@ export const NewCustomOracle = (name: string): ICustomOracle => {
 const findInDataset = (
   ds: Starforged,
   id: string
-): ICustomOracle | IOracleBase | ISettingTruth | string[] | false => {
+): ICustomOracle | IOracleBase | string[] | false => {
   if (id.length === 0) return false;
 
   const path = id.split('/');
   const source = path[0];
-  const type = path[1]; // Setting_Truths | Oracles
   const category = path[2]; // Moves | Planets
 
   // Handle custom oracles
@@ -60,17 +57,11 @@ const findInDataset = (
     return custom ? (custom as ICustomOracle) : false;
   }
 
-  // Handle a truth category
-  if (type === 'Setting_Truths') {
-    const truthCategory = ds['Setting Truths'].find((v) => v.$id === id);
-    return truthCategory ? truthCategory : false;
-  }
-
   const oracleCategory = ds['Oracle Categories'].find((v) => v.$id === `Starforged/Oracles/${category}`);
   if (!oracleCategory) return false;
 
   // Recursively traverse oracle categories and sub-oracles by $id
-  let out: IOracleBase | ISettingTruth | string[] | false = false;
+  let out: IOracleBase | string[] | false = false;
   let found = false;
   const findById = (o: IOracleBase, targetId: string) => {
     if (found) return;
@@ -99,15 +90,15 @@ const findInDataset = (
   return out ? out : false;
 };
 
-const find = (id: string): ICustomOracle | IOracleBase | ISettingTruth | string[] | false => {
+const find = (id: string): ICustomOracle | IOracleBase | string[] | false => {
   return findInDataset(getCurrentStarforged(), id);
 };
 
-const findEn = (id: string): ICustomOracle | IOracleBase | ISettingTruth | string[] | false => {
+const findEn = (id: string): ICustomOracle | IOracleBase | string[] | false => {
   return findInDataset(starforgedEN, id);
 };
 
-const tableIn = (ds: Starforged, id: string): IRow[] | ISettingTruthOption[] | string[] | false => {
+const tableIn = (ds: Starforged, id: string): IRow[] | string[] | false => {
   const o = findInDataset(ds, id);
   if (!o) return false;
 
@@ -390,49 +381,6 @@ export const description = (id: string): string => {
   const res = o as unknown as IOracleCategory;
 
   return res.Description ? res.Description : errMsg;
-};
-
-// Use -1 to indicate that this is not a subtable roll, otherwise
-// index [0-2] for item subtable
-export const truth = (id: string, subtable: number): ISettingTruthOption => {
-  const t = find(id);
-  if (!t) return <ISettingTruthOption>{};
-
-  const truthObj = t as ISettingTruth;
-
-  let res = <ISettingTruthOption>{ Result: translateKey('oracles.errors.noMatch') };
-  const n = d(100);
-  if (subtable === -1) {
-    const tbl = truthObj.Table;
-    res = tbl.find(
-      (row) => row.Floor != null && row.Ceiling != null && n >= row.Floor && n <= row.Ceiling
-    ) as ISettingTruthOption;
-  } else if (subtable >= 0 && subtable < 3) {
-    const tbl = truthObj.Table?.[subtable]?.Subtable;
-    res = tbl?.find(
-      (row) => row.Floor != null && row.Ceiling != null && n >= row.Floor && n <= row.Ceiling
-    ) as ISettingTruthOption;
-  }
-  return res;
-};
-
-export const truthOpts = (id: string, subtable: number): ISettingTruthOption[] => {
-  const t = find(id);
-  if (!t) return <ISettingTruthOption[]>[];
-
-  const truthObj = t as ISettingTruth;
-
-  const res = <ISettingTruthOption[]>[];
-  if (subtable === -1) {
-    truthObj.Table?.forEach((item) => {
-      res.push(item);
-    });
-  } else if (subtable < 3) {
-    truthObj.Table?.[subtable]?.Subtable?.forEach((item) => {
-      res.push(item as ISettingTruthOption);
-    });
-  }
-  return res;
 };
 
 export const star = (): string => {

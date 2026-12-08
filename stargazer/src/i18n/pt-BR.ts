@@ -348,11 +348,11 @@ const ptBR: MessageSchema = {
     },
   },
   stats: {
-    edge: 'Agilidade',
-    heart: 'Carisma',
-    iron: 'Corpo',
+    edge: 'Gume',
+    heart: 'Coração',
+    iron: 'Ferro',
     shadow: 'Sombra',
-    wits: 'Mente',
+    wits: 'Centelha',
     other: 'Outro',
   },
   tracks: {
@@ -497,9 +497,6 @@ const ptBR: MessageSchema = {
   campaign: {
     name: 'Nome da Campanha',
     factions: 'Facções',
-    truths: 'Verdades',
-    selectTruth: 'Selecione uma, escreva a sua própria ou role...',
-    noTruthFound: 'Nenhuma verdade encontrada para {label}',
     questStarter: 'Gancho de Missão',
     copyQuestStarter: 'Copiar Gancho de Missão',
     defaults: {
@@ -669,8 +666,8 @@ const ptBR: MessageSchema = {
       destructionWarning: 'Resultado 1–25: Destruição catastrófica ou iminente!',
       historyTitle: 'Rolagens Recentes ({count})',
       actions: {
-        faceDeath: 'Enfrentar a Morte (+Carisma)',
-        faceDesolation: 'Enfrentar a Desolação (+Carisma)',
+        faceDeath: 'Enfrentar a Morte (+Coração)',
+        faceDesolation: 'Enfrentar a Desolação (+Coração)',
         overcomeDestruction: 'Superar a Destruição (Vínculos)',
         forsakeVow: 'Abrir Desafios (Abandonar Propósito)',
         brokenModule: 'Verificar Módulo Quebrado (Ativos)',

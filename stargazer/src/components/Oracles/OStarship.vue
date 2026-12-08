@@ -98,7 +98,7 @@ export default defineComponent({
 
     const btns = {
       Clear: () => {
-        data.value = <IStarship>{};
+        data.value = NewShip();
       },
       Initial: () => {
         btns.Clear();
