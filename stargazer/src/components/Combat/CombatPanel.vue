@@ -27,7 +27,6 @@
       @burn="ui.burnMomentum"
       @select-choice="ui.selectChoice"
       @roll-oracle="ui.rollAlertOracle"
-      @roll-twist="ui.triggerPayThePriceTwist"
       @trigger-contamination="scrollToSuffer"
       @focus-suffer="scrollToSuffer"
       @trigger-threshold="onTriggerThreshold"
@@ -170,8 +169,8 @@ export default defineComponent({
       scrollToTop();
     };
 
-    const onTriggerContaminationSuffer = (rank: 1 | 2 | 3 | 4 | 5, protectedSteps: number): void => {
-      ui.triggerContaminationSuffer(rank, protectedSteps);
+    const onTriggerContaminationSuffer = (rank: 1 | 2 | 3 | 4 | 5): void => {
+      ui.triggerContaminationSuffer(rank);
       scrollToTop();
     };
 

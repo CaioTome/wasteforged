@@ -66,7 +66,7 @@
             </q-list>
           </div>
 
-          <!-- Wasteforged Structures & Tables -->
+          <!-- Wasteforged Oracles -->
           <div v-if="wfResults.length > 0">
             <div class="text-overline text-primary q-px-sm">Wasteforged ({{ wfResults.length }})</div>
             <q-list dense separator>
@@ -136,7 +136,7 @@ import * as oracle from 'src/lib/oracles';
 import { mdToHtml } from 'src/lib/util';
 import { useConfig } from 'src/store/config';
 import { useCampaign } from 'src/store/campaign';
-import { ALL_WASTEFORGED_FILES, resolveTag, runStructure } from 'src/lib/structures';
+import { ORACLE_FILES, resolveTag } from 'src/lib/structures';
 import { IOracleCategory } from 'dataforged';
 
 export default defineComponent({
@@ -242,26 +242,14 @@ export default defineComponent({
     const wfResults = computed(() => {
       const q = trimmedQuery.value;
       if (!q) return [];
-      const out: Array<{ key: string; name: string; category: string; isStructure: boolean; path: string; slug?: string }> = [];
-      for (const file of ALL_WASTEFORGED_FILES) {
-        if (file.structureTemplate) {
-          if (file.title.toLowerCase().includes(q) || (file.categoria || '').toLowerCase().includes(q)) {
-            out.push({
-              key: `struct:${file.path}`,
-              name: file.title,
-              category: `Estrutura / ${file.categoria || 'geral'}`,
-              isStructure: true,
-              path: file.path,
-            });
-          }
-        }
+      const out: Array<{ key: string; name: string; category: string; path: string; slug?: string }> = [];
+      for (const file of ORACLE_FILES) {
         for (const st of file.subtables) {
           if (st.title.toLowerCase().includes(q) || file.title.toLowerCase().includes(q)) {
             out.push({
               key: `wf:${file.path}#${st.slug}`,
               name: st.title,
               category: `${file.title} (${file.origem})`,
-              isStructure: false,
               path: file.path,
               slug: st.slug,
             });
@@ -276,15 +264,10 @@ export default defineComponent({
       () => moveResults.value.length + wfResults.value.length + oracleResults.value.length + referenceResults.value.length
     );
 
-    const rollWf = (item: { key: string; isStructure: boolean; path: string; slug?: string }) => {
+    const rollWf = (item: { key: string; path: string; slug?: string }) => {
       const ctx = { weirdnessMode: campaign.data.weirdnessMode ?? 'padrao' };
-      if (item.isStructure) {
-        const res = runStructure(item.path, ctx);
-        rolledResults.value[item.key] = res ? res.narrative : '';
-      } else {
-        const res = resolveTag(`[${item.path}${item.slug ? '#' + item.slug : ''}]`, 0, ctx);
-        rolledResults.value[item.key] = res.text;
-      }
+      const res = resolveTag(`[${item.path}${item.slug ? '#' + item.slug : ''}]`, 0, ctx);
+      rolledResults.value[item.key] = res.text;
     };
 
     const rollOracle = (id: string) => {

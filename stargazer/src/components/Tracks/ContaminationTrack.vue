@@ -11,20 +11,6 @@
       </div>
 
       <div class="row items-center q-gutter-xs">
-        <q-btn-toggle
-          dense
-          unelevated
-          no-caps
-          size="xs"
-          toggle-color="positive"
-          :model-value="data.protectedSteps || 0"
-          @update:model-value="(val) => setProtected(val as 0 | 2 | 3)"
-          :options="[
-            { label: 'Exposto', value: 0 },
-            { label: 'Protegido (-2)', value: 2 },
-            { label: 'Blindado (-3)', value: 3 },
-          ]"
-        />
         <q-btn
           dense
           flat
@@ -78,36 +64,6 @@
       <q-btn :icon="notesIcon" flat dense :size="btnSize" @click="showNotes = !showNotes" />
     </div>
 
-    <div class="row items-center justify-between q-gutter-xs q-mt-sm">
-      <div class="row items-center q-gutter-xs">
-        <q-btn
-          outline
-          dense
-          no-caps
-          size="sm"
-          color="positive"
-          icon="mdi-medical-bag"
-          label="Curar Contaminação (-1X ou -1 caixa)"
-          :disable="data.blocks === 0 && totalTicks === 0"
-          @click="treatContamination(0)"
-        />
-        <q-btn
-          outline
-          dense
-          no-caps
-          size="sm"
-          color="info"
-          icon="mdi-flask-outline"
-          label="Usar RadAway (-1 caixa extra)"
-          :disable="data.blocks === 0 && totalTicks === 0"
-          @click="treatContamination(1)"
-        />
-      </div>
-      <span v-if="effectiveDiff === 0" class="text-caption text-positive wf-mono">
-        Exposição anulada pela proteção
-      </span>
-    </div>
-
     <div v-if="showNotes" class="q-mt-sm">
       <i-input v-model="data.notes" autogrow :label="$t('common.notes')" @update:model-value="updateValue" />
     </div>
@@ -157,7 +113,6 @@ import { moveRoll } from 'src/lib/roll';
 import {
   CONTAMINATION_TICKS,
   addContaminationTicks,
-  applyContaminationTreatment,
   clampHealthToContamination,
   getContaminationTotalTicks,
 } from 'src/lib/wasteforgedHelpers';
@@ -189,20 +144,8 @@ export default defineComponent({
 
     const totalTicks = computed(() => getContaminationTotalTicks(data.value));
 
-    const effectiveDiff = computed((): number => {
-      const prot = data.value.protectedSteps || 0;
-      if (prot === 0) return data.value.difficulty;
-      if (data.value.difficulty === 5) return Math.max(1, data.value.difficulty - prot);
-      return Math.max(0, data.value.difficulty - prot);
-    });
-
     const showCollapseDialog = ref(false);
     const collapseRollText = ref('');
-
-    const setProtected = (val: 0 | 2 | 3) => {
-      data.value.protectedSteps = val;
-      updateValue();
-    };
 
     const adjustBlocks = (delta: number) => {
       data.value.blocks = Math.max(0, Math.min(5, (data.value.blocks || 0) + delta));
@@ -216,12 +159,7 @@ export default defineComponent({
     };
 
     const increment = () => {
-      const eff = effectiveDiff.value;
-      if (eff === 0) {
-        $q.notify({ message: 'Exposição bloqueada pela proteção (-2/-3 ranques).', color: 'positive', timeout: 1500 });
-        return;
-      }
-      const ticks = CONTAMINATION_TICKS[eff] || 1;
+      const ticks = CONTAMINATION_TICKS[data.value.difficulty] || 1;
       const res = addContaminationTicks(campaign.data.character, ticks);
       if (res.cellularCollapseTriggered) {
         collapseRollText.value = '';
@@ -239,19 +177,6 @@ export default defineComponent({
           ticks--;
         }
       }
-      updateValue();
-    };
-
-    const treatContamination = (extraBoxes: number) => {
-      const { removedBlocks, removedTicks } = applyContaminationTreatment(campaign.data.character, extraBoxes);
-      const parts: string[] = [];
-      if (removedBlocks > 0) parts.push(`-${removedBlocks} Bloqueio(s) X`);
-      if (removedTicks > 0) parts.push(`-${removedTicks} marca(s)`);
-      $q.notify({
-        message: parts.length ? `Tratamento aplicado: ${parts.join(' e ')}.` : 'Nenhuma contaminação para remover.',
-        color: 'positive',
-        timeout: 1800,
-      });
       updateValue();
     };
 
@@ -283,7 +208,6 @@ export default defineComponent({
     return {
       data,
       totalTicks,
-      effectiveDiff,
       btnSize,
       diffOpts,
       boxIcon,
@@ -291,12 +215,10 @@ export default defineComponent({
       notesIcon,
       showCollapseDialog,
       collapseRollText,
-      setProtected,
       adjustBlocks,
       toggleBox,
       increment,
       decrement,
-      treatContamination,
       rollCollapse,
       updateValue,
     };

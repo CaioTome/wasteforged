@@ -152,7 +152,7 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     await nameMenu.locator('.q-item').first().click();
     await sess.page.waitForTimeout(150);
 
-    // Check Sector Generate Star System button
+    // Check Sector cell dialog: Explorar Hexágono (generateStarSystem) was removed (F1-07), individual Add still works
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
     const hexBox = await sess.page.locator('.hexmap').boundingBox();
@@ -162,13 +162,12 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     await sess.page.mouse.click(hexBox.x + 80, hexBox.y + 80);
     const cellDlg = sess.page.locator('.q-dialog:visible').last();
     await cellDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await cellDlg.locator('button:has(i.mdi-creation)').first().click();
-    await sess.page.waitForTimeout(250);
-    const cellSaved = await waitForIdb(sess.page, 'campaign', (r) => {
-      const cells = Object.values(r[0]?.sectors?.[0]?.cells || {});
-      return cells.some((c) => c.stars?.length > 0 && c.planets?.length > 0);
-    });
-    assert.ok(Object.values(cellSaved[0].sectors[0].cells).some((c) => c.stars?.length > 0));
+    assert.equal(
+      await cellDlg.locator('button:has(i.mdi-creation)').count(),
+      0,
+      'Explorar Hexágono button must be removed (F1-07)'
+    );
+    await cellDlg.locator('input').first().fill('Sanctuary');
     await cellDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDlg.waitFor({ state: 'hidden', timeout: 5000 });
 
@@ -243,12 +242,11 @@ test('T5-04: Combat UI Overhaul, Tension Clocks, Foes & Suffer Moves Resist vs A
     );
     assert.equal(saved[0].character.tracks.health.value, 4);
 
-    // 4. Character page Suffer dialog trigger
+    // 4. Character page should not render removed Suffer / Sojourn buttons (F1-02)
     await sess.page.locator('a[href="#/"]').click();
-    await sess.page.locator('button:has-text("Sofrer")').first().click();
-    const sufferDlg = sess.page.locator('.q-dialog:visible .suffer-dialog-card');
-    await sufferDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await sufferDlg.locator('button:has(.q-icon:text-is("close"))').click();
+    await sess.page.waitForTimeout(150);
+    assert.equal(await sess.page.locator('button:has-text("Sofrer")').count(), 0);
+    assert.equal(await sess.page.locator('button:has-text("Estadiar")').count(), 0);
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -454,17 +452,19 @@ test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInpu
   }
 });
 
-test('T5-07: Wasteforged Mechanics (Contaminação, Sucata, Drogas, Estadia & Estruturas/Rádio)', async () => {
+test('T5-07: Wasteforged Mechanics (Contaminação, Sucata & Rádio/Oráculos)', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
 
-    // 1. ContaminationTrack present and updates WasteforgedDB
+    // 1. ContaminationTrack & ScrapLedger present; Chems, RadAway, Curar Contaminação, Exposto/Protegido/Blindado removed (F1)
     const pageText = await sess.page.locator('.q-page').innerText();
     assert.match(pageText, /Contaminação/i);
     assert.match(pageText, /Sucata & Manutenção/i);
-    assert.match(pageText, /Fármacos & Kit Médico/i);
+    assert.doesNotMatch(pageText, /Fármacos & Kit Médico/i);
+    assert.doesNotMatch(pageText, /Usar RadAway|Curar Contaminação/i);
+    assert.doesNotMatch(pageText, /Exposto|Protegido \(-2\)|Blindado \(-3\)/i);
 
     // Increase Contamination tick via track increment button (+) and verify WasteforgedDB updates
     const contamCard = sess.page.locator('.q-page .wf-tactical-card').filter({ hasText: /Contaminação/i }).first();
@@ -484,24 +484,12 @@ test('T5-07: Wasteforged Mechanics (Contaminação, Sucata, Drogas, Estadia & Es
       await sess.page.locator('button:has-text("Adicionar")').last().click().catch(() => {});
     }
 
-    // 3. Open Estadiar no Enclave modal
-    await sess.page.locator('button:has-text("Estadiar no Enclave")').first().click();
-    const stayDlg = sess.page.locator('.q-dialog:visible').last();
-    await stayDlg.waitFor({ state: 'visible', timeout: 5000 });
-    assert.match(await stayDlg.innerText(), /Estadiar no Enclave/i);
-    await stayDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
-    await stayDlg.waitFor({ state: 'hidden', timeout: 5000 });
-
-    // 4. Estruturas drawer (Alt+E) + Rádio do Ermo
-    await sess.page.keyboard.press('Alt+e');
+    // 3. Right drawer (Alt+O) shows Oráculos and no Estruturas (F1-06)
+    await sess.page.keyboard.press('Alt+o');
     await sess.page.waitForTimeout(250);
     const rightTxt = await sess.page.locator('#rightDrawer').innerText();
-    assert.match(rightTxt, /ESTRUTURAS/i);
-    const radioBtn = sess.page.locator('#rightDrawer button:has-text("Rádio do Ermo"), #rightDrawer button:has-text("Sintonizar")').first();
-    if (await radioBtn.isVisible().catch(() => false)) {
-      await radioBtn.click();
-      await sess.page.waitForTimeout(200);
-    }
+    assert.doesNotMatch(rightTxt, /ESTRUTURAS/i);
+    assert.match(rightTxt, /ORÁCULOS/i);
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

@@ -330,7 +330,7 @@
                 </q-chip>
 
                 <q-btn
-                  v-if="alert.oracle && !alert.oracleResult && !alert.structureTwist"
+                  v-if="alert.oracle && !alert.oracleResult"
                   unelevated
                   dense
                   size="sm"
@@ -339,17 +339,6 @@
                   icon="mdi-dice-multiple"
                   :label="$t(alert.oracle === 'payThePrice' ? 'combat.result.rollPayThePrice' : 'combat.result.rollDecisiveTable')"
                   @click="$emit('roll-oracle', alert.id)"
-                />
-                <q-btn
-                  v-if="alert.oracle === 'payThePrice' && !alert.oracleResult && !alert.structureTwist"
-                  outline
-                  dense
-                  no-caps
-                  size="sm"
-                  color="warning"
-                  icon="mdi-flash"
-                  :label="$t('combat.result.generateTwist')"
-                  @click="$emit('roll-twist', alert.id)"
                 />
               </div>
             </div>
@@ -375,19 +364,6 @@
               <q-btn flat dense round size="xs" icon="mdi-refresh" @click="$emit('roll-oracle', alert.id)">
                 <q-tooltip>{{ $t('combat.result.rerollOracle') }}</q-tooltip>
               </q-btn>
-            </div>
-
-            <div v-if="alert.structureTwist" class="q-mt-xs q-pa-xs rounded-borders oracle-result-box q-gutter-y-xs">
-              <div class="row items-center justify-between">
-                <q-badge color="warning" text-color="dark" class="text-weight-bold">⚡ Reviravolta Jogável</q-badge>
-                <q-btn flat dense round size="xs" icon="mdi-refresh" @click="$emit('roll-twist', alert.id)">
-                  <q-tooltip>{{ $t('combat.result.rerollOracle') }}</q-tooltip>
-                </q-btn>
-              </div>
-              <div class="text-body2">{{ alert.structureTwist.narrative }}</div>
-              <div v-if="alert.structureTwist.weirdness" class="text-caption text-light-green-4">
-                {{ alert.structureTwist.weirdness }}
-              </div>
             </div>
           </div>
         </div>
@@ -468,7 +444,6 @@ export default defineComponent({
     burn: () => true,
     'select-choice': (groupId: string, optionId: string) => Boolean(groupId && optionId),
     'roll-oracle': (alertId: string) => Boolean(alertId),
-    'roll-twist': (alertId: string) => Boolean(alertId),
     'trigger-contamination': () => true,
     'focus-suffer': () => true,
     'trigger-threshold': (moveId: ThresholdMoveId, assetIdx?: number, groupId?: string) =>

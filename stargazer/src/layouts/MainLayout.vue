@@ -22,21 +22,6 @@
           <q-tooltip>{{ $t('nav.toggleDelete') }}</q-tooltip>
         </q-toggle>
 
-        <template v-if="$q.screen.gt.xs">
-          <q-btn dense flat color="primary" icon="mdi-sitemap" @click="jumpToRightSection('structures')">
-            <q-tooltip>{{ $t('nav.structuresHeader') }} (Alt+E)</q-tooltip>
-          </q-btn>
-          <q-btn dense flat color="primary" icon="mdi-dice-multiple" @click="jumpToRightSection('oracles')">
-            <q-tooltip>{{ $t('nav.oraclesHeader') }} (Alt+O)</q-tooltip>
-          </q-btn>
-          <q-btn dense flat color="primary" icon="mdi-file-document-multiple" @click="jumpToRightSection('moves')">
-            <q-tooltip>{{ $t('nav.movesHeader') }} (Alt+M)</q-tooltip>
-          </q-btn>
-          <q-btn dense flat color="primary" icon="mdi-book-open-variant" @click="jumpToRightSection('reference')">
-            <q-tooltip>{{ $t('nav.referenceHeader') }} (Alt+R)</q-tooltip>
-          </q-btn>
-        </template>
-
         <q-btn dense flat color="primary" icon="edit_note" @click="toggleRightDrawer">
           <q-tooltip>{{ $t('nav.toggleRightDrawer') }} (Ctrl+B)</q-tooltip>
         </q-btn>
@@ -345,16 +330,6 @@
           flat
           no-caps
           size="sm"
-          icon="mdi-sitemap"
-          :label="$t('nav.structuresHeader')"
-          :color="activeRightSection === 'structures' ? 'primary' : 'white'"
-          @click="jumpToRightSection('structures')"
-        />
-        <q-btn
-          dense
-          flat
-          no-caps
-          size="sm"
           icon="mdi-dice-multiple"
           :label="$t('nav.oraclesHeader')"
           :color="activeRightSection === 'oracles' ? 'primary' : 'white'"
@@ -395,15 +370,6 @@
 
       <!-- right drawer content -->
       <div class="row">
-        <q-expansion-item v-model="structuresOpen" class="col-12" id="structures">
-          <template v-slot:header>
-            <div class="text-h4 sf-header col-grow">{{ $t('nav.structuresHeader') }}</div>
-          </template>
-          <wasteforged-structures class="q-pl-sm q-pr-sm" />
-        </q-expansion-item>
-      </div>
-
-      <div class="row">
         <q-expansion-item v-model="oraclesOpen" class="col-12" id="oracles">
           <template v-slot:header>
             <div class="text-h4 sf-header col-grow">{{ $t('nav.oraclesHeader') }}</div>
@@ -434,9 +400,6 @@
       <journal v-if="!config.data.journalTab" />
 
       <q-fab color="primary" icon="keyboard_arrow_left" direction="left" class="journal-to-top">
-        <q-fab-action color="primary" @click="jumpToRightSection('structures')" icon="mdi-sitemap">
-          <q-tooltip>{{ $t('nav.structuresHeader') }}</q-tooltip>
-        </q-fab-action>
         <q-fab-action color="primary" @click="jumpToRightSection('oracles')" icon="mdi-dice-multiple">
           <q-tooltip>{{ $t('nav.scrollToOracles') }}</q-tooltip>
         </q-fab-action>
@@ -714,7 +677,6 @@ import { useAssets } from 'src/store/assets';
 import { useQuasar, scroll } from 'quasar';
 
 import Oracles from 'src/components/Oracles/Oracles.vue';
-import WasteforgedStructures from 'src/components/Oracles/WasteforgedStructures.vue';
 import Moves from 'src/components/Moves/Moves.vue';
 import Roller from 'src/components/Widgets/Roller.vue';
 import Journal from 'src/components/Journal/Journal.vue';
@@ -726,10 +688,9 @@ import { useOracles } from 'src/store/oracles';
 type PipTabId = 'stat' | 'inv' | 'data' | 'map' | 'radio';
 
 export default defineComponent({
-  components: { WasteforgedStructures, Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal, PipIcon },
+  components: { Oracles, Moves, Roller, Journal, ReferenceDictionary, QuickSearchModal, PipIcon },
   setup() {
     const leftDrawerOpen = ref(false);
-    const structuresOpen = ref(true);
     const oraclesOpen = ref(false);
     const movesOpen = ref(false);
     const referenceOpen = ref(false);
@@ -879,10 +840,7 @@ export default defineComponent({
       }
 
       if (e.altKey && !e.ctrlKey && !e.metaKey) {
-        if (lower === 'e') {
-          e.preventDefault();
-          jumpToRightSection('structures');
-        } else if (lower === 'o') {
+        if (lower === 'o') {
           e.preventDefault();
           jumpToRightSection('oracles');
         } else if (lower === 'm') {
@@ -933,7 +891,6 @@ export default defineComponent({
 
     watch(rightSectionTrigger, () => {
       const sec = activeRightSection.value;
-      if (sec === 'structures') structuresOpen.value = true;
       if (sec === 'oracles') oraclesOpen.value = true;
       if (sec === 'moves') movesOpen.value = true;
       if (sec === 'reference') referenceOpen.value = true;
@@ -1007,7 +964,6 @@ export default defineComponent({
 
       rightDrawerOpen,
       activeRightSection,
-      structuresOpen,
       oraclesOpen,
       movesOpen,
       referenceOpen,

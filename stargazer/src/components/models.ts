@@ -203,7 +203,6 @@ export interface IContaminationTrack {
   difficulty: 1 | 2 | 3 | 4 | 5;
   boxes: number[];
   blocks: number;
-  protectedSteps?: 0 | 2 | 3;
   notes?: string;
 }
 
@@ -221,14 +220,6 @@ export interface IScrapLedger {
   entries: IScrapEntry[];
   cappedBuyUsed?: boolean;
   detailedMode?: boolean;
-}
-
-export interface IChemState {
-  combatChemActive: boolean;
-  activeStat?: keyof IStats;
-  stimpaks?: number;
-  radAways?: number;
-  radXs?: number;
 }
 
 export type FactionStanding = -2 | -1 | 0 | 1 | 2;
@@ -307,7 +298,6 @@ export interface ICharacter {
   wealth?: IWealthTrack;
   contamination?: IContaminationTrack;
   scrapLedger?: IScrapLedger;
-  chems?: IChemState;
   clocks: IClock[];
   gear: string;
   assets: ISGAsset[];

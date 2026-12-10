@@ -147,28 +147,6 @@
       >
         <q-tooltip>{{ $t('combat.moveTitles.sacrificeResources') }}</q-tooltip>
       </q-btn>
-      <q-btn
-        flat
-        dense
-        no-caps
-        size="sm"
-        color="primary"
-        icon="mdi-campfire"
-        class="q-ml-xs"
-        :label="$t('character.sojournBtn')"
-        @click="sojournOpen = true"
-      />
-      <q-btn
-        flat
-        dense
-        no-caps
-        size="sm"
-        color="negative"
-        icon="mdi-alert-outline"
-        class="q-ml-xs"
-        :label="$t('combat.suffer.openDialogBtn')"
-        @click="openSuffer()"
-      />
     </div>
     <div v-else>
       <div class="row justify-between items-center">
@@ -219,38 +197,12 @@
           @click="openSuffer('sacrificeResources')"
         />
       </div>
-
-      <div class="row justify-end q-gutter-xs q-my-xs">
-        <q-btn
-          outline
-          dense
-          no-caps
-          size="sm"
-          color="primary"
-          icon="mdi-campfire"
-          :label="$t('character.sojournBtn')"
-          @click="sojournOpen = true"
-        />
-        <q-btn
-          outline
-          dense
-          no-caps
-          size="sm"
-          color="negative"
-          icon="mdi-alert-outline"
-          :label="$t('combat.suffer.openDialogBtn')"
-          @click="openSuffer()"
-        />
-      </div>
     </div>
 
     <q-separator />
 
     <!-- Stats -->
     <stats class="q-mt-md" v-model="campaign.data.character.stats" />
-
-    <!-- Chems & Medical Kit -->
-    <chems-bar class="q-mt-md" @suffer-stress="openSuffer('endureStress')" />
 
     <!-- Contamination Track -->
     <contamination-track
@@ -297,7 +249,6 @@
     </div>
 
     <suffer-move-dialog v-model="sufferDialogOpen" :initial-move="sufferInitialMove" />
-    <sojourn-modal v-model="sojournOpen" />
   </q-page>
 </template>
 
@@ -308,7 +259,6 @@ import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 import { recalculateMomentumLimits } from 'src/lib/tracks';
 import {
-  NewChemState,
   NewContaminationTrack,
   NewScrapLedger,
   getEffectiveContaminationBlocks,
@@ -319,11 +269,9 @@ import ResourceTrack from 'src/components/Tracks/ResourceTrack.vue';
 import LegacyTrack from 'src/components/Tracks/LegacyTrack.vue';
 import ContaminationTrack from 'src/components/Tracks/ContaminationTrack.vue';
 import ScrapLedger from 'src/components/Tracks/ScrapLedger.vue';
-import ChemsBar from 'src/components/Widgets/ChemsBar.vue';
 import IInput from 'src/components/Widgets/IInput.vue';
 import NameInput from 'src/components/Widgets/NameInput.vue';
 import SufferMoveDialog from 'src/components/Combat/SufferMoveDialog.vue';
-import SojournModal from 'src/components/Widgets/SojournModal.vue';
 import { SufferMoveId } from 'src/components/Combat/types';
 
 export default defineComponent({
@@ -333,12 +281,10 @@ export default defineComponent({
     ResourceTrack,
     ContaminationTrack,
     ScrapLedger,
-    ChemsBar,
     Stats,
     IInput,
     NameInput,
     SufferMoveDialog,
-    SojournModal,
   },
   setup() {
     const campaign = useCampaign();
@@ -348,14 +294,10 @@ export default defineComponent({
     if (!campaign.data.character.scrapLedger) {
       campaign.data.character.scrapLedger = NewScrapLedger();
     }
-    if (!campaign.data.character.chems) {
-      campaign.data.character.chems = NewChemState();
-    }
 
     const effectiveBlocked = computed(() => getEffectiveContaminationBlocks(campaign.data.character));
     const sufferDialogOpen = ref(false);
     const sufferInitialMove = ref<SufferMoveId | undefined>(undefined);
-    const sojournOpen = ref(false);
 
     const openSuffer = (move?: SufferMoveId): void => {
       sufferInitialMove.value = move;
@@ -378,7 +320,6 @@ export default defineComponent({
       effectiveBlocked,
       sufferDialogOpen,
       sufferInitialMove,
-      sojournOpen,
       openSuffer,
 
       markImpact,

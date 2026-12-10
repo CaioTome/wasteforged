@@ -1337,14 +1337,14 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F10-05: Right drawer (Estruturas, Oracles, Moves, Journal) & Dice Roller in PT-BR', async () => {
+  test('T1-F10-05: Right drawer (Oracles, Moves, Journal) & Dice Roller in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const rightText = await sess.page.locator('#rightDrawer').innerText();
       assert.doesNotMatch(rightText, /\bORACLES\b|\bMOVES\b|\bJOURNAL\b/);
-      assert.match(rightText, /ESTRUTURAS/i);
+      assert.doesNotMatch(rightText, /ESTRUTURAS/i);
       assert.match(rightText, /ORÁCULOS/i);
       assert.match(rightText, /MOVIMENTOS/i);
       assert.match(rightText, /DIÁRIO/i);

@@ -71,7 +71,7 @@ const REFERENCE_EN: IReferenceSection[] = [
       },
       {
         title: 'Weirdness Die (1d10)',
-        summary: 'Extra d10 rolled on root Structures/Oracles (depth === 0).',
+        summary: 'Extra d10 rolled on root Oracles (depth === 0).',
         details: 'Triggers an anomalous/mutant twist according to the campaign Weirdness Mode (e.g. 10 = 10%, 9–10 = 20%).',
       },
     ],
@@ -96,7 +96,7 @@ const REFERENCE_EN: IReferenceSection[] = [
       },
       {
         title: 'Tormented / Doomed / Indebted',
-        summary: 'Burdens (Tormented covers chem addiction).',
+        summary: 'Burdens.',
       },
       {
         title: 'Battered / Irreparable (Vehicle)',
@@ -170,7 +170,7 @@ const REFERENCE_PT: IReferenceSection[] = [
   },
   {
     id: 'contamination',
-    title: 'Contaminação, Bloqueios X e Fármacos',
+    title: 'Contaminação e Bloqueios X',
     icon: 'mdi-radioactive',
     items: [
       {
@@ -184,18 +184,6 @@ const REFERENCE_PT: IReferenceSection[] = [
         summary: 'Ao atingir 40 marcas, soma +1 Bloqueio (X) na ponta direita da Saúde e reinicia mantendo o excedente.',
         details:
           'Cada Bloqueio X reduz o teto efetivo da Saúde em 1 ponto. Ao atingir 5 Bloqueios, aciona Colapso Celular (ou Surto Feral no caso de Ghoul).',
-      },
-      {
-        title: 'Proteção (-2 Ranques) & Ghoul',
-        summary: 'Power Armor energizada, traje hermético ou Rad-X reduzem a exposição em 2 ranques para baixo.',
-        details:
-          'Ghouls ignoram os 2 primeiros Bloqueios (X) na Saúde e, 1×/cena ao encher 40 marcas, podem zerar a barra para recuperar +1 Saúde em vez de marcar X.',
-      },
-      {
-        title: 'Tratamento & Descontaminação',
-        summary: 'Curar remove 1 Bloqueio (X) ou 1 caixa (4 marcas) sem zerar o progresso acumulado restante.',
-        details:
-          'RadAway remove +1 caixa extra imediatamente. Fármacos de Combate dão +1 em 1 atributo na cena, mas impõem Suportar Estresse (-1) ao encerrar a cena ou na 1ª Falha.',
       },
     ],
   },
@@ -224,7 +212,7 @@ const REFERENCE_PT: IReferenceSection[] = [
   },
   {
     id: 'weirdness',
-    title: 'Dado de Bizarrices & Estruturas',
+    title: 'Dado de Bizarrices',
     icon: 'mdi-biohazard',
     items: [
       {

@@ -25,7 +25,6 @@
           @burn="ui.burnMomentum"
           @select-choice="ui.selectChoice"
           @roll-oracle="ui.rollAlertOracle"
-          @roll-twist="ui.triggerPayThePriceTwist"
           @trigger-threshold="ui.triggerThresholdMove"
           @mark-cursed="ui.markVehicleCursed"
         />
@@ -73,8 +72,8 @@ export default defineComponent({
       ui.triggerSufferMove(moveId, severity, assetIdx, { rollToResist });
     };
 
-    const onSufferContamination = (rank: 1 | 2 | 3 | 4 | 5, protectedSteps: number): void => {
-      ui.triggerContaminationSuffer(rank, protectedSteps);
+    const onSufferContamination = (rank: 1 | 2 | 3 | 4 | 5): void => {
+      ui.triggerContaminationSuffer(rank);
     };
 
     return {

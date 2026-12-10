@@ -1,6 +1,5 @@
 import {
   ICharacter,
-  IChemState,
   IContaminationTrack,
   IScrapLedger,
   IWealthTrack,
@@ -18,7 +17,6 @@ export const NewContaminationTrack = (): IContaminationTrack => ({
   difficulty: 1,
   boxes: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   blocks: 0,
-  protectedSteps: 0,
   notes: '',
 });
 
@@ -27,10 +25,6 @@ export const NewScrapLedger = (): IScrapLedger => ({
   entries: [],
   cappedBuyUsed: false,
   detailedMode: true,
-});
-
-export const NewChemState = (): IChemState => ({
-  combatChemActive: false,
 });
 
 export const getEffectiveContaminationBlocks = (character: ICharacter): number => {
@@ -63,51 +57,6 @@ export const setContaminationBoxesFromTicks = (track: IContaminationTrack, total
     track.boxes[i] = fill;
     rem -= fill;
   }
-};
-
-export const applyContaminationTreatment = (
-  character: ICharacter,
-  extraBoxes = 0
-): { removedBlocks: number; removedTicks: number } => {
-  if (!character.contamination) {
-    character.contamination = NewContaminationTrack();
-  }
-  const cont = character.contamination;
-  let removedBlocks = 0;
-  let removedTicks = 0;
-
-  // Movimento Curar: remove 1 Bloqueio X (se > 0) ou 1 caixa (4 marcas) sem zerar o progresso restante
-  if (cont.blocks > 0) {
-    cont.blocks = Math.max(0, cont.blocks - 1);
-    removedBlocks += 1;
-  } else {
-    const curTicks = getContaminationTotalTicks(cont);
-    const nextTicks = Math.max(0, curTicks - 4);
-    removedTicks += curTicks - nextTicks;
-    setContaminationBoxesFromTicks(cont, nextTicks);
-  }
-
-  // Caixas extras (ex.: RadAway)
-  if (extraBoxes > 0) {
-    const curTicks = getContaminationTotalTicks(cont);
-    const needed = extraBoxes * 4;
-    if (curTicks >= needed) {
-      setContaminationBoxesFromTicks(cont, curTicks - needed);
-      removedTicks += needed;
-    } else {
-      const leftover = needed - curTicks;
-      removedTicks += curTicks;
-      setContaminationBoxesFromTicks(cont, 0);
-      if (cont.blocks > 0 && leftover >= 4) {
-        const extraBlocks = Math.min(cont.blocks, Math.floor(leftover / 4));
-        cont.blocks -= extraBlocks;
-        removedBlocks += extraBlocks;
-      }
-    }
-  }
-
-  clampHealthToContamination(character);
-  return { removedBlocks, removedTicks };
 };
 
 export const addContaminationTicks = (

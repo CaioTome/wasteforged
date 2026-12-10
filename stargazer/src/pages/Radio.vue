@@ -20,10 +20,6 @@
       <oracles />
     </div>
 
-    <div v-show="activeTab === 'structures'" class="pip-radio-panel">
-      <wasteforged-structures />
-    </div>
-
     <div v-show="activeTab === 'moves'" class="pip-radio-panel">
       <moves />
     </div>
@@ -37,18 +33,16 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
 import Oracles from 'src/components/Oracles/Oracles.vue';
-import WasteforgedStructures from 'src/components/Oracles/WasteforgedStructures.vue';
 import Moves from 'src/components/Moves/Moves.vue';
 import ReferenceDictionary from 'src/components/Reference/ReferenceDictionary.vue';
 import PipIcon from 'src/components/Widgets/PipIcon.vue';
 
-type RadioTabId = 'oracles' | 'structures' | 'moves' | 'reference';
+type RadioTabId = 'oracles' | 'moves' | 'reference';
 
 export default defineComponent({
   name: 'RadioPage',
   components: {
     Oracles,
-    WasteforgedStructures,
     Moves,
     ReferenceDictionary,
     PipIcon,
@@ -58,7 +52,6 @@ export default defineComponent({
 
     const radioTabs: Array<{ id: RadioTabId; labelKey: string; icon: string }> = [
       { id: 'oracles', labelKey: 'nav.subTabs.frequencies', icon: 'fo4:marker/radio-signal' },
-      { id: 'structures', labelKey: 'nav.subTabs.structures', icon: 'fo4:marker/radio-tower' },
       { id: 'moves', labelKey: 'nav.subTabs.moves', icon: 'mdi-file-document-multiple' },
       { id: 'reference', labelKey: 'nav.subTabs.reference', icon: 'mdi-book-open-variant' },
     ];

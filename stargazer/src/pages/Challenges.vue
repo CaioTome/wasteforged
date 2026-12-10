@@ -26,16 +26,6 @@
               label="📻 Rádio do Ermo"
               @click.stop="tuneSessionRadio"
             />
-            <q-btn
-              outline
-              dense
-              no-caps
-              size="sm"
-              color="primary"
-              icon="mdi-campfire"
-              :label="$t('character.sojournBtn')"
-              @click.stop="sojournOpen = true"
-            />
             <q-btn icon="add_circle" flat dense @click.stop="addVow" />
           </div>
         </q-item-section>
@@ -115,7 +105,6 @@
         <clocks class="q-mb-sm" all />
       </div>
     </q-expansion-item>
-    <sojourn-modal v-model="sojournOpen" />
   </q-page>
 </template>
 
@@ -125,7 +114,6 @@ import { defineComponent, ref } from 'vue';
 
 import ProgressTrack from 'src/components/Tracks/ProgressTrack.vue';
 import Clocks from 'src/components/Tracks/Clocks.vue';
-import SojournModal from 'src/components/Widgets/SojournModal.vue';
 import { NewClock, NewProgressTrack } from 'src/lib/tracks';
 import { useConfig } from 'src/store/config';
 import { useQuasar } from 'quasar';
@@ -133,7 +121,7 @@ import { tuneWastelandRadio } from 'src/lib/structures';
 
 export default defineComponent({
   name: 'Challenges',
-  components: { ProgressTrack, Clocks, SojournModal },
+  components: { ProgressTrack, Clocks },
   setup() {
     const campaign = useCampaign();
     const config = useConfig();
@@ -150,7 +138,6 @@ export default defineComponent({
     const vowsOpen = ref(true);
     const progressOpen = ref(true);
     const clocksOpen = ref(true);
-    const sojournOpen = ref(false);
 
     const addVow = () => {
       vowsOpen.value = true;
@@ -177,7 +164,6 @@ export default defineComponent({
       vowsOpen,
       progressOpen,
       clocksOpen,
-      sojournOpen,
       tuneSessionRadio,
       addVow,
       removeVow,

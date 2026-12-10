@@ -19,24 +19,15 @@ export interface IWasteforgedSubtable {
   rows: IWasteforgedRow[];
 }
 
-export interface IWasteforgedStructureTemplate {
-  fields: Array<{ name: string; ref: string }>;
-  narrative: string;
-  flowMarkdown?: string;
-  weirdnessRef?: string;
-}
-
 export interface IWasteforgedOracleFile {
   id: string;
   path: string;
   title: string;
-  origem: 'ironsworn-base' | 'ashes-inspired' | 'estruturas';
-  categoria?: 'missoes' | 'exploracao' | 'interacao-social';
-  tipo: 'oraculo' | 'oraculo-mestre' | 'estrutura-mestre' | 'estrutura-missao' | 'estrutura-cena';
+  origem: 'ironsworn-base' | 'ashes-inspired';
+  tipo: 'oraculo' | 'oraculo-mestre';
   dado: string;
   dado_bizarrices: boolean;
   subtables: IWasteforgedSubtable[];
-  structureTemplate?: IWasteforgedStructureTemplate;
 }
 
 export interface IStructureContext {
@@ -55,46 +46,15 @@ export interface IResolvedTagResult {
   weirdness?: IWeirdnessRollResult;
 }
 
-export interface IStructureFieldResult {
-  name: string;
-  ref: string;
-  value: string;
-}
-
-export interface IStructureRunResult {
-  file: IWasteforgedOracleFile;
-  fields: IStructureFieldResult[];
-  narrative: string;
-  flowMarkdown?: string;
-  weirdness?: IWeirdnessRollResult;
-}
-
-export interface ICombinatorialEncounterResult {
-  category: string;
-  scale: string;
-  modifier: string;
-  motivation: string;
-  bossTrait?: string;
-  weirdness?: IWeirdnessRollResult;
-}
-
 export const ALL_WASTEFORGED_FILES: IWasteforgedOracleFile[] = rawStructures as unknown as IWasteforgedOracleFile[];
 
 const FILE_BY_PATH = new Map<string, IWasteforgedOracleFile>(
   ALL_WASTEFORGED_FILES.map((f) => [f.path, f])
 );
 
-const TAG_REF_RE = /\[((?:ironsworn-base|ashes-inspired|estruturas\/(?:missoes|exploracao|interacao-social))\/[a-z0-9-]+)(?:#([a-z0-9-]+))?\]/g;
+const TAG_REF_RE = /\[((?:ironsworn-base|ashes-inspired)\/[a-z0-9-]+)(?:#([a-z0-9-]+))?\]/g;
 
-export const STRUCTURE_FILES = ALL_WASTEFORGED_FILES.filter(
-  (f) => f.origem === 'estruturas' && Boolean(f.structureTemplate)
-);
-
-export const ORACLE_FILES = ALL_WASTEFORGED_FILES.filter((f) => f.origem !== 'estruturas' && f.subtables.length > 0);
-
-export function getStructureFile(filePath: string): IWasteforgedOracleFile | undefined {
-  return FILE_BY_PATH.get(filePath);
-}
+export const ORACLE_FILES = ALL_WASTEFORGED_FILES.filter((f) => f.subtables.length > 0);
 
 export function sanitizeResolvedValue(text: string): string {
   return text
@@ -239,115 +199,6 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
 
   return {
     text: sanitizeResolvedValue(output),
-    weirdness,
-  };
-}
-
-export function interpolateNarrative(template: string, fields: IStructureFieldResult[]): string {
-  let out = template;
-  for (const f of fields) {
-    const escapedName = f.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    out = out.replace(new RegExp(`\\{${escapedName}\\}`, 'g'), f.value);
-  }
-  return out;
-}
-
-export function runStructure(filePath: string, ctx?: IStructureContext): IStructureRunResult | null {
-  let file = FILE_BY_PATH.get(filePath);
-  if (!file) return null;
-
-  // Se for tabela mestra de missões, sorteia 1 das 6 estruturas de missão
-  if (file.path === 'estruturas/missoes/tabela-mestra' && file.subtables[0]) {
-    const picked = pickRowFromSubtable(file.subtables[0]);
-    const match = TAG_REF_RE.exec(picked.row.text);
-    TAG_REF_RE.lastIndex = 0;
-    if (match) {
-      const targetFile = FILE_BY_PATH.get(match[1]);
-      if (targetFile) file = targetFile;
-    }
-  }
-
-  const tpl = file.structureTemplate;
-  if (!tpl) return null;
-
-  const fields: IStructureFieldResult[] = tpl.fields.map((f) => {
-    const res = resolveTag(f.ref, 1, ctx);
-    return {
-      name: f.name,
-      ref: f.ref,
-      value: res.text,
-    };
-  });
-
-  // Dado de Bizarrices estritamente em depth === 0!
-  let weirdness: IWeirdnessRollResult | undefined;
-  if (file.dado_bizarrices) {
-    const mode = ctx?.weirdnessMode ?? 'padrao';
-    weirdness = rollWeirdnessDie(mode, tpl.weirdnessRef || '[ironsworn-base/bizarrices-cursed-die]', ctx);
-  }
-
-  return {
-    file,
-    fields,
-    narrative: interpolateNarrative(tpl.narrative, fields),
-    flowMarkdown: tpl.flowMarkdown,
-    weirdness,
-  };
-}
-
-export function rerollStructureField(
-  current: IStructureRunResult,
-  fieldIndex: number,
-  ctx?: IStructureContext
-): IStructureRunResult {
-  const target = current.fields[fieldIndex];
-  if (!target) return current;
-
-  const res = resolveTag(target.ref, 1, ctx);
-  const nextFields = current.fields.map((f, idx) => (idx === fieldIndex ? { ...f, value: res.text } : f));
-  const tplNarrative = current.file.structureTemplate?.narrative || current.narrative;
-
-  return {
-    ...current,
-    fields: nextFields,
-    narrative: interpolateNarrative(tplNarrative, nextFields),
-  };
-}
-
-export function rollCombinatorialEncounter(
-  options: { categoryRef?: string; includeBossTrait?: boolean } = {},
-  ctx?: IStructureContext
-): ICombinatorialEncounterResult {
-  const catRef = options.categoryRef || '[ashes-inspired/inimigos-tabela-mestra#categoria-da-ameaca]';
-  const catRes = resolveTag(catRef, 1, ctx);
-
-  const scaleRes = resolveTag('[ashes-inspired/inimigos-tabela-mestra#tamanho-do-grupo-ranque-sugerido]', 1, ctx);
-  const modRes = resolveTag('[ashes-inspired/inimigos-modificadores-e-motivacoes#modificador-de-perigo]', 1, ctx);
-
-  let motRef = '[ashes-inspired/inimigos-modificadores-e-motivacoes#motivacoes-gerais]';
-  if (/mutante|inseto|crust|réptil|flora|canin|felin|mamífero|infectad/i.test(catRes.text)) {
-    motRef = '[ashes-inspired/inimigos-modificadores-e-motivacoes#motivacoes-especificas-mutantes]';
-  } else if (/robô|autômato|drone|torreta|servomec/i.test(catRes.text)) {
-    motRef = '[ashes-inspired/inimigos-modificadores-e-motivacoes#motivacoes-especificas-robos]';
-  } else if (/bandido|saqueador|facção|mercenário|cultista|cientista|milícia|nômade/i.test(catRes.text)) {
-    motRef = '[ashes-inspired/inimigos-modificadores-e-motivacoes#motivacoes-especificas-humanos]';
-  }
-  const motRes = resolveTag(motRef, 1, ctx);
-
-  let bossTrait: string | undefined;
-  if (options.includeBossTrait || /Lendário|Nêmesis|Chefe/i.test(modRes.text) || /Chefe/i.test(scaleRes.text)) {
-    bossTrait = resolveTag('[ashes-inspired/inimigos-modificadores-e-motivacoes#tracos-de-chefe-nemesis]', 1, ctx).text;
-  }
-
-  const mode = ctx?.weirdnessMode ?? 'padrao';
-  const weirdness = rollWeirdnessDie(mode, '[ashes-inspired/mutacoes-e-anomalias]', ctx);
-
-  return {
-    category: catRes.text,
-    scale: scaleRes.text,
-    modifier: modRes.text,
-    motivation: motRes.text,
-    bossTrait,
     weirdness,
   };
 }

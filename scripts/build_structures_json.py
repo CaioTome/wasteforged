@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compila docs/03-estruturas/ e docs/04-oraculos/ em stargazer/src/data/wasteforged-structures.json."""
+"""Compila docs/04-oraculos/ em stargazer/src/data/wasteforged-structures.json."""
 
 from __future__ import annotations
 
@@ -13,11 +13,10 @@ from typing import Any
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT_DIR / "docs"
 ORACLES_DIR = DOCS_DIR / "04-oraculos"
-STRUCTURES_DIR = DOCS_DIR / "03-estruturas"
 OUT_PATH = ROOT_DIR / "stargazer" / "src" / "data" / "wasteforged-structures.json"
 
 REF_PATTERN = re.compile(
-    r"\[((?:ironsworn-base|ashes-inspired|estruturas/(?:missoes|exploracao|interacao-social))/[a-z0-9-]+)(?:#([a-z0-9-]+))?\]"
+    r"\[((?:ironsworn-base|ashes-inspired)/[a-z0-9-]+)(?:#([a-z0-9-]+))?\]"
 )
 DICE_PATTERN = re.compile(r"\b(1d(?:4|6|8|10|12|20|100))\b", re.IGNORECASE)
 ANCHOR_PATTERN = re.compile(r"\{#([a-z0-9-]+)\}\s*$")
@@ -342,14 +341,6 @@ def main() -> int:
         rel = md_path.relative_to(ORACLES_DIR).with_suffix("").as_posix()
         origem = rel.split("/")[0]
         parsed = parse_file(md_path, rel, origem)
-        if parsed is not None:
-            entries.append(parsed)
-
-    for md_path in sorted(STRUCTURES_DIR.rglob("*.md")):
-        if md_path.name.startswith("00-"):
-            continue
-        rel = "estruturas/" + md_path.relative_to(STRUCTURES_DIR).with_suffix("").as_posix()
-        parsed = parse_file(md_path, rel, "estruturas")
         if parsed is not None:
             entries.append(parsed)
 

@@ -14,7 +14,7 @@ import {
   IVault,
 } from 'components/models';
 import { NewCampaign, NewCombatState, NewJournal, NewWealthTrack } from 'src/lib/campaign';
-import { NewChemState, NewContaminationTrack, NewScrapLedger } from 'src/lib/wasteforgedHelpers';
+import { NewContaminationTrack, NewScrapLedger } from 'src/lib/wasteforgedHelpers';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
 import { db } from 'src/lib/db';
@@ -228,9 +228,6 @@ export const useCampaign = defineStore({
           }
           if (!campaign.character.scrapLedger) {
             campaign.character.scrapLedger = NewScrapLedger();
-          }
-          if (!campaign.character.chems) {
-            campaign.character.chems = NewChemState();
           }
           if (!campaign.combat) {
             campaign.combat = NewCombatState();

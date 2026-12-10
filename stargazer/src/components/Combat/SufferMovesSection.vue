@@ -131,21 +131,6 @@
 
             <!-- Contamination Rank Controls -->
             <template v-if="move.id === 'endureContamination'">
-              <div class="row items-center justify-between q-gutter-xs q-mb-xs">
-                <q-btn-toggle
-                  dense
-                  unelevated
-                  no-caps
-                  size="xs"
-                  toggle-color="positive"
-                  v-model="contaminationProtected"
-                  :options="[
-                    { label: 'Exposto', value: 0 },
-                    { label: 'Protegido (-2)', value: 2 },
-                    { label: 'Blindado (-3)', value: 3 },
-                  ]"
-                />
-              </div>
               <div class="row q-gutter-xs">
                 <q-btn
                   v-for="r in contaminationRanks"
@@ -156,7 +141,7 @@
                   no-caps
                   class="col"
                   :label="r.label"
-                  @click="$emit('suffer-contamination', r.rank, contaminationProtected)"
+                  @click="$emit('suffer-contamination', r.rank)"
                 />
               </div>
             </template>
@@ -226,15 +211,14 @@ export default defineComponent({
       ),
     'update:selectedVehicleIdx': (idx: number) => typeof idx === 'number',
     'update:selectedCompanionIdx': (idx: number) => typeof idx === 'number',
-    'suffer-contamination': (rank: 1 | 2 | 3 | 4 | 5, protectedSteps: number) =>
-      Boolean(rank >= 1 && rank <= 5 && typeof protectedSteps === 'number'),
+    'suffer-contamination': (rank: 1 | 2 | 3 | 4 | 5) =>
+      Boolean(rank >= 1 && rank <= 5),
   },
   setup(props, { emit }) {
     const { t } = useI18n();
     const campaign = useCampaign();
     const expanded = ref(!props.collapsible);
     const rollToResist = ref(true);
-    const contaminationProtected = ref<0 | 2 | 3>(campaign.data.character.contamination?.protectedSteps || 0);
     const contaminationRanks: Array<{ rank: 1 | 2 | 3 | 4 | 5; label: string }> = [
       { rank: 1, label: `${t('tracks.difficulty.1')} (1m)` },
       { rank: 2, label: `${t('tracks.difficulty.2')} (2m)` },
@@ -378,7 +362,6 @@ export default defineComponent({
     return {
       expanded,
       rollToResist,
-      contaminationProtected,
       contaminationRanks,
       severities: SEVERITIES,
       visibleMoves,

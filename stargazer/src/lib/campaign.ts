@@ -13,7 +13,7 @@ import * as oracle from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
 import { NewSector } from './sector';
 import { NewLegacyTrack, NewProgressTrack } from './tracks';
-import { NewChemState, NewContaminationTrack, NewScrapLedger } from './wasteforgedHelpers';
+import { NewContaminationTrack, NewScrapLedger } from './wasteforgedHelpers';
 
 export const NewWealthTrack = (): IWealthTrack => {
   return {
@@ -107,7 +107,6 @@ export const NewCharacter = (): ICharacter => {
     wealth: NewWealthTrack(),
     contamination: NewContaminationTrack(),
     scrapLedger: NewScrapLedger(),
-    chems: NewChemState(),
     gear: '',
     assets: [],
   };

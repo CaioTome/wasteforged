@@ -1,17 +1,7 @@
 <template>
   <div>
-    <!-- Star System Generator & Quick Actions -->
+    <!-- Quick Actions -->
     <div class="row full-width q-gutter-xs items-center q-mb-sm">
-      <q-btn
-        color="primary"
-        outline
-        dense
-        icon="mdi-creation"
-        :label="$t('sector.generateStarSystem')"
-        @click="generateSystem"
-      >
-        <q-tooltip>{{ $t('sector.generateStarSystemTip') }}</q-tooltip>
-      </q-btn>
       <q-space />
       <q-toggle icon="mdi-cog" v-model="showControls" :label="$t('sector.moveControls')" />
     </div>
@@ -232,7 +222,6 @@ import {
   generateSighting,
   generateStar,
   generateStarship,
-  generateStarSystem,
   generateVault,
 } from 'src/lib/generators';
 
@@ -374,26 +363,6 @@ export default defineComponent({
       }
     };
 
-    const generateSystem = () => {
-      const sys = generateStarSystem(sectorRegion.value);
-      cell.value.stat = ECellStatus.Location;
-      if (!cell.value.name || cell.value.name === props.cellID) {
-        cell.value.name = sys.planet.name;
-      }
-      if (sys.markerId && !cell.value.markerId) {
-        cell.value.markerId = sys.markerId;
-      }
-      cell.value.stars.unshift(sys.star);
-      cell.value.planets.unshift(sys.planet);
-      if (sys.settlement) cell.value.settlements.unshift(sys.settlement);
-      if (sys.ship) cell.value.ships.unshift(sys.ship);
-      if (sys.derelict) cell.value.derelicts.unshift(sys.derelict);
-      if (sys.vault) cell.value.vaults.unshift(sys.vault);
-      if (sys.sighting) cell.value.sightings.unshift(sys.sighting);
-      cell.value.npcs.unshift(sys.npc);
-      ensureHooksArray().unshift(sys.hook);
-    };
-
     const rerollHook = (index: number) => {
       const next = generateMissionHook(sectorRegion.value);
       const target = ensureHooksArray()[index];
@@ -438,7 +407,6 @@ export default defineComponent({
       addOpts,
       addBlank,
       addGenerated,
-      generateSystem,
       rerollHook,
       removeHook,
       convertHookToVow,
