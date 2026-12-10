@@ -228,14 +228,15 @@ const ptBR: MessageSchema = {
     quirks: 'Peculiaridades',
     rumors: 'Rumores',
     rumours: 'Rumores',
-    standing: {
-      label: 'Reputação',
-      '-2': '-2 Caçado',
-      '-1': '-1 Hostil',
-      '0': '0 Neutro',
-      '1': '+1 Aliado',
-      '2': '+2 Idolizado',
-    },
+  },
+  reputation: {
+    title: 'Reputação',
+    fame: 'Fama',
+    infamy: 'Infâmia',
+    hint: 'Indicativo narrativo (como trilha de legado). Escala invertida: Problemático = 1 marcação · Perigoso = 2 marcações · Formidável = 1 caixa · Extremo = 2 caixas · Épico = 3 caixas.',
+    empty: 'Nenhuma facção registrada. Adicione ou gere uma facção acima para acompanhar sua Fama e Infâmia.',
+    addTicks: 'Adicionar marcações em {track}',
+    removeTicks: 'Remover marcações de {track}',
   },
   relationships: {
     title: 'Relacionamentos',

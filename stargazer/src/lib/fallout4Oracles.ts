@@ -15,10 +15,10 @@ export interface IFo4RollResult {
 }
 
 export const FO4_DISCOVERY: IFo4OracleRow[] = [
-  { floor: 1, ceiling: 4, result: 'Pista direta do seu Voto' },
-  { floor: 5, ceiling: 9, result: 'Abrigo seguro (bom p/ Estadiar)' },
+  { floor: 1, ceiling: 4, result: 'Pista direta do seu Propósito' },
+  { floor: 5, ceiling: 9, result: 'Abrigo seguro e protegido da radiação' },
   { floor: 10, ceiling: 12, result: 'Aliado ou nova Conexão' },
-  { floor: 13, ceiling: 17, result: 'Provisões (bom p/ Reabastecer)' },
+  { floor: 13, ceiling: 17, result: 'Estoque de provisões e suprimentos intactos' },
   { floor: 18, ceiling: 20, result: 'Especialista ou médico amigável' },
   { floor: 21, ceiling: 24, result: 'Novo gancho de missão' },
   { floor: 25, ceiling: 27, result: 'Água pura / fonte limpa' },
@@ -45,7 +45,7 @@ export const FO4_CHAOS: IFo4OracleRow[] = [
   { floor: 5, ceiling: 9, result: 'Inimigos com vantagem' },
   { floor: 10, ceiling: 12, result: 'Agente / Synth infiltrado' },
   { floor: 13, ceiling: 17, result: 'Armadilhas ou campo minado' },
-  { floor: 18, ceiling: 20, result: 'Complicação ligada ao seu Voto' },
+  { floor: 18, ceiling: 20, result: 'Complicação ligada ao seu Propósito' },
   { floor: 21, ceiling: 24, result: 'Radiação extrema no local' },
   { floor: 25, ceiling: 27, result: 'Sinal falso (isca de perigo)' },
   { floor: 28, ceiling: 32, result: 'Inimigos' },
@@ -58,7 +58,7 @@ export const FO4_CHAOS: IFo4OracleRow[] = [
   { floor: 59, ceiling: 63, result: 'Gás tóxico, doença ou escassez' },
   { floor: 64, ceiling: 68, result: 'Fogo cruzado (2× Facções)' },
   { floor: 69, ceiling: 72, result: 'Segurança autônoma hostil' },
-  { floor: 73, ceiling: 77, result: 'Tempestade rad. ou incêndio' },
+  { floor: 73, ceiling: 77, result: 'Tempestade radioativa ou incêndio' },
   { floor: 78, ceiling: 82, result: 'Inimigos' },
   { floor: 83, ceiling: 87, result: 'Comunidade em pânico / cerco' },
   { floor: 88, ceiling: 92, result: 'Inimigos com desvantagem' },
@@ -156,7 +156,7 @@ export const FO4_WASTELAND_EVENTS: IFo4OracleRow[] = [
 
 export const FO4_CLIMATE_CONDITIONS: string[] = [
   'Tempestade Radioativa (céu verde-ácido, relâmpagos de radiação)',
-  'Nevoeiro Tóxico denso (visibilidade reduzida, contaminação leve)',
+  'Nevoeiro Tóxico denso (visibilidade reduzida, radiação leve)',
   'Chuva Ácida intermitente (corrosão de sucata e abrigo obrigatório)',
   'Céu Limpo e Seco (poeira cinzenta ao vento, boa visibilidade)',
   'Nuvens de Cinzas e Fumaça (cheiro de ozônio e incêndio distante)',

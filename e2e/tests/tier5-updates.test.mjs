@@ -683,3 +683,126 @@ test('T5-09: Phase 2 Renamings, Roller tracks, Journal natural sort, Collapsible
     await sess.close();
   }
 });
+
+test('T5-10: F3 Mecânicas — Reputação (Fama/Infâmia), migração legada e movimentos Sundered Isles / Fallout', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
+
+    // 1. Reputação legada (-2..+2) removida do card de Facção
+    const factionsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Facções/i }).first();
+    await factionsExp.locator('.q-item').first().click();
+    await sess.page.waitForTimeout(200);
+    await factionsExp.locator('.q-card .cursor-pointer').first().click();
+    await sess.page.waitForTimeout(250);
+    const factionText = await sess.page.locator('.q-page').innerText();
+    assert.doesNotMatch(factionText, /-2 Caçado|\+2 Idolizado/i, 'Old -2..+2 standing toggle should be removed');
+
+    // 2. Nova seção Reputação abaixo de Relacionamentos com Fama e Infâmia (escala invertida)
+    const repExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Reputação/i }).first();
+    assert.ok((await repExp.count()) >= 1, 'Reputação expansion section should exist');
+    await repExp.locator('.q-item').first().click();
+    await sess.page.waitForTimeout(250);
+
+    const repCard = repExp.locator('.q-card').first();
+    const repCardText = await repCard.innerText();
+    assert.match(repCardText, /Fama/i);
+    assert.match(repCardText, /Infâmia/i);
+
+    // Default rank = Problemático (1m): +1 tick em Fama
+    await repCard.locator('button[aria-label*="Adicionar marcações em Fama"]').first().click();
+    await sess.page.waitForTimeout(200);
+
+    // Selecionar Épico (3c = 12m) e clicar + em Infâmia
+    await repCard.locator('button:has-text("Épico")').first().click();
+    await sess.page.waitForTimeout(150);
+    await repCard.locator('button[aria-label*="Adicionar marcações em Infâmia"]').first().click();
+    await sess.page.waitForTimeout(250);
+
+    const afterRep = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) =>
+        (r[0]?.factions?.[0]?.reputation?.fame?.boxes || []).reduce((a, b) => a + b, 0) === 1 &&
+        (r[0]?.factions?.[0]?.reputation?.infamy?.boxes || []).reduce((a, b) => a + b, 0) === 12
+    );
+    assert.equal(
+      afterRep[0].factions[0].reputation.fame.boxes.reduce((a, b) => a + b, 0),
+      1,
+      'Fama should have 1 tick (Problemático)'
+    );
+    assert.equal(
+      afterRep[0].factions[0].reputation.infamy.boxes.reduce((a, b) => a + b, 0),
+      12,
+      'Infâmia should have 12 ticks / 3 boxes (Épico)'
+    );
+
+    // 3. Migração de campanha salva antiga com `standing` legado e sem `reputation`
+    await sess.page.evaluate(async () => {
+      await new Promise((resolve, reject) => {
+        const req = indexedDB.open('WasteforgedDB');
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('campaign', 'readwrite');
+          const store = tx.objectStore('campaign');
+          const getAll = store.getAll();
+          getAll.onsuccess = () => {
+            const cam = getAll.result[0];
+            cam.factions = [
+              {
+                ...cam.factions[0],
+                name: 'Facção Legada',
+                standing: -2,
+              },
+            ];
+            delete cam.factions[0].reputation;
+            store.put(cam);
+          };
+          tx.oncomplete = () => resolve(true);
+        };
+      });
+    });
+    await sess.page.reload({ waitUntil: 'domcontentloaded' });
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
+    const repExpAfter = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Reputação/i }).first();
+    await repExpAfter.locator('.q-item').first().click();
+    await sess.page.waitForTimeout(250);
+    const migratedText = await repExpAfter.innerText();
+    assert.match(migratedText, /Facção Legada/i);
+    assert.match(migratedText, /0\/40m/);
+
+    // 4. Movimentos revisados: Curar (Radiação), Reabastecer/Reparar (sucata), Descoberta/Caos (Fallout)
+    await sess.page.keyboard.press('Alt+m');
+    await sess.page.waitForTimeout(400);
+
+    const searchInput = sess.page.locator('#moves input').first();
+    await searchInput.fill('Fazer uma Descoberta');
+    await sess.page.waitForTimeout(600);
+    await sess.page.locator('#moves .q-item__label', { hasText: /^Fazer uma Descoberta$/ }).first().click();
+    await sess.page.waitForTimeout(250);
+    const discText = await sess.page.locator('#moves').innerText();
+    assert.match(discText, /Abrigo seguro e protegido da radiação/i);
+    assert.doesNotMatch(discText, /bom p\/ Estadiar|Consciência artificial/i);
+
+    await searchInput.fill('Curar');
+    await sess.page.waitForTimeout(600);
+    await sess.page.locator('#moves .q-item__label', { hasText: /^Curar$/ }).first().click();
+    await sess.page.waitForTimeout(250);
+    const healText = await sess.page.locator('#moves').innerText();
+    assert.match(healText, /Trilha de Radiação/i);
+    assert.doesNotMatch(healText, /Contaminação|descontaminação/i);
+
+    await searchInput.fill('Reparar');
+    await sess.page.waitForTimeout(600);
+    await sess.page.locator('#moves .q-item__label', { hasText: /^Reparar$/ }).first().click();
+    await sess.page.waitForTimeout(250);
+    const repairText = await sess.page.locator('#moves').innerText();
+    assert.match(repairText, /Sacrificar Recursos \(sucata\)/i);
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});

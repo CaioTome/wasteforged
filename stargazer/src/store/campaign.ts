@@ -14,7 +14,7 @@ import {
   IVault,
 } from 'components/models';
 import { NewCampaign, NewCombatState, NewJournal, NewWealthTrack } from 'src/lib/campaign';
-import { NewContaminationTrack, NewScrapLedger } from 'src/lib/wasteforgedHelpers';
+import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
 import { db } from 'src/lib/db';
@@ -240,6 +240,16 @@ export const useCampaign = defineStore({
           }
           if (!campaign.relationships) {
             campaign.relationships = [];
+          }
+          if (!Array.isArray(campaign.factions)) {
+            campaign.factions = [];
+          } else {
+            campaign.factions.forEach((f) => {
+              f.reputation = normalizeFactionReputation(f.reputation);
+              if ('standing' in f) {
+                delete (f as unknown as Record<string, unknown>).standing;
+              }
+            });
           }
           this.data = campaign;
         } else {

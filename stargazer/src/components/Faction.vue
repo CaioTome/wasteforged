@@ -19,21 +19,6 @@
 
     <q-slide-transition>
       <q-card-section v-show="expanded" class="q-pa-sm q-gutter-y-sm">
-      <!-- Reputação de Facção (-2 a +2) -->
-      <div class="row items-center justify-between q-gutter-xs q-pa-xs rounded-borders bg-dark">
-        <span class="text-caption text-grey-4">{{ $t('faction.standing.label') }}:</span>
-        <q-btn-toggle
-          dense
-          unelevated
-          no-caps
-          size="xs"
-          :toggle-color="standingColor"
-          :model-value="data.standing ?? 0"
-          @update:model-value="(val) => (data.standing = val as FactionStanding)"
-          :options="standingOptions"
-        />
-      </div>
-
       <div class="row q-col-gutter-sm">
         <div class="col-12 col-md-6">
           <name-input kind="faction" :label="$t('common.name')" v-model="data.name" />
@@ -136,7 +121,6 @@
 import { defineComponent, ref, watch, PropType, computed } from 'vue';
 
 import { IFaction } from './models';
-import { useI18n } from 'vue-i18n';
 
 import { useConfig } from 'src/store/config';
 import {
@@ -197,24 +181,6 @@ export default defineComponent({
     };
 
     const config = useConfig();
-    const { t } = useI18n();
-
-    const standingOptions = computed(() => [
-      { label: t('faction.standing.-2'), value: -2 },
-      { label: t('faction.standing.-1'), value: -1 },
-      { label: t('faction.standing.0'), value: 0 },
-      { label: t('faction.standing.1'), value: 1 },
-      { label: t('faction.standing.2'), value: 2 },
-    ]);
-
-    const standingColor = computed(() => {
-      const s = data.value.standing ?? 0;
-      if (s === -2) return 'negative';
-      if (s === -1) return 'deep-orange';
-      if (s === 1) return 'positive';
-      if (s === 2) return 'amber-8';
-      return 'grey-7';
-    });
 
     return {
       expanded,
@@ -222,8 +188,6 @@ export default defineComponent({
       isDominion,
       reroll,
       rerollAll,
-      standingOptions,
-      standingColor,
       config,
     };
   },

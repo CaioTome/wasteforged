@@ -99,19 +99,19 @@
 *Objetivo: regras novas do jogo. Independentes dos oráculos; a F1 já limpou a Radiação.*
 
 ### Radiação
-- [ ] Revisar `Pay the Price` e movimentos que citam cura de contaminação ou radiação (`Curar`, `Reconfortar`…).
+- [x] **F3-01** `[REVISAR]` Revisar `Pay the Price` e movimentos que citam cura de contaminação ou radiação (`Curar`, `Reconfortar`, `Estadiar`…).
 
 ### Reputação (Facções e NPCs)
-- [ ] **F3-02** `[AJUSTE]` Remover a implementação atual de Reputação.
-- [ ] **F3-03** `[NOVO]` Criar o título **Reputação** abaixo de `Relacionamentos`, com **2 barras por facção**: **Fama** e **Infâmia**.
+- [x] **F3-02** `[AJUSTE]` Remover a implementação atual de Reputação.
+- [x] **F3-03** `[NOVO]` Criar o título **Reputação** abaixo de `Relacionamentos`, com **2 barras por facção**: **Fama** e **Infâmia**.
   - Funciona como trilha de legado: pode-se ser amado por uma facção e odiado por outra.
   - Pontuação invertida: ação problemática = **1 marcação**; ação épica (a favor ou contra) = **3 caixas**.
   - Indicativo narrativo apenas.
   - ⚠️ Prever migração/ignorar dados da reputação antiga em campanhas salvas.
 
 ### Movimentos
-- [ ] **F3-04** `[REVISAR]` Conferir todos os movimentos contra as regras de **Sundered Isles**. Tradução: `supply` = **Suprimentos**, `hold` = **Sucata**.
-- [ ] **F3-05** `[AJUSTE]` Retrabalhar **Descoberta** e **Caos** para Fallout. Alinhar com as tabelas `FO4_DISCOVERY`/`FO4_CHAOS` e com a remoção de Estadiar (as linhas "bom p/ Estadiar/Reabastecer" precisam de nova redação).
+- [x] **F3-04** `[REVISAR]` Conferir todos os movimentos contra as regras de **Sundered Isles**. Tradução: `supply` = **Suprimentos**, `hold` = **Sucata**. Ver [conformidade-movimentos.md](../01-regras/conformidade-movimentos.md).
+- [x] **F3-05** `[AJUSTE]` Retrabalhar **Descoberta** e **Caos** para Fallout. Alinhar com as tabelas `FO4_DISCOVERY`/`FO4_CHAOS` e com a remoção de Estadiar (as linhas "bom p/ Estadiar/Reabastecer" precisam de nova redação).
 
 **✅ Pronto quando:** uma campanha nova roda sem nenhum botão de cura e a Reputação nova funciona; movimentos revisados registrados numa lista de conformidade.
 

@@ -37,6 +37,7 @@ import * as oracle from 'src/lib/oracles';
 import { d } from 'src/lib/roll';
 import { resolveTag } from 'src/lib/structures';
 import { NewProgressTrack } from 'src/lib/tracks';
+import { NewFactionReputation } from 'src/lib/wasteforgedHelpers';
 
 const cleanOracleLabel = (raw: string): string => {
   return raw.replace(/⏵/g, '').replace(/\s+/g, ' ').trim();
@@ -142,7 +143,7 @@ export const generateFaction = (colour = 'red'): IFaction => {
     rumors: cleanOracleLabel(oracle.roll('Starforged/Oracles/Factions/Rumors')),
     notes: '',
     colour,
-    standing: 0,
+    reputation: NewFactionReputation(),
   };
 };
 

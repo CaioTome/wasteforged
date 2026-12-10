@@ -222,7 +222,14 @@ export interface IScrapLedger {
   detailedMode?: boolean;
 }
 
-export type FactionStanding = -2 | -1 | 0 | 1 | 2;
+export interface IReputationTrack {
+  boxes: number[];
+}
+
+export interface IFactionReputation {
+  fame: IReputationTrack;
+  infamy: IReputationTrack;
+}
 
 export interface IWealthTrack {
   difficulty: number;
@@ -420,7 +427,7 @@ export interface IFaction {
   rumors: string;
   notes: string;
   colour: string;
-  standing?: FactionStanding;
+  reputation?: IFactionReputation;
 }
 
 // Relationships (Connections & Specialists)

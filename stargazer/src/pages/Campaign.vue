@@ -70,6 +70,33 @@
       </div>
     </q-expansion-item>
 
+    <q-separator class="q-my-sm" />
+
+    <!-- Reputation (Fame & Infamy per Faction) -->
+    <q-expansion-item v-model="reputationOpen" class="q-mb-sm">
+      <template v-slot:header>
+        <q-item-section>
+          <div class="row items-center q-gutter-xs sf-header text-h4">
+            <span>{{ $t('reputation.title') }}</span>
+            <span class="text-subtitle1 text-grey-5">({{ campaign.data.factions.length }})</span>
+          </div>
+        </q-item-section>
+      </template>
+      <div class="q-pt-xs">
+        <div class="text-caption text-grey-5 q-mb-sm">
+          {{ $t('reputation.hint') }}
+        </div>
+        <div v-if="campaign.data.factions.length === 0" class="text-center text-grey-5 q-py-md">
+          {{ $t('reputation.empty') }}
+        </div>
+        <faction-reputation
+          v-for="(f, i) in campaign.data.factions"
+          :key="`rep-${f.id || i}`"
+          v-model="campaign.data.factions[i]"
+        />
+      </div>
+    </q-expansion-item>
+
     <!-- Import NPC from Sector Dialog -->
     <q-dialog v-model="showNpcImport" :maximized="$q.screen.lt.sm">
       <q-card class="card-bg" style="width: 560px; max-width: 95vw">
@@ -122,6 +149,7 @@ import { deepCopy } from 'src/lib/util';
 import { translateKey } from 'src/i18n';
 
 import Faction from 'src/components/Faction.vue';
+import FactionReputation from 'src/components/FactionReputation.vue';
 import Relationship from 'src/components/Relationship.vue';
 
 interface SectorNpcOption {
@@ -134,13 +162,14 @@ interface SectorNpcOption {
 
 export default defineComponent({
   name: 'CampaignPage',
-  components: { Faction, Relationship },
+  components: { Faction, FactionReputation, Relationship },
   setup() {
     const campaign = useCampaign();
     const $q = useQuasar();
 
     const factionsOpen = ref(false);
     const relationshipsOpen = ref(false);
+    const reputationOpen = ref(false);
     const showNpcImport = ref(false);
     const expandedFactionIds = ref<Set<string>>(new Set());
     const expandedRelationshipIds = ref<Set<string>>(new Set());
@@ -253,6 +282,7 @@ export default defineComponent({
       campaign,
       factionsOpen,
       relationshipsOpen,
+      reputationOpen,
       showNpcImport,
       expandedFactionIds,
       expandedRelationshipIds,

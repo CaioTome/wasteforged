@@ -226,14 +226,15 @@ const enUS = {
     quirks: 'Quirks',
     rumors: 'Rumors',
     rumours: 'Rumours',
-    standing: {
-      label: 'Reputation',
-      '-2': '-2 Hunted',
-      '-1': '-1 Hostile',
-      '0': '0 Neutral',
-      '1': '+1 Allied',
-      '2': '+2 Idolized',
-    },
+  },
+  reputation: {
+    title: 'Reputation',
+    fame: 'Fame',
+    infamy: 'Infamy',
+    hint: 'Narrative indicator (works like a legacy track). Inverted scale: Troublesome = 1 tick · Dangerous = 2 ticks · Formidable = 1 box · Extreme = 2 boxes · Epic = 3 boxes.',
+    empty: 'No factions tracked yet. Add or generate a faction above to track your Fame and Infamy.',
+    addTicks: 'Add ticks to {track}',
+    removeTicks: 'Remove ticks from {track}',
   },
   relationships: {
     title: 'Relationships',

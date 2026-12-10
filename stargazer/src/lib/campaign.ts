@@ -13,7 +13,7 @@ import * as oracle from 'src/lib/oracles';
 import { translateKey } from 'src/i18n';
 import { NewSector } from './sector';
 import { NewLegacyTrack, NewProgressTrack } from './tracks';
-import { NewContaminationTrack, NewScrapLedger } from './wasteforgedHelpers';
+import { NewContaminationTrack, NewFactionReputation, NewScrapLedger } from './wasteforgedHelpers';
 
 export const NewWealthTrack = (): IWealthTrack => {
   return {
@@ -133,6 +133,7 @@ export const NewFaction = (): IFaction => {
     rumors: '',
     notes: '',
     colour: 'red',
+    reputation: NewFactionReputation(),
   };
 };
 
