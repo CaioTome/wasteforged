@@ -3,7 +3,7 @@
     <div class="row items-center justify-between q-gutter-xs q-mb-xs">
       <div class="row items-center q-gutter-xs">
         <q-icon name="mdi-radioactive" color="light-green-5" size="sm" />
-        <span class="text-h5 sf-header">Contaminação</span>
+        <span class="text-h5 sf-header">{{ $t('character.contamination') }}</span>
         <q-badge class="wf-mono" :color="data.blocks >= 4 ? 'negative' : 'secondary'" text-color="white">
           {{ data.blocks }}/5 X
         </q-badge>
@@ -79,7 +79,7 @@
         </q-card-section>
         <q-card-section class="text-body2 q-gutter-y-sm">
           <div>
-            Sua Contaminação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Ferro</b> ou <b>+Coração</b> para resistir ao <b>Colapso Celular</b>!
+            Sua Radiação atingiu o limite máximo com 5 Bloqueios (X). Role <b>+Ferro</b> ou <b>+Coração</b> para resistir ao <b>Colapso Celular</b>!
           </div>
 
           <div v-if="collapseRollText" class="q-pa-sm rounded-borders bg-dark text-subtitle2 wf-mono">

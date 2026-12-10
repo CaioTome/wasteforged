@@ -1,17 +1,22 @@
 <template>
   <q-card class="card-bg q-mb-md" flat bordered>
-    <q-card-section class="row items-center justify-between bg-secondary q-py-xs q-px-sm">
+    <q-card-section
+      class="row items-center justify-between bg-secondary q-py-xs q-px-sm cursor-pointer"
+      @click="expanded = !expanded"
+    >
       <div class="row items-center q-gutter-xs col">
+        <q-icon :name="expanded ? 'expand_less' : 'expand_more'" size="xs" />
         <span class="text-h6 sf-header ellipsis">{{ data.name || $t('relationships.unnamed') }}</span>
         <q-badge v-if="data.bond" color="positive" text-color="dark" :label="$t('relationships.bond')" />
         <q-badge v-if="data.specialist" color="amber-8" text-color="dark" :label="$t('relationships.specialist')" />
       </div>
       <div class="row items-center q-gutter-xs col-shrink">
-        <q-btn v-if="config.data.edit" flat dense icon="delete" @click="$emit('delete')" />
+        <q-btn v-if="config.data.edit" flat dense icon="delete" @click.stop="$emit('delete')" />
       </div>
     </q-card-section>
 
-    <q-card-section class="q-pa-sm q-gutter-y-sm">
+    <q-slide-transition>
+      <q-card-section v-show="expanded" class="q-pa-sm q-gutter-y-sm">
       <div class="row items-center q-gutter-md">
         <q-checkbox dense v-model="data.bond" :label="$t('relationships.bond')">
           <q-tooltip>{{ $t('relationships.bondTip') }}</q-tooltip>
@@ -51,7 +56,8 @@
       </div>
 
       <i-input :label="$t('common.notes')" v-model="data.notes" autogrow />
-    </q-card-section>
+      </q-card-section>
+    </q-slide-transition>
   </q-card>
 </template>
 
@@ -73,10 +79,15 @@ export default defineComponent({
       type: Object as PropType<IRelationship>,
       required: true,
     },
+    initialOpen: {
+      type: Boolean,
+      default: false,
+    },
   },
   emits: ['update:modelValue', 'delete'],
   setup(props, { emit }) {
     const config = useConfig();
+    const expanded = ref(props.initialOpen);
     const data = ref(props.modelValue);
 
     watch(
@@ -100,6 +111,7 @@ export default defineComponent({
 
     return {
       config,
+      expanded,
       data,
     };
   },

@@ -378,7 +378,7 @@ test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInpu
     await popField.locator('button:has(i.mdi-dice-6)').waitFor({ state: 'visible', timeout: 5000 });
 
     // 6. Fallout 4 Region name roll (no sci-fi Sector_Name)
-    const sectorNameField = sess.page.locator('.q-page .q-field').filter({ hasText: /Nome do Mapa|Nome do Setor/i }).first();
+    const sectorNameField = sess.page.locator('.q-page .q-field').filter({ hasText: /Nome da Região|Nome do Mapa|Nome do Setor/i }).first();
     for (let i = 0; i < 3; i++) {
       await sectorNameField.locator('button:has(i.mdi-dice-6)').click();
       await sess.page.waitForTimeout(100);
@@ -452,22 +452,22 @@ test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInpu
   }
 });
 
-test('T5-07: Wasteforged Mechanics (Contaminação, Sucata & Rádio/Oráculos)', async () => {
+test('T5-07: Wasteforged Mechanics (Radiação, Sucata & Rádio/Oráculos)', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
 
-    // 1. ContaminationTrack & ScrapLedger present; Chems, RadAway, Curar Contaminação, Exposto/Protegido/Blindado removed (F1)
+    // 1. Radiation track & ScrapLedger present; Chems, RadAway, Curar Contaminação, Exposto/Protegido/Blindado removed (F1)
     const pageText = await sess.page.locator('.q-page').innerText();
-    assert.match(pageText, /Contaminação/i);
+    assert.match(pageText, /Radiação/i);
     assert.match(pageText, /Sucata & Manutenção/i);
     assert.doesNotMatch(pageText, /Fármacos & Kit Médico/i);
     assert.doesNotMatch(pageText, /Usar RadAway|Curar Contaminação/i);
     assert.doesNotMatch(pageText, /Exposto|Protegido \(-2\)|Blindado \(-3\)/i);
 
-    // Increase Contamination tick via track increment button (+) and verify WasteforgedDB updates
-    const contamCard = sess.page.locator('.q-page .wf-tactical-card').filter({ hasText: /Contaminação/i }).first();
+    // Increase Radiation tick via track increment button (+) and verify WasteforgedDB updates
+    const contamCard = sess.page.locator('.q-page .wf-tactical-card').filter({ hasText: /Radiação/i }).first();
     await contamCard.locator('button:has(.q-icon:text-is("add"))').nth(1).click();
     const afterContam = await waitForIdb(
       sess.page,
@@ -566,6 +566,116 @@ test('T5-08: Pip-Boy v1.0 Theme, FO4MarkerPicker, Power Armor Marker & Responsiv
     assert.ok(
       (await sess.page.locator('.hexmap svg image.power-armor-marker').count()) >= 1,
       'Expected Power Armor FO4 marker in SVG'
+    );
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});
+
+test('T5-09: Phase 2 Renamings, Roller tracks, Journal natural sort, Collapsible cards & Campaign Name in Drawer', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/');
+
+    // 1. Main tabs in PT-BR uppercase + DATA sub-tabs (V.A.T.S.) + Radio sub-tab (ORÁCULOS)
+    const headerTxt = await sess.page.locator('.q-header').innerText();
+    assert.match(headerTxt, /\bEST\b.*\bINV\b.*\bDATA\b.*\bMAPA\b.*\bRÁDIO\b/is);
+
+    await sess.page.locator('a[href="#/challenges"]').first().click();
+    await sess.page.waitForTimeout(200);
+    const dataHeaderTxt = await sess.page.locator('.q-header').innerText();
+    assert.match(dataHeaderTxt, /V\.A\.T\.S\./i);
+    const chalTxt = await sess.page.locator('.q-page').innerText();
+    assert.match(chalTxt, /Missões/i);
+    assert.doesNotMatch(chalTxt, /\bProgresso\b/);
+
+    await sess.page.locator('a[href="#/radio"]').first().click();
+    await sess.page.waitForTimeout(200);
+    const radioBarTxt = await sess.page.locator('.pip-subbar').innerText();
+    assert.match(radioBarTxt, /ORÁCULOS/i);
+    assert.doesNotMatch(radioBarTxt, /RÁDIO & ORÁCULOS/i);
+
+    // 2. Roller: Saúde, Espírito, Suprimentos present; no Outro / Bônus
+    await sess.page.locator('.q-header button:has(i.mdi-dice-6)').click();
+    await sess.page.waitForTimeout(200);
+    const rollerTxt = await sess.page.locator('.roller').innerText();
+    assert.match(rollerTxt, /Saúde/i);
+    assert.match(rollerTxt, /Espírito/i);
+    assert.match(rollerTxt, /Suprimentos/i);
+    assert.doesNotMatch(rollerTxt, /\bOutro\b|\bBônus\b/);
+    await sess.page.locator('.roller button:has(.q-icon:text-is("expand_more"))').click();
+    await sess.page.waitForTimeout(150);
+
+    // 3. Campaign Name moved to left drawer (not on /campaign) & Faction/Relationship cards collapsible
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
+    await sess.page.waitForTimeout(200);
+    assert.equal(await sess.page.locator('.q-page input[aria-label="Nome da Campanha"]').count(), 0);
+    const factionsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Facções/i }).first();
+    // Click add faction -> section opens and newly created card starts expanded
+    await factionsExp.locator('button:has(.q-icon:text-is("add_circle"))').first().click();
+    await sess.page.waitForTimeout(200);
+    const firstFactionCard = factionsExp.locator('.q-card').first();
+    assert.equal(await firstFactionCard.locator('input').first().isVisible(), true, 'Newly created faction card must start expanded');
+
+    // Open left drawer and verify Campaign Name input is present
+    await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
+    await sess.page.waitForTimeout(200);
+    const drawerTxt = await sess.page.locator('.q-drawer').first().innerText();
+    assert.match(drawerTxt, /Nome da Campanha/i);
+    await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
+    await sess.page.waitForTimeout(150);
+
+    // 4. Journal natural descending/ascending sort toggle
+    await sess.page.evaluate(async () => {
+      const req = indexedDB.open('WasteforgedDB');
+      await new Promise((resolve, reject) => {
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('campaign', 'readwrite');
+          const store = tx.objectStore('campaign');
+          const getAll = store.getAll();
+          getAll.onsuccess = () => {
+            const c = getAll.result[0];
+            c.journal = [
+              { title: '01 - Início', content: 'a', pinned: false },
+              { title: '10 - Final', content: 'b', pinned: false },
+              { title: '02 - Meio', content: 'c', pinned: false },
+            ];
+            store.put(c);
+          };
+          tx.oncomplete = () => resolve(true);
+        };
+      });
+    });
+    await sess.page.reload({ waitUntil: 'domcontentloaded' });
+    await skipIntroAndWaitReady(sess.page, '#/');
+    // First click sorts descending naturally: 10, 02, 01
+    await sess.page.locator('#rightDrawer button:has(i.mdi-sort-descending)').first().click();
+    await sess.page.waitForTimeout(300);
+    const descOrder = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) => r[0]?.journal?.[0]?.title === '10 - Final' && r[0]?.journal?.[2]?.title === '01 - Início'
+    );
+    assert.deepEqual(
+      descOrder[0].journal.map((j) => j.title),
+      ['10 - Final', '02 - Meio', '01 - Início']
+    );
+    // Second click sorts ascending naturally: 01, 02, 10
+    await sess.page.locator('#rightDrawer button:has(i.mdi-sort-ascending)').first().click();
+    await sess.page.waitForTimeout(300);
+    const ascOrder = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) => r[0]?.journal?.[0]?.title === '01 - Início' && r[0]?.journal?.[2]?.title === '10 - Final'
+    );
+    assert.deepEqual(
+      ascOrder[0].journal.map((j) => j.title),
+      ['01 - Início', '02 - Meio', '10 - Final']
     );
 
     assertNoConsoleOrPageErrors(sess);

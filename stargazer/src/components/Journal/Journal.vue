@@ -39,8 +39,13 @@
         >
           <q-tooltip>{{ $t('journal.compactModeTip') }}</q-tooltip>
         </q-btn>
-        <q-btn icon="sort" flat dense @click="journalSortByTitle">
-          <q-tooltip>{{ $t('journal.sortByTitleTip') }}</q-tooltip>
+        <q-btn
+          :icon="sortDescending ? 'mdi-sort-descending' : 'mdi-sort-ascending'"
+          flat
+          dense
+          @click="journalSortByTitle"
+        >
+          <q-tooltip>{{ $t(sortDescending ? 'journal.sortDescTip' : 'journal.sortAscTip') }}</q-tooltip>
         </q-btn>
       </template>
     </q-input>
@@ -120,7 +125,6 @@ import { IJournalEntry } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
-import { useQuasar } from 'quasar';
 
 import { NewJournal } from 'src/lib/campaign';
 import { enumOptions } from 'src/i18n';
@@ -159,17 +163,17 @@ export default defineComponent({
       return false;
     };
 
-    const $q = useQuasar();
-    const journalSortByTitle = () =>
-      $q
-        .dialog({
-          title: t('common.confirm'),
-          message: t('journal.sortConfirmMsg'),
-          cancel: true,
-        })
-        .onOk(() =>
-          campaign.data.journal.sort((a: IJournalEntry, b: IJournalEntry) => (a.title || '').localeCompare(b.title || ''))
-        );
+    const sortDescending = ref(true);
+    const naturalCompare = (a: string, b: string): number =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+    const journalSortByTitle = () => {
+      const desc = sortDescending.value;
+      campaign.data.journal.sort((a: IJournalEntry, b: IJournalEntry) => {
+        const cmp = naturalCompare(a.title || '', b.title || '');
+        return desc ? -cmp : cmp;
+      });
+      sortDescending.value = !desc;
+    };
 
     enum imageFloat {
       Left = 'left',
@@ -206,6 +210,7 @@ export default defineComponent({
       showJournal,
       addJournal,
       removeJournal,
+      sortDescending,
       journalSortByTitle,
       loadImage,
       showImageLoad,

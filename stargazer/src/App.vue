@@ -73,7 +73,7 @@ export default defineComponent({
       await skippableSleep(500);
       // await writeLine('::synchronising...');
       //await skippableSleep(500);
-      await writeLine(t('app.boot.welcome', { name: campaign.data.character.name }));
+      await writeLine(t('app.boot.welcome', { name: (campaign.data.character.name || '').toUpperCase() }));
       await sleep(500);
     };
 

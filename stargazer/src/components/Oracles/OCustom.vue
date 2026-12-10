@@ -5,20 +5,21 @@
       <q-btn class="col-shrink" icon="add_circle" flat dense @click="$emit('new')" />
     </div>
     <o-input
-      v-for="(o, i) of sortedOracleData"
-      :key="i"
+      v-for="o of sortedOracleData"
+      :key="o.$id"
       :label="o.Name"
-      v-model="results[i]"
+      :model-value="results[o.$id] || ''"
+      @update:model-value="(val) => (results[o.$id] = String(val ?? ''))"
       custom
       @edit="$emit('edit', o.$id)"
-      @roll="roll(o.$id, i)"
+      @roll="roll(o.$id)"
     />
     <o-btns clear @clear="clear" />
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, Ref, ref, computed } from 'vue';
+import { defineComponent, ref, computed } from 'vue';
 
 import { useOracles } from 'src/store/oracles';
 
@@ -32,9 +33,13 @@ export default defineComponent({
   emits: ['edit', 'new'],
   setup() {
     const oracles = useOracles();
-    const results: Ref<string[]> = ref(new Array(oracles.data.length).fill('') as string[]);
-    const roll = (id: string, index: number) => (results.value[index] = rollCustom(id));
-    const clear = () => results.value.forEach((r, i) => (results.value[i] = ''));
+    const results = ref<Record<string, string>>({});
+    const roll = (id: string) => {
+      results.value[id] = rollCustom(id);
+    };
+    const clear = () => {
+      results.value = {};
+    };
     const sortedOracleData = computed(() => {
       return [...oracles.data].sort((a, b) => a.Name.localeCompare(b.Name));
     });

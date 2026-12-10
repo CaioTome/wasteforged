@@ -110,7 +110,7 @@ function buildWasteforgedPtBr(): Starforged {
   if (payThePrice?.Table) {
     const row42 = payThePrice.Table.find((r) => r.Floor === 42 && r.Ceiling === 44);
     if (row42) {
-      row42.Result = 'Você sofre exposição à Contaminação (faça Suportar Contaminação) ou um efeito nocivo do ambiente.';
+      row42.Result = 'Você sofre exposição à Radiação (faça Suportar Radiação) ou um efeito nocivo do ambiente.';
     }
   }
 

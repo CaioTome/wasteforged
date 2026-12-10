@@ -1,7 +1,5 @@
 <template>
   <q-page padding>
-    <i-input class="q-mb-md" :label="$t('campaign.name')" v-model="campaign.data.name" />
-
     <!-- Factions -->
     <q-expansion-item v-model="factionsOpen" class="q-mb-sm">
       <template v-slot:header>
@@ -27,6 +25,7 @@
           v-for="(f, i) in campaign.data.factions"
           :key="f.id || i"
           v-model="campaign.data.factions[i]"
+          :initial-open="expandedFactionIds.has(f.id)"
           @delete="removeFaction(i)"
         />
       </div>
@@ -65,6 +64,7 @@
           v-for="(rel, i) in relationshipsList"
           :key="rel.id || i"
           v-model="relationshipsList[i]"
+          :initial-open="expandedRelationshipIds.has(rel.id)"
           @delete="removeRelationship(i)"
         />
       </div>
@@ -121,7 +121,6 @@ import { generateFaction, generateRelationship } from 'src/lib/generators';
 import { deepCopy } from 'src/lib/util';
 import { translateKey } from 'src/i18n';
 
-import IInput from 'src/components/Widgets/IInput.vue';
 import Faction from 'src/components/Faction.vue';
 import Relationship from 'src/components/Relationship.vue';
 
@@ -135,7 +134,7 @@ interface SectorNpcOption {
 
 export default defineComponent({
   name: 'CampaignPage',
-  components: { IInput, Faction, Relationship },
+  components: { Faction, Relationship },
   setup() {
     const campaign = useCampaign();
     const $q = useQuasar();
@@ -143,6 +142,8 @@ export default defineComponent({
     const factionsOpen = ref(false);
     const relationshipsOpen = ref(false);
     const showNpcImport = ref(false);
+    const expandedFactionIds = ref<Set<string>>(new Set());
+    const expandedRelationshipIds = ref<Set<string>>(new Set());
 
     const relationshipsList = computed((): IRelationship[] => {
       return campaign.data.relationships || [];
@@ -157,11 +158,15 @@ export default defineComponent({
 
     const addFaction = () => {
       factionsOpen.value = true;
-      campaign.data.factions.unshift(NewFaction());
+      const f = NewFaction();
+      expandedFactionIds.value.add(f.id);
+      campaign.data.factions.unshift(f);
     };
     const generateAndAddFaction = () => {
       factionsOpen.value = true;
-      campaign.data.factions.unshift(generateFaction());
+      const f = generateFaction();
+      expandedFactionIds.value.add(f.id);
+      campaign.data.factions.unshift(f);
     };
     const removeFaction = (index: number) => {
       campaign.data.factions.splice(index, 1);
@@ -169,11 +174,15 @@ export default defineComponent({
 
     const addRelationship = () => {
       relationshipsOpen.value = true;
-      ensureRelationships().unshift(NewRelationship());
+      const rel = NewRelationship();
+      expandedRelationshipIds.value.add(rel.id);
+      ensureRelationships().unshift(rel);
     };
     const generateAndAddRelationship = () => {
       relationshipsOpen.value = true;
-      ensureRelationships().unshift(generateRelationship());
+      const rel = generateRelationship();
+      expandedRelationshipIds.value.add(rel.id);
+      ensureRelationships().unshift(rel);
     };
     const removeRelationship = (index: number) => {
       ensureRelationships().splice(index, 1);
@@ -214,8 +223,10 @@ export default defineComponent({
       const track = deepCopy(item.npc.track);
       track.name = item.npc.name;
       const noteParts = [item.npc.disposition, item.npc.goal, item.npc.notes].filter((s) => s && s.trim());
+      const newId = uuid();
+      expandedRelationshipIds.value.add(newId);
       ensureRelationships().unshift({
-        id: uuid(),
+        id: newId,
         name: item.npc.name,
         location: item.locationLabel,
         role: item.npc.role,
@@ -243,6 +254,8 @@ export default defineComponent({
       factionsOpen,
       relationshipsOpen,
       showNpcImport,
+      expandedFactionIds,
+      expandedRelationshipIds,
       relationshipsList,
       sectorNpcs,
       addFaction,

@@ -709,7 +709,7 @@ test('T3-08: Legacy IndexedDB migration + EN -> PT-BR switch -> Impact & Burn Mo
     });
 
     await skipIntroAndWaitReady(sess.page, '#/');
-    assert.match(await sess.page.locator('.q-header').innerText(), /STAT.*INV.*DATA.*MAP.*RADIO/is);
+    assert.match(await sess.page.locator('.q-header').innerText(), /EST.*INV.*DATA.*MAPA.*RÁDIO/is);
 
     // First impact checkbox (Wounded -> Ferido) should be checked
     const impactsRow = sess.page.locator('#impacts').locator('..');
@@ -1007,8 +1007,8 @@ test('T3-12: Production build (dist/spa) full smoke across all 5 Pip-Boy routes 
       assert.ok(text.length > 20, `Expected rendered page text on route #${r}`);
 
       const headerText = await sess.page.locator('.q-header').innerText();
-      assert.match(headerText, /STAT/i);
-      assert.match(headerText, /RADIO/i);
+      assert.match(headerText, /EST/i);
+      assert.match(headerText, /RÁDIO/i);
     }
 
     assertNoConsoleOrPageErrors(sess);

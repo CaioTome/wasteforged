@@ -986,11 +986,11 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       assert.equal(configs[0].locale, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
       assert.match(txt, /PIP-BOY/i);
-      assert.match(txt, /STAT/i);
+      assert.match(txt, /EST/i);
       assert.match(txt, /INV/i);
       assert.match(txt, /DATA/i);
-      assert.match(txt, /MAP/i);
-      assert.match(txt, /RADIO/i);
+      assert.match(txt, /MAPA/i);
+      assert.match(txt, /RÁDIO/i);
       assert.match(txt, /Saúde/i);
       assertCleanPageErrors(sess);
     } finally {
@@ -1004,11 +1004,11 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /STAT/i);
+      assert.match(txt, /EST/i);
       assert.match(txt, /INV/i);
       assert.match(txt, /DATA/i);
-      assert.match(txt, /MAP/i);
-      assert.match(txt, /RADIO/i);
+      assert.match(txt, /MAPA/i);
+      assert.match(txt, /RÁDIO/i);
       assert.match(txt, /Gume/i);
       assert.match(txt, /Coração/i);
       assert.match(txt, /Ferro/i);
@@ -1254,11 +1254,11 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const headerText = await sess.page.locator('.q-header').innerText();
-      assert.match(headerText, /STAT/i);
+      assert.match(headerText, /EST/i);
       assert.match(headerText, /INV/i);
       assert.match(headerText, /DATA/i);
-      assert.match(headerText, /MAP/i);
-      assert.match(headerText, /RADIO/i);
+      assert.match(headerText, /MAPA/i);
+      assert.match(headerText, /RÁDIO/i);
 
       await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
       await sess.page.waitForTimeout(200);
@@ -1271,7 +1271,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T1-F10-02: Character page (/) renders Wasteforged stats, Contaminação & Sucata in PT-BR', async () => {
+  test('T1-F10-02: Character page (/) renders Wasteforged stats, Radiação & Sucata in PT-BR', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
@@ -1283,7 +1283,7 @@ describe('Tier 1 Browser E2E (F8–F11)', () => {
       assert.match(pageText, /Espírito/i);
       assert.match(pageText, /Suprimentos/i);
       assert.match(pageText, /Impactos/i);
-      assert.match(pageText, /Contaminação/i);
+      assert.match(pageText, /Radiação/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();

@@ -52,14 +52,14 @@ const REFERENCE_EN: IReferenceSection[] = [
     icon: 'mdi-radioactive',
     items: [
       {
-        title: 'Contamination Track (10 boxes / 40 ticks)',
-        summary: 'Tracks radiation, mutant viruses, spores, or toxins using the inverted rank scale.',
+        title: 'Radiation Track (10 boxes / 40 ticks)',
+        summary: 'Tracks radiation exposure using the inverted rank scale.',
         details:
           'Troublesome = 1 tick, Dangerous = 2 ticks, Formidable = 1 box (4), Extreme = 2 boxes (8), Epic = 3 boxes (12). Reaching 40 ticks adds +1 Block (X) to max Health and carries over excess ticks.',
       },
       {
         title: 'Health Blocks (X) & Ghoul',
-        summary: 'Each Contamination Block (X) locks 1 point on the right end of Health.',
+        summary: 'Each Radiation Block (X) locks 1 point on the right end of Health.',
         details:
           'Ghouls ignore the first 2 Blocks (X) and can once per scene clear the bar on overflow to recover +1 Health instead of marking a Block.',
       },
@@ -154,7 +154,7 @@ const REFERENCE_PT: IReferenceSection[] = [
       {
         title: 'Ferro',
         summary: 'Força física, resistência biológica, brutalidade e combate corpo a corpo.',
-        details: 'Usado para ataques corpo a corpo, forçar barreiras, Suportar Ferimentos/Contaminação e intimidar.',
+        details: 'Usado para ataques corpo a corpo, forçar barreiras, Suportar Ferimentos/Radiação e intimidar.',
       },
       {
         title: 'Sombra',
@@ -170,12 +170,12 @@ const REFERENCE_PT: IReferenceSection[] = [
   },
   {
     id: 'contamination',
-    title: 'Contaminação e Bloqueios X',
+    title: 'Radiação e Bloqueios X',
     icon: 'mdi-radioactive',
     items: [
       {
-        title: 'Trilha de Contaminação (10 caixas / 40 marcas)',
-        summary: 'Mede radiação, vírus mutante, esporos ou toxinas na escala inversa dos Propósitos.',
+        title: 'Trilha de Radiação (10 caixas / 40 marcas)',
+        summary: 'Mede exposição à radiação na escala inversa dos Propósitos.',
         details:
           'Problemático = 1 marca (¼ caixa) · Perigoso = 2 marcas (½) · Formidável = 1 caixa (4m) · Extremo = 2 caixas (8m) · Épico = 3 caixas (12m).',
       },
@@ -266,34 +266,34 @@ const REFERENCE_PT: IReferenceSection[] = [
         title: 'Em Apuros',
         summary: 'Você está na defensiva, encurralado ou reagindo a uma ameaça imediata.',
         details:
-          'Movimentos reativos: Confrontar, Reagir Sob Fogo, Suportar Ferimentos / Estresse / Contaminação.',
+          'Movimentos reativos: Confrontar, Reagir Sob Fogo, Suportar Ferimentos / Estresse / Radiação.',
       },
     ],
   },
   {
     id: 'ranks',
-    title: 'Ranques de Propósito, Combate e Contaminação',
+    title: 'Ranques de Propósito, Combate e Radiação',
     icon: 'mdi-chart-timeline-variant',
     items: [
       {
         title: 'Problemático',
-        summary: 'Propósito/Combate: 3 caixas (12 marcas) | Dano: 1 | Contaminação: 1 marca.',
+        summary: 'Propósito/Combate: 3 caixas (12 marcas) | Dano: 1 | Radiação: 1 marca.',
       },
       {
         title: 'Perigoso',
-        summary: 'Propósito/Combate: 2 caixas (8 marcas) | Dano: 2 | Contaminação: 2 marcas.',
+        summary: 'Propósito/Combate: 2 caixas (8 marcas) | Dano: 2 | Radiação: 2 marcas.',
       },
       {
         title: 'Formidável',
-        summary: 'Propósito/Combate: 1 caixa (4 marcas) | Dano: 3 | Contaminação: 1 caixa (4m).',
+        summary: 'Propósito/Combate: 1 caixa (4 marcas) | Dano: 3 | Radiação: 1 caixa (4m).',
       },
       {
         title: 'Extremo',
-        summary: 'Propósito/Combate: 2 marcas (½ caixa) | Dano: 4 | Contaminação: 2 caixas (8m).',
+        summary: 'Propósito/Combate: 2 marcas (½ caixa) | Dano: 4 | Radiação: 2 caixas (8m).',
       },
       {
         title: 'Épico',
-        summary: 'Propósito/Combate: 1 marca (¼ caixa) | Dano: 5 | Contaminação: 3 caixas (12m).',
+        summary: 'Propósito/Combate: 1 marca (¼ caixa) | Dano: 5 | Radiação: 3 caixas (12m).',
       },
     ],
   },

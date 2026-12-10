@@ -270,15 +270,22 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
   try {
     await skipIntroAndWaitReady(sess.page, '#/');
 
-    // 1. /campaign: Campaign name, Faction (Truths removed in Pip-Boy v1.0)
-    await skipIntroAndWaitReady(sess.page, '#/campaign');
-    await sess.page.locator('.q-page input').first().waitFor({ state: 'visible', timeout: 5000 });
-
-    const campaignNameInput = sess.page.locator('.q-page input').first();
+    // 1. Left drawer: Campaign name (moved from /campaign in F2-11), then /campaign Faction
+    await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
+    await sess.page.waitForTimeout(200);
+    const campaignNameInput = sess.page.locator('.q-drawer').first().locator('input').first();
+    await campaignNameInput.waitFor({ state: 'visible', timeout: 5000 });
     await campaignNameInput.fill('Crônicas da Fenda Carmesim');
+    await sess.page.waitForTimeout(350);
+    await sess.page.locator('.q-header button:has(.q-icon:text-is("menu"))').click();
+    await sess.page.waitForTimeout(200);
 
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
     const factionsExp = sess.page.locator('.q-page .q-expansion-item').filter({ hasText: /Facções|Factions/i }).first();
     const factionsContent = await ensureExpansionOpen(factionsExp);
+    // Faction cards start collapsed by default (F2-10); click the card header to expand
+    await factionsContent.locator('.q-card .cursor-pointer').first().click();
+    await sess.page.waitForTimeout(200);
     await factionsContent.locator('input').nth(0).fill('Pacto de Ferro');
     await factionsContent.locator('input').nth(1).fill('Dominion');
     await sess.page.waitForTimeout(300);
@@ -519,9 +526,8 @@ test('T4-03: Cena de Ação, Rolagem de Dados, Queima de Ímpeto & Diário em PT
     }
     await waitForIdb(sess.page, 'campaign', (r) => r[0]?.character?.tracks?.momentum?.value === 8);
 
-    // Select Wits (5th option in roller q-btn-toggle) and Adds=1
+    // Select Wits (5th option in roller q-btn-toggle; Adds/Other removed in F2-08)
     await roller.locator('.q-btn-toggle button').nth(4).click();
-    await roller.locator('input[type="number"]').nth(1).fill('1');
 
     const rollAttrBtn = roller.locator('button:has(i.mdi-dice-6):has(img)').first();
     const burnBtn = roller.locator('button:has(i.mdi-fire)').first();
@@ -604,7 +610,7 @@ test('T4-04: Sobrevivência, Impactos, Propósitos e Persistência Entre Rotas (
 
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#moves'));
-    assert.match(await sess.page.locator('#moves').innerText(), /Suportar Contaminação|Entrar em Combate/i);
+    assert.match(await sess.page.locator('#moves').innerText(), /Suportar Radiação|Entrar em Combate/i);
 
     const persisted = await waitForIdb(
       sess.page,
@@ -744,7 +750,7 @@ test('T4-06: Migração de Save Legado (Pré-i18n) + Backup/Restore JSON em PT-B
 
     await skipIntroAndWaitReady(sess.page, '#/');
     assert.equal(await sess.page.locator('#top input').first().inputValue(), 'Dax Mercer');
-    assert.match(await sess.page.locator('.q-header').innerText(), /STAT.*INV.*DATA.*MAP.*RADIO/is);
+    assert.match(await sess.page.locator('.q-header').innerText(), /EST.*INV.*DATA.*MAPA.*RÁDIO/is);
 
     // Export Campaign JSON
     const leftDrawer = await ensureLeftDrawerOpen(sess.page);

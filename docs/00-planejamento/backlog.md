@@ -71,24 +71,24 @@
 *Objetivo: nomes finais em toda a interface e melhorias pontuais de usabilidade (sem alterar ids internos).*
 
 ### Renomeações e textos
-- [ ] **F2-01** `[AJUSTE]` Abas principais: `Stat` → `EST`, `Map` → `MAPA`, `Radio` → `RÁDIO`. Outras abas também em **caixa alta**.
-- [ ] **F2-02** `[AJUSTE]` Aba `Combate` → `V.A.T.S.`
-- [ ] **F2-03** `[AJUSTE]` `Progresso` → `Missões` (em Data).
-- [ ] **F2-04** `[AJUSTE]` Sub-aba `"Rádio e Oráculo"` → `Oráculos` (a sub-aba `Estruturas` já saiu na F1-06).
-- [ ] **F2-05** `[AJUSTE]` Tela de carregamento do Pip-Boy: nome do personagem em **CAIXA ALTA**.
-- [ ] **F2-06** `[AJUSTE]` `Contaminação` → `Radiação` em toda a UI, incluindo o texto de *Pay the Price 42–44* (`lib/dataforged.ts`, que ainda cita "Suportar Contaminação").
-- [ ] **F2-07** `[AJUSTE]` Vocabulário único no Mapa: *Mapa → Região → Hexágono → Local* ([MAPA.md U1](MAPA.md)).
+- [x] **F2-01** `[AJUSTE]` Abas principais: `Stat` → `EST`, `Map` → `MAPA`, `Radio` → `RÁDIO`. Outras abas também em **caixa alta**.
+- [x] **F2-02** `[AJUSTE]` Aba `Combate` → `V.A.T.S.`
+- [x] **F2-03** `[AJUSTE]` `Progresso` → `Missões` (em Data).
+- [x] **F2-04** `[AJUSTE]` Sub-aba `"Rádio e Oráculo"` → `Oráculos` (a sub-aba `Estruturas` já saiu na F1-06).
+- [x] **F2-05** `[AJUSTE]` Tela de carregamento do Pip-Boy: nome do personagem em **CAIXA ALTA** e apagar Commonweath, pois o jogador pode, por exemplo, jogar em New Vegas.
+- [x] **F2-06** `[AJUSTE]` `Contaminação` → `Radiação` em toda a UI, incluindo o texto de *Pay the Price 42–44* (`lib/dataforged.ts`, que ainda cita "Suportar Contaminação").
+- [x] **F2-07** `[AJUSTE]` Vocabulário único no Mapa: *Mapa → Região → Hexágono → Local* ([MAPA.md U1](MAPA.md)).
 
 ### Ajustes de UI e ergonomia
-- [ ] **F2-08** `[AJUSTE]` **Rolador** (`Roller.vue`): remover o botão `Outro`, o campo `Outro` (`otherAttr`) e o campo `Bônus` (`adds`); adicionar opções para **Saúde**, **Espírito** e **Suprimentos**, puxando automaticamente os valores atuais das trilhas do personagem.
-- [ ] **F2-09** `[AJUSTE]` **Diário** (`Journal.vue`): botão de ordenar por título alternando entre **decrescente natural** (padrão — ex.: `10`, `09` … `01`, `00` no final, mais recentes no topo) e crescente a cada clique.
-- [ ] **F2-10** `[AJUSTE]` **Relacionamentos e Facções** (`Relationship.vue`, `Faction.vue`): tornar os cards individuais colapsáveis, iniciando **recolhidos por padrão** (mostrando nome + badges/tipo no cabeçalho) e abrindo automaticamente ao criar ou importar um novo item.
-- [ ] **F2-11** `[AJUSTE]` **Nome da Campanha**: mover o campo de edição de `Campaign.vue` para o menu lateral de **Configurações** (`MainLayout.vue`).
+- [x] **F2-08** `[AJUSTE]` **Rolador** (`Roller.vue`): remover o botão `Outro`, o campo `Outro` (`otherAttr`) e o campo `Bônus` (`adds`); adicionar opções para **Saúde**, **Espírito** e **Suprimentos**, puxando automaticamente os valores atuais das trilhas do personagem.
+- [x] **F2-09** `[AJUSTE]` **Diário** (`Journal.vue`): botão de ordenar por título alternando entre **decrescente natural** (padrão — ex.: `10`, `09` … `01`, `00` no final, mais recentes no topo) e crescente a cada clique.
+- [x] **F2-10** `[AJUSTE]` **Relacionamentos e Facções** (`Relationship.vue`, `Faction.vue`): tornar os cards individuais colapsáveis, iniciando **recolhidos por padrão** (mostrando nome + badges/tipo no cabeçalho) e abrindo automaticamente ao criar ou importar um novo item.
+- [x] **F2-11** `[AJUSTE]` **Nome da Campanha**: mover o campo de edição de `Campaign.vue` para o menu lateral de **Configurações** (`MainLayout.vue`).
 
 ### Correções nos oráculos personalizados *(funcionalidade que já existe)*
-- [ ] **F2-12** `[BUG]` `OCustom`: resultados presos ao índice; usar `Record<$id, string>` ([B1](oráculos.md)).
-- [ ] **F2-13** `[BUG]` `OEditor`: `addRow` gera faixas inválidas; bloquear **Salvar** com erro e detectar lacunas ([B2](oráculos.md)).
-- [ ] **F2-14** `[BUG]` Validar `Dice` no editor e validar/avisar na importação de oráculos ([B3/B4](oráculos.md)).
+- [x] **F2-12** `[BUG]` `OCustom`: resultados presos ao índice; usar `Record<$id, string>` ([B1](oráculos.md)).
+- [x] **F2-13** `[BUG]` `OEditor`: `addRow` gera faixas inválidas; bloquear **Salvar** com erro e detectar lacunas ([B2](oráculos.md)).
+- [x] **F2-14** `[BUG]` Validar `Dice` no editor e validar/avisar na importação de oráculos ([B3/B4](oráculos.md)).
 
 **✅ Pronto quando:** `scripts/verify-i18n.mjs` passa, não restam rótulos antigos na interface (conferir `pt-BR` e `en-US`) e os ajustes de Rolador, Diário, cards colapsáveis e Nome da Campanha estão funcionando.
 
@@ -99,7 +99,7 @@
 *Objetivo: regras novas do jogo. Independentes dos oráculos; a F1 já limpou a Radiação.*
 
 ### Radiação
-- [ ] **F3-01** `[AJUSTE]` Consolidar **Radiação** como perda **permanente** de vida (sem curas). Ela avança devagar, então o equilíbrio fica bom assim. Revisar `Pay the Price` e movimentos que citam cura de contaminação (`Curar`, `Reconfortar`…).
+- [ ] Revisar `Pay the Price` e movimentos que citam cura de contaminação ou radiação (`Curar`, `Reconfortar`…).
 
 ### Reputação (Facções e NPCs)
 - [ ] **F3-02** `[AJUSTE]` Remover a implementação atual de Reputação.

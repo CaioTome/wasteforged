@@ -1,8 +1,46 @@
 import { defineStore } from 'pinia';
 import { ICustomOracle } from 'src/components/models';
 import { db } from 'src/lib/db';
-import { exportFile } from 'quasar';
+import { exportFile, Notify } from 'quasar';
 import { stripTags, now } from 'src/lib/util';
+import { translateKey } from 'src/i18n';
+
+const DICE_RE = /^\d+d\d+$/i;
+const CUSTOM_ORACLE_PREFIX = 'Stargazer/Oracles/Custom/';
+
+function validateAndNormalizeOracle(raw: unknown, idx: number): ICustomOracle | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const obj = raw as Record<string, unknown>;
+  if (typeof obj.Name !== 'string' || !obj.Name.trim()) return null;
+  if (typeof obj.Dice !== 'string' || !DICE_RE.test(obj.Dice.trim())) return null;
+  if (!Array.isArray(obj.Table) || obj.Table.length === 0) return null;
+
+  const validTable = obj.Table.every((row) => {
+    if (!row || typeof row !== 'object') return false;
+    const r = row as Record<string, unknown>;
+    return (
+      typeof r.Floor === 'number' &&
+      Number.isFinite(r.Floor) &&
+      typeof r.Ceiling === 'number' &&
+      Number.isFinite(r.Ceiling) &&
+      typeof r.Result === 'string'
+    );
+  });
+  if (!validTable) return null;
+
+  let id = typeof obj.$id === 'string' ? obj.$id.trim() : '';
+  if (!id || !id.startsWith(CUSTOM_ORACLE_PREFIX)) {
+    const slug = obj.Name.trim().replace(/\s+/g, '_') || `Oracle_${Date.now()}_${idx}`;
+    id = `${CUSTOM_ORACLE_PREFIX}${slug}`;
+  }
+
+  return {
+    ...(obj as unknown as ICustomOracle),
+    $id: id,
+    Name: obj.Name.trim(),
+    Dice: obj.Dice.trim().toLowerCase(),
+  };
+}
 
 const strip = (oracles: ICustomOracle[]): ICustomOracle[] => {
   oracles.forEach((o, i) => {
@@ -75,14 +113,61 @@ export const useOracles = defineStore({
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async (ev) => {
-        const oracles = JSON.parse(ev.target?.result as string) as ICustomOracle[];
+        let parsed: unknown;
+        try {
+          parsed = JSON.parse(String(ev.target?.result || ''));
+        } catch {
+          Notify.create({
+            type: 'negative',
+            message: translateKey('oracles.editor.importInvalidJson'),
+          });
+          return;
+        }
+
+        if (!Array.isArray(parsed)) {
+          Notify.create({
+            type: 'negative',
+            message: translateKey('oracles.editor.importInvalidFormat'),
+          });
+          return;
+        }
+
+        const valid: ICustomOracle[] = [];
+        let skipped = 0;
+        parsed.forEach((item, idx) => {
+          const normalized = validateAndNormalizeOracle(item, idx);
+          if (normalized) valid.push(normalized);
+          else skipped++;
+        });
+
+        if (valid.length === 0) {
+          Notify.create({
+            type: 'negative',
+            message: translateKey('oracles.editor.importInvalidFormat'),
+          });
+          return;
+        }
 
         try {
-          await db.oracles.bulkPut(strip(oracles));
+          await db.oracles.bulkPut(strip(valid));
           // Repopulate store with updated content
           await this.populateStore();
+          Notify.create({
+            type: 'positive',
+            message: translateKey('oracles.editor.importSuccess', { count: valid.length }),
+          });
+          if (skipped > 0) {
+            Notify.create({
+              type: 'warning',
+              message: translateKey('oracles.editor.importSkipped', { count: skipped }),
+            });
+          }
         } catch (err) {
           console.log(err);
+          Notify.create({
+            type: 'negative',
+            message: translateKey('oracles.editor.importInvalidFormat'),
+          });
         }
       };
       reader.readAsText(file);

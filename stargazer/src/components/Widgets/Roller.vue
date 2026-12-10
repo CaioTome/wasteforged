@@ -44,8 +44,6 @@
           </q-btn>
           <span v-if="!burnt">+</span>
           <span v-if="!burnt">{{ attribute }}</span>
-          <span v-if="!burnt">+</span>
-          <span v-if="!burnt">{{ adds }}</span>
           <span v-if="!burnt">=</span>
           <span v-if="burnt">{{ $t('character.momentum') }}</span>
           <span v-if="burnt">=</span>
@@ -67,23 +65,18 @@
       </q-card-section>
 
       <q-card-section class="q-pa-sm q-mb-none">
-        <div class="row items-center justify-evenly no-wrap">
+        <div class="row items-center justify-evenly">
           <q-btn-toggle
-            class="col-grow"
+            class="col-12"
             flat
             :options="opts"
             :label="$t('roller.attribute')"
             dense
             spread
+            no-caps
             v-model="select"
             :size="btnSize"
           />
-
-          <q-input class="col-1" type="number" :label="$t('stats.other')" dense borderless v-model.number="otherAttr">
-            <q-tooltip>{{ $t('roller.customAttrTip') }}</q-tooltip>
-          </q-input>
-
-          <q-input class="col-1" type="number" :label="$t('roller.adds')" dense borderless v-model.number="adds" />
         </div>
       </q-card-section>
 
@@ -193,53 +186,62 @@ export default defineComponent({
       weirdnessRollRes.value = null;
       d6Res.value = 0;
       data.value.result = '';
-      adds.value = 0;
-      otherAttr.value = 0;
       burnt.value = false;
     };
 
     const campaign = useCampaign();
-    const attribute = ref(0);
-    const otherAttr = ref(0);
-
-    const adds = ref(0);
     const { t } = useI18n();
     const opts = computed((): ISelectOpt[] => {
       return [
-        { label: t('stats.edge'), value: `edge:${campaign.data.character.stats.edge}` },
-        {
-          label: t('stats.heart'),
-          value: `heart:${campaign.data.character.stats.heart}`,
-        },
-        { label: t('stats.iron'), value: `iron:${campaign.data.character.stats.iron}` },
-        {
-          label: t('stats.shadow'),
-          value: `shadow:${campaign.data.character.stats.shadow}`,
-        },
-        { label: t('stats.wits'), value: `wits:${campaign.data.character.stats.wits}` },
-        { label: t('stats.other'), value: 'other' },
+        { label: t('stats.edge'), value: 'edge' },
+        { label: t('stats.heart'), value: 'heart' },
+        { label: t('stats.iron'), value: 'iron' },
+        { label: t('stats.shadow'), value: 'shadow' },
+        { label: t('stats.wits'), value: 'wits' },
+        { label: t('character.health'), value: 'health' },
+        { label: t('character.spirit'), value: 'spirit' },
+        { label: t('character.supply'), value: 'supply' },
       ];
     });
 
-    const select = ref('');
+    const select = ref('edge');
+    const attribute = computed((): number => {
+      const ch = campaign.data.character;
+      switch (select.value) {
+        case 'edge':
+          return Number(ch.stats.edge) || 0;
+        case 'heart':
+          return Number(ch.stats.heart) || 0;
+        case 'iron':
+          return Number(ch.stats.iron) || 0;
+        case 'shadow':
+          return Number(ch.stats.shadow) || 0;
+        case 'wits':
+          return Number(ch.stats.wits) || 0;
+        case 'health':
+          return Number(ch.tracks.health.value) || 0;
+        case 'spirit':
+          return Number(ch.tracks.spirit.value) || 0;
+        case 'supply':
+          return Number(ch.tracks.supply.value) || 0;
+        default:
+          return 0;
+      }
+    });
+
     watch(
       () => select.value,
       () => {
         clear();
-        if (select.value.includes(':')) {
-          const n = select.value.split(':')[1];
-          attribute.value = +n;
-        }
       }
     );
 
     const data = ref(NewRollData());
     const roll = () => {
       burnt.value = false;
-      if (select.value === 'other') attribute.value = Number(otherAttr.value) || 0;
       data.value = moveRoll(
-        Number(attribute.value) || 0,
-        Number(adds.value) || 0,
+        attribute.value,
+        0,
         Number(campaign.data.character.tracks.momentum.value) || 0
       );
     };
@@ -284,7 +286,7 @@ export default defineComponent({
       if (cd1) data.value.challenge.die1.roll = d(10);
       if (cd2) data.value.challenge.die2.roll = d(10);
 
-      data.value.action.score = Number(data.value.action.die) + (Number(adds.value) || 0) + (Number(attribute.value) || 0);
+      data.value.action.score = Number(data.value.action.die) + attribute.value;
       if (data.value.action.score > 10) data.value.action.score = 10; // Action score can't be higher than 10
 
       // Account for negative momentum
@@ -303,7 +305,7 @@ export default defineComponent({
 
       campaign.appendToJournal(
         0,
-        `<div class="note actionroll"><b>[${data.value.result}: ${data.value.action.die} + ${attribute.value} + ${adds.value} = ${data.value.action.score} vs ${data.value.challenge.die1.roll} | ${data.value.challenge.die2.roll}]</b>&nbsp;</div>`
+        `<div class="note actionroll"><b>[${data.value.result}: ${data.value.action.die} + ${attribute.value} = ${data.value.action.score} vs ${data.value.challenge.die1.roll} | ${data.value.challenge.die2.roll}]</b>&nbsp;</div>`
       );
     };
 
@@ -326,9 +328,7 @@ export default defineComponent({
       icon,
 
       attribute,
-      otherAttr,
       select,
-      adds,
       opts,
 
       roll,

@@ -1075,7 +1075,7 @@ export function useCombatUi() {
 
     if (res.cellularCollapseTriggered) {
       const title = '☣ COLAPSO CELULAR (5/5 Bloqueios X)';
-      const message = 'Sua Contaminação atingiu 5 Bloqueios (X). Role +Ferro ou +Coração para resistir ao Colapso Celular!';
+      const message = 'Sua Radiação atingiu 5 Bloqueios (X). Role +Ferro ou +Coração para resistir ao Colapso Celular!';
       const runCollapseRoll = (statKey: 'iron' | 'heart', statLabel: string) => {
         const r = moveRoll(char.stats[statKey], 0, char.tracks.momentum.value);
         writeJournal(

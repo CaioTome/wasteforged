@@ -1049,8 +1049,8 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       const configs = await readIdbStore(sess.page, 'config');
       assert.equal(configs[0].locale, 'pt-BR');
       const txt = await collectVisibleText(sess.page);
-      assert.match(txt, /STAT/i);
-      assert.match(txt, /MAP/i);
+      assert.match(txt, /EST/i);
+      assert.match(txt, /MAPA/i);
       assert.match(txt, /Saúde/i);
       assertCleanPageErrors(sess);
     } finally {
@@ -1071,7 +1071,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await sess.page.waitForTimeout(150);
 
       const routes = [
-        { hash: '#/', ptMatch: /Saúde|Impactos|Contaminação/i },
+        { hash: '#/', ptMatch: /Saúde|Impactos|Radiação/i },
         { hash: '#/campaign', ptMatch: /Facções|Verdades/i },
         { hash: '#/journal', ptMatch: /DIÁRIO/i },
         { hash: '#/challenges', ptMatch: /Propósitos|Relógios/i },
@@ -1114,14 +1114,14 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
 
-      // 1. Moves search with Portuguese accents (e.g. "Contaminação")
+      // 1. Moves search with Portuguese accents (e.g. "Radiação")
       await sess.page.locator('#moves .q-item').first().click();
       await sess.page.waitForTimeout(150);
       const movesInput = sess.page.locator('#moves input').first();
-      await movesInput.fill('Contaminação');
+      await movesInput.fill('Radiação');
       await sess.page.waitForTimeout(600);
       const filteredMoves = await sess.page.locator('#moves .move-header').count();
-      assert.ok(filteredMoves > 0, 'Accented search "Contaminação" in Moves must return matches');
+      assert.ok(filteredMoves > 0, 'Accented search "Radiação" in Moves must return matches');
 
       // 2. Factions Oracle values() must preserve Portuguese diacritics (e.g., Domínio / Guilda / Facção)
       await sess.page.locator('#oracles .q-item').first().click();
@@ -1328,9 +1328,14 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await customPanel.locator('button:has(.q-icon:text-is("add_circle"))').click();
       await sess.page.waitForTimeout(200);
 
-      // Save empty custom oracle (0 rows) and roll it
+      // Empty custom oracle (0 rows) must block Save (F2-13), then adding a row enables Save and rolls cleanly
       await sess.page.locator('.q-dialog input').first().fill('Oráculo Vazio áçõ');
-      await sess.page.locator('.q-dialog button').filter({ hasText: /salvar|save/i }).first().click();
+      const saveBtn = sess.page.locator('.q-dialog button').filter({ hasText: /salvar|save/i }).first();
+      assert.equal(await saveBtn.isDisabled(), true, 'Save must be disabled when custom oracle table is empty');
+      await sess.page.locator('.q-dialog button:has(.q-icon:text-is("add_circle"))').first().click();
+      await sess.page.waitForTimeout(150);
+      await sess.page.locator('.q-dialog input').last().fill('Resultado áçõ');
+      await saveBtn.click();
       await sess.page.waitForTimeout(200);
       await customPanel.locator('button:has(i.mdi-dice-6)').first().click();
       await sess.page.waitForTimeout(200);
@@ -1520,7 +1525,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
 
       const hasCrt = await sess.page.locator('.q-layout.crt').count();
       assert.equal(hasCrt, 1, 'Renaming sector to "Bebop" must activate .crt class in PT-BR');
-      assert.match(await sess.page.locator('.q-header').innerText(), /MAP/i);
+      assert.match(await sess.page.locator('.q-header').innerText(), /MAPA/i);
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();
@@ -1589,8 +1594,8 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     try {
       await skipIntroAndWaitReady(sess.page, '#/');
       const vis = await collectVisibleText(sess.page);
-      assert.match(vis, /STAT/i);
-      assert.match(vis, /MAP/i);
+      assert.match(vis, /EST/i);
+      assert.match(vis, /MAPA/i);
       assert.match(vis, /Saúde/i);
       assertCleanPageErrors(sess);
     } finally {

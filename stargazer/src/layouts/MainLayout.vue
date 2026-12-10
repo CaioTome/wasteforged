@@ -77,6 +77,15 @@
       </template>
 
       <!-- left drawer content -->
+      <div class="q-pa-sm">
+        <q-input
+          dense
+          outlined
+          :label="$t('campaign.name')"
+          v-model="campaign.data.name"
+          debounce="300"
+        />
+      </div>
       <q-btn class="full-width" :label="$t('nav.newCampaign')" flat @click="addCampaign" icon-right="add" />
       <q-list>
         <q-item
