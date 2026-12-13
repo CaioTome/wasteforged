@@ -65,7 +65,7 @@ import { useConfig } from 'src/store/config';
 
 import * as oracle from 'src/lib/oracles';
 import { getRegionOptions, resolveBaseRegion } from 'src/lib/config';
-import { NewPlanet } from 'src/lib/sector';
+import { formatOracleAsAnnotation, NewPlanet } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 
 import OInput from './OInput.vue';
@@ -180,12 +180,14 @@ export default defineComponent({
         roll.Sett();
         roll.Obs();
       },
-      Save: (args: { sector: number; cell: number }) => {
-        // prevent side effects from passing by reference
+      Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IPlanet;
         const c = useCampaign();
-        c.data.sectors[args.sector].cells[args.cell].planets.unshift(storeCopy);
-        c.ensureCellLocation(args.sector, args.cell);
+        c.addAnnotation(
+          args.sector,
+          String(args.cell),
+          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'city-ruins')
+        );
       },
       DescText: () => {
         data.value.description = oracle.description(`Starforged/Oracles/Planets/${data.value.type}`);

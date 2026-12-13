@@ -63,7 +63,7 @@ import { useConfig } from 'src/store/config';
 
 import * as oracle from 'src/lib/oracles';
 import { getRegionOptions, resolveBaseRegion } from 'src/lib/config';
-import { NewSettlement } from 'src/lib/sector';
+import { formatOracleAsAnnotation, NewSettlement } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 
 import OInput from './OInput.vue';
@@ -123,11 +123,14 @@ export default defineComponent({
         roll.Pop();
         roll.First();
       },
-      Save: (args: { sector: number; cell: number }) => {
+      Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as ISettlement;
         const c = useCampaign();
-        c.data.sectors[args.sector].cells[args.cell].settlements.unshift(storeCopy);
-        c.ensureCellLocation(args.sector, args.cell);
+        c.addAnnotation(
+          args.sector,
+          String(args.cell),
+          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'settlement')
+        );
       },
     };
 

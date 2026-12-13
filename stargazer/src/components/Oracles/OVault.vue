@@ -46,7 +46,7 @@ import { ESLocation, IVault } from '../models';
 import { useCampaign } from 'src/store/campaign';
 
 import * as oracle from 'src/lib/oracles';
-import { NewVault } from 'src/lib/sector';
+import { formatOracleAsAnnotation, NewVault } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 
 import OInput from 'src/components/Oracles/OInput.vue';
@@ -123,11 +123,14 @@ export default defineComponent({
         roll.Material();
         roll.OuterFirst();
       },
-      Save: (args: { sector: number; cell: number }) => {
+      Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IVault;
         const c = useCampaign();
-        c.data.sectors[args.sector].cells[args.cell].vaults.unshift(storeCopy);
-        c.ensureCellLocation(args.sector, args.cell);
+        c.addAnnotation(
+          args.sector,
+          String(args.cell),
+          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'vault')
+        );
       },
     };
 

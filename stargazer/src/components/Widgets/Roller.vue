@@ -7,7 +7,7 @@
     seamless
     class="roller"
   >
-    <q-card class="column card-bg">
+    <q-card class="column card-bg roller-card">
       <q-card-section class="row items-center justify-between q-pa-sm text-h6" v-if="d100Res > 0">
         <div class="col-shrink"><q-icon :name="`img:${icon.d10()}`" /><q-icon :name="`img:${icon.d10()}`" /></div>
         <div class="col-grow text-center">
@@ -65,17 +65,28 @@
       </q-card-section>
 
       <q-card-section class="q-pa-sm q-mb-none">
-        <div class="row items-center justify-evenly">
+        <div class="column q-gutter-y-xs">
           <q-btn-toggle
-            class="col-12"
+            class="full-width roller-toggle roller-toggle-stats"
             flat
-            :options="opts"
-            :label="$t('roller.attribute')"
+            :options="statOpts"
+            :aria-label="$t('roller.attribute')"
             dense
             spread
             no-caps
             v-model="select"
-            :size="btnSize"
+            :size="toggleBtnSize"
+          />
+          <q-btn-toggle
+            class="full-width roller-toggle roller-toggle-tracks"
+            flat
+            :options="trackOpts"
+            :aria-label="$t('roller.attribute')"
+            dense
+            spread
+            no-caps
+            v-model="select"
+            :size="toggleBtnSize"
           />
         </div>
       </q-card-section>
@@ -149,6 +160,7 @@
 <script lang="ts">
 import { defineComponent, computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useQuasar } from 'quasar';
 
 import { ISelectOpt } from '../models';
 
@@ -191,13 +203,19 @@ export default defineComponent({
 
     const campaign = useCampaign();
     const { t } = useI18n();
-    const opts = computed((): ISelectOpt[] => {
+    const $q = useQuasar();
+    const toggleBtnSize = computed(() => ($q.screen.lt.sm ? 'sm' : props.btnSize));
+    const statOpts = computed((): ISelectOpt[] => {
       return [
         { label: t('stats.edge'), value: 'edge' },
         { label: t('stats.heart'), value: 'heart' },
         { label: t('stats.iron'), value: 'iron' },
         { label: t('stats.shadow'), value: 'shadow' },
         { label: t('stats.wits'), value: 'wits' },
+      ];
+    });
+    const trackOpts = computed((): ISelectOpt[] => {
+      return [
         { label: t('character.health'), value: 'health' },
         { label: t('character.spirit'), value: 'spirit' },
         { label: t('character.supply'), value: 'supply' },
@@ -329,7 +347,9 @@ export default defineComponent({
 
       attribute,
       select,
-      opts,
+      statOpts,
+      trackOpts,
+      toggleBtnSize,
 
       roll,
       reroll,
@@ -355,3 +375,34 @@ export default defineComponent({
   },
 });
 </script>
+
+<style lang="scss" scoped>
+.roller-card {
+  width: min(480px, 96vw);
+  max-width: 96vw;
+}
+
+.roller-toggle {
+  :deep(.q-btn) {
+    min-width: 0;
+    padding-left: 6px;
+    padding-right: 6px;
+    white-space: nowrap;
+  }
+
+  :deep(.q-btn__content) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 599px) {
+  .roller-toggle {
+    :deep(.q-btn) {
+      padding-left: 2px;
+      padding-right: 2px;
+      font-size: 0.78rem;
+    }
+  }
+}
+</style>

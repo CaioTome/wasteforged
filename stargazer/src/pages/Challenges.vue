@@ -1,6 +1,6 @@
 <template>
   <q-page padding>
-    <!-- Vows -->
+    <!-- Missions (vows) -->
     <q-expansion-item
       v-model="vowsOpen"
       id="vows"
@@ -15,19 +15,7 @@
           </div>
         </q-item-section>
         <q-item-section side>
-          <div class="row items-center q-gutter-xs">
-            <q-btn
-              outline
-              dense
-              no-caps
-              size="sm"
-              color="info"
-              icon="mdi-radio-tower"
-              label="📻 Rádio do Ermo"
-              @click.stop="tuneSessionRadio"
-            />
-            <q-btn icon="add_circle" flat dense @click.stop="addVow" />
-          </div>
+          <q-btn icon="add_circle" flat dense @click.stop="addVow" />
         </q-item-section>
       </template>
 
@@ -35,8 +23,11 @@
         <progress-track
           class="q-mb-md"
           v-for="(vow, vIndex) in campaign.data.character.vows"
-          :key="vIndex"
+          :key="vow.id || vIndex"
           v-model="campaign.data.character.vows[vIndex]"
+          collapsible
+          allow-subtracks
+          :initial-open="Boolean(vow.id && expandedVowIds.has(vow.id))"
         >
           <template v-slot:action v-if="config.data.edit">
             <q-btn class="col-shrink" icon="delete" flat dense @click="removeVow(vIndex)" />
@@ -47,7 +38,7 @@
 
     <q-separator />
 
-    <!-- Progress -->
+    <!-- Progress (standalone tracks) -->
     <q-expansion-item
       v-model="progressOpen"
       id="progress"
@@ -70,8 +61,10 @@
         <progress-track
           class="q-mb-md"
           v-for="(track, pIndex) in campaign.data.progressTracks"
-          :key="pIndex"
+          :key="track.id || pIndex"
           v-model="campaign.data.progressTracks[pIndex]"
+          collapsible
+          :initial-open="Boolean(track.id && expandedTrackIds.has(track.id))"
         >
           <template v-slot:action v-if="config.data.edit">
             <q-btn class="col-shrink" icon="delete" flat dense @click="removeTrack(pIndex)" />
@@ -116,8 +109,6 @@ import ProgressTrack from 'src/components/Tracks/ProgressTrack.vue';
 import Clocks from 'src/components/Tracks/Clocks.vue';
 import { NewClock, NewProgressTrack } from 'src/lib/tracks';
 import { useConfig } from 'src/store/config';
-import { useQuasar } from 'quasar';
-import { tuneWastelandRadio } from 'src/lib/structures';
 
 export default defineComponent({
   name: 'Challenges',
@@ -125,29 +116,27 @@ export default defineComponent({
   setup() {
     const campaign = useCampaign();
     const config = useConfig();
-    const $q = useQuasar();
-
-    const tuneSessionRadio = () => {
-      const radio = tuneWastelandRadio(campaign.data.character.clocks || [], {
-        weirdnessMode: campaign.data.weirdnessMode ?? 'padrao',
-      });
-      campaign.appendToJournal(0, radio.formattedHtml);
-      $q.notify({ message: '📻 Rádio do Ermo sintonizada e registrada no Diário!', color: 'info', timeout: 2000 });
-    };
 
     const vowsOpen = ref(true);
     const progressOpen = ref(true);
     const clocksOpen = ref(true);
 
+    const expandedVowIds = ref<Set<string>>(new Set());
+    const expandedTrackIds = ref<Set<string>>(new Set());
+
     const addVow = () => {
       vowsOpen.value = true;
-      campaign.data.character.vows.unshift(NewProgressTrack());
+      const vow = NewProgressTrack();
+      if (vow.id) expandedVowIds.value.add(vow.id);
+      campaign.data.character.vows.unshift(vow);
     };
     const removeVow = (index: number) => campaign.data.character.vows.splice(index, 1);
 
     const addTrack = () => {
       progressOpen.value = true;
-      campaign.data.progressTracks.unshift(NewProgressTrack());
+      const track = NewProgressTrack();
+      if (track.id) expandedTrackIds.value.add(track.id);
+      campaign.data.progressTracks.unshift(track);
     };
     const removeTrack = (index: number) => campaign.data.progressTracks.splice(index, 1);
 
@@ -164,7 +153,8 @@ export default defineComponent({
       vowsOpen,
       progressOpen,
       clocksOpen,
-      tuneSessionRadio,
+      expandedVowIds,
+      expandedTrackIds,
       addVow,
       removeVow,
       addTrack,

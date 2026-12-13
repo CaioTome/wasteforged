@@ -15,26 +15,27 @@
 | **F1** | Remoções | Reduz a superfície de código antes de mexer em nomes |
 | **F2** | Renomeações e ajustes de UI | Mudanças rápidas, baixo risco, nomes finais e ergonomia básica |
 | **F3** | Mecânicas (Radiação, Reputação, Movimentos) | Regras do jogo, independentes de oráculos |
-| **F4** | Mapa (Anotações) | Mapa livre: o jogador anota; sem geradores nem oráculos |
-| **F5** | Cenário e Temas | Presets usam regiões e facções já prontas |
+| **F4** | DATA e Rolador | Ajustes de ergonomia no Rolador, limpeza em DATA e hierarquia Missões → Progressos |
+| **F5** | Mapa (Anotações) | Mapa livre: o jogador anota; sem geradores nem oráculos |
+| **F6** | Cenário e Temas | Presets usam regiões e facções já prontas |
 | — | **VERSÃO FUTURA** | *Fora do escopo atual (o jogo roda consultando os livros):* |
-| **F6** | Oráculos | Consulta digital dentro do app |
-| **F7** | Expansões | DLCs; dependem da F6 |
+| **F7** | Oráculos | Consulta digital dentro do app |
+| **F8** | Expansões | DLCs; dependem da F7 |
 
 ---
 
-## Caixa de Entrada (Devem ser analisadas e depois enviadas para o backlog de forma mais profissional)
+## Caixa de Entrada
 
-- Ícones de FONV: [FONV - Icons](file:///home/caio/Documentos/github/wasteforged/FONV%20-%20Icons) *(movido para escopo futuro: F7-03)*
+*(Nenhuma ideia pendente no momento.)*
 
 ---
 
 ## F0 — Decisões Pendentes
 
-> Respondê-las antes de começar as fases indicadas. As decisões ligadas à Versão Futura estão na F6. Detalhes nos documentos de investigação.
+> Respondê-las antes de começar as fases indicadas. As decisões ligadas à Versão Futura estão na F7. Detalhes nos documentos de investigação.
 
-- [x] **F0-02** Estratégia de dados do Mapa — *resolvido:* modelo novo (`annotations[]`), **sem migração** de campanhas antigas (conteúdo tipado do Mapa é descartado). Ver F4.
-- [x] **F0-03** Modelo do card Local/Terreno — *resolvido:* o card tipado deixa de existir; vira a **Anotação** genérica (F4).
+- [x] **F0-02** Estratégia de dados do Mapa — *resolvido:* modelo novo (`annotations[]`), **sem migração** de campanhas antigas (conteúdo tipado do Mapa é descartado). Ver F5.
+- [x] **F0-03** Modelo do card Local/Terreno — *resolvido:* o card tipado deixa de existir; vira a **Anotação** genérica (F5).
 - [x] **F0-04** Zonas do preset — *resolvido:* **Centro Urbano** = `Terminus`, **Ermo** = `Outlands`, **Desolação** = `Expanse` (só renomeia rótulos; ids intactos).
 
 ---
@@ -117,39 +118,58 @@
 
 ---
 
-## F4 — Mapa (Anotações)
+## F4 — DATA e Rolador
+
+*Objetivo: melhorar a ergonomia da barra de rolamentos, limpar o botão obsoleto de DATA e reestruturar Missões e Progresso com cards colapsáveis e progressos aninhados.*
+
+### Rolador
+- [x] **F4-01** `[AJUSTE]` **Barra de Rolamentos** (`Roller.vue`): reorganizar as opções em **2 linhas** — Linha 1: os 5 atributos (`Agilidade`, `Coração`, `Ferro`, `Sombra`, `Astúcia`); Linha 2: as 3 trilhas (`Saúde`, `Espírito`, `Suprimentos`) — com largura confortável no desktop e sem sobreposição de rótulos no mobile.
+
+### Seção DATA (`Challenges.vue`)
+- [x] **F4-02** `[REMOVER]` Botão **`📻 Rádio do Ermo`** na seção DATA e função morta `tuneWastelandRadio` em `src/lib/structures.ts` (sem uso no restante do app).
+- [x] **F4-03** `[AJUSTE]` **Renomeação em DATA** (`pt-BR` e `en-US`, mantendo ids internos): `Propósitos` (`challenges.vows`) → **Missões**; `Missões` (`challenges.progress`) → **Progresso**.
+- [x] **F4-04** `[NOVO]` **Cards colapsáveis em Missões e Progresso** (`Challenges.vue`, `ProgressTrack.vue`): tornar todos os cards de **Missões** e **Progresso** colapsáveis no padrão da F2-10 — iniciam **recolhidos por padrão**, exibindo no cabeçalho **título + badge de dificuldade + caixas preenchidas** (ex.: `4/10`, além da contagem de progressos nas Missões), e **abrem automaticamente** ao criar um novo item.
+- [x] **F4-05** `[NOVO]` **Progressos aninhados em Missões** (`models.ts`, `Challenges.vue`, `ProgressTrack.vue`): adicionar `subtracks?: IProgressTrack[]` (retrocompatível com campanhas salvas) para permitir criar e gerenciar **Progressos** dentro de cada Missão (ex.: Missão Épica *"Destruir a Irmandade do Aço"* contendo o Progresso Perigoso *"Chegar até o aeroporto de Boston"*).
+  - Manter a seção independente **Progresso** (`progressTracks`) para trilhas avulsas (viagens, expedições, cenas sem missão).
+  - Marcação de progresso na Missão pai permanece **manual** (regra padrão de Starforged).
+
+**✅ Pronto quando:** o Rolador exibe 2 linhas limpas sem sobreposição no desktop e no mobile; o botão Rádio do Ermo e `tuneWastelandRadio` foram removidos; `Propósitos`/`Missões` viraram `Missões`/`Progresso` (com `verify-i18n.mjs` passando); Missões e Progressos (aninhados e avulsos) são colapsáveis iniciando recolhidos e campanhas antigas abrem sem erro.
+
+---
+
+## F5 — Mapa (Anotações)
 
 *Objetivo: Mapa **permissivo**, em que o jogador escreve o que importa e a automação é opcional. O hexágono mantém status (vazio / passagem / local), nome e ícone; todo o conteúdo vira **Anotações** livres. Sem geradores, sem oráculos, sem cards tipados. Não depende de oráculos. Ver [MAPA.md](MAPA.md) (§3 e §6 em grande parte obsoletos).*
 
 ### 5A — Modelo e remoções
-- [ ] **F4-01** `[NOVO]` Modelo de **Anotação** no hexágono: `{ id, title, icon?, text }` em `ISectorCell.annotations[]`. Ícone opcional (padrão: marcador genérico), escolhido só entre os ícones **FO4** (seletor atual com busca, cor pela paleta).
-- [ ] **F4-02** `[REMOVER]` Cards tipados e geradores do Mapa: `SStar`, `SPlanet`, `SSettlement`, `SStarship`, `SDerelict`, `SVault`, `SCreature`, `SSighting`, `SNPC`, menu **Adicionar**, `generate*` de `lib/generators.ts` usados só pelo Mapa, enums e coleções (`stars`, `planets`, `settlements`, `ships`, `derelicts`, `vaults`, `creatures`, `npcs`, `sightings`), Ganchos e Facções do hexágono, `inferCellMarkerId` e i18n/config mortos (`starfield`, `starTypes`, `stars`). — [MAPA.md §3](MAPA.md)
+- [x] **F5-01** `[NOVO]` Modelo de **Anotação** no hexágono: `{ id, title, icon?, text }` em `ISectorCell.annotations[]`. Ícone opcional (padrão: marcador genérico), escolhido só entre os ícones **FO4** (seletor atual com busca, cor pela paleta).
+- [x] **F5-02** `[REMOVER]` Cards tipados e geradores do Mapa: `SStar`, `SPlanet`, `SSettlement`, `SStarship`, `SDerelict`, `SVault`, `SCreature`, `SSighting`, `SNPC`, menu **Adicionar**, `generate*` de `lib/generators.ts` usados só pelo Mapa, enums e coleções (`stars`, `planets`, `settlements`, `ships`, `derelicts`, `vaults`, `creatures`, `npcs`, `sightings`), Ganchos e Facções do hexágono, `inferCellMarkerId` e i18n/config mortos (`starfield`, `starTypes`, `stars`). — [MAPA.md §3](MAPA.md)
   - ⚠️ Antes: `grep` por usos fora do Mapa (ex.: importação de NPC do Mapa para **Relacionamentos** em `Campaign.vue`, geradores compartilhados com Facções/Relacionamentos). Remover/adaptar `Importar NPC`.
   - ⚠️ Sem migração: campanhas antigas **perdem** o conteúdo tipado do Mapa; o app deve abrir sem erro (ignorar campos legados). Avisar na nota de versão.
 
 ### 5B — Interface do hexágono
-- [ ] **F4-03** `[NOVO]` Lista de **Anotações** no card do hexágono, cada uma **colapsável**: recolhida mostra **ícone + nome**; expandida mostra o **texto livre**. Começam recolhidas; nova anotação abre expandida.
-- [ ] **F4-04** `[NOVO]` Ações por anotação: **editar nome/ícone**, **reordenar**, **excluir** e **Mover para…** (outro hexágono), substituindo os 9 métodos `moveX` e os *Controles de Movimento*.
-- [ ] **F4-05** `[AJUSTE]` Hexágono: manter status (vazio / passagem / local), nome e ícone editáveis (já existe). Rótulo (`CellLabel`) = nome do hexágono ou da primeira anotação com ícone.
-- [ ] **F4-06** `[AJUSTE]` Trocar marcador **descoberto/rumor** por **conhecido/desconhecido** (campo `markerDiscovered` e i18n).
-- [ ] **F4-07** `[AJUSTE]` Manter: **Ir para** (deslocar o personagem) e **mover Power Armor** entre hexágonos; notas do hexágono migram para a lista de Anotações.
-- [ ] **F4-08** `[AJUSTE]` Busca do Mapa passa a cobrir **título e texto das anotações** e o nome do hex; remover filtros por tipo (`ESectorOpts`).
+- [x] **F5-03** `[NOVO]` Lista de **Anotações** no card do hexágono, cada uma **colapsável**: recolhida mostra **ícone + nome**; expandida mostra o **texto livre**. Começam recolhidas; nova anotação abre expandida.
+- [x] **F5-04** `[NOVO]` Ações por anotação: **editar nome/ícone**, **reordenar**, **excluir** e **Mover para…** (outro hexágono), substituindo os 9 métodos `moveX` e os *Controles de Movimento*.
+- [x] **F5-05** `[AJUSTE]` Hexágono: manter status (vazio / passagem / local), nome e ícone editáveis (já existe). Rótulo (`CellLabel`) = nome do hexágono ou da primeira anotação com ícone.
+- [x] **F5-06** `[AJUSTE]` Trocar marcador **descoberto/rumor** por **conhecido/desconhecido** (campo `markerDiscovered` e i18n).
+- [x] **F5-07** `[AJUSTE]` Manter: **Ir para** (deslocar o personagem) e **mover Power Armor** entre hexágonos; notas do hexágono migram para a lista de Anotações.
+- [x] **F5-08** `[AJUSTE]` Busca do Mapa passa a cobrir **título e texto das anotações** e o nome do hex; remover filtros por tipo (`ESectorOpts`).
 
 ### 5C — Qualidade
-- [ ] **F4-09** `[AJUSTE]` Tratamento de regiões: `normalizeRegion()` não forçar `Terminus` ([B5](MAPA.md)); regiões continuam só como nome/rótulo (preset **A Comunidade**, F5-02).
-- [ ] **F4-10** `[NOVO]` Testes e2e: criar/editar/colapsar/mover/excluir anotação, conhecido/desconhecido, abrir save antigo sem erro.
+- [x] **F5-09** `[AJUSTE]` Tratamento de regiões: `normalizeRegion()` não forçar `Terminus` ([B5](MAPA.md)); regiões continuam só como nome/rótulo (preset **A Comunidade**, F6-02).
+- [x] **F5-10** `[NOVO]` Testes e2e: criar/editar/colapsar/mover/excluir anotação, conhecido/desconhecido, abrir save antigo sem erro.
 
 **✅ Pronto quando:** o Mapa não contém nenhum texto de planeta/espaço/nave nem geradores; o jogador cria anotações com nome, ícone FO4 e texto, move entre hexágonos, e campanhas antigas abrem sem erro (perdendo apenas o conteúdo tipado).
 
 ---
 
-## F5 — Cenário e Temas
+## F6 — Cenário e Temas
 
-*Objetivo: presets e visuais finais. Depende de F3-03 (facções/reputação) e F4 (regiões).*
+*Objetivo: presets e visuais finais. Depende de F3-03 (facções/reputação) e F5 (regiões).*
 
 ### Cenário (Configurações)
-- [ ] **F5-01** `[NOVO]` Título colapsável **Cenário**, abaixo de `Zona do Ermo`.
-- [ ] **F5-02** `[NOVO]` Preset **A Comunidade** (botão com **confirmação dupla**) que carrega facções, projetos e zonas:
+- [ ] **F6-01** `[NOVO]` Título colapsável **Cenário**, abaixo de `Zona do Ermo`.
+- [ ] **F6-02** `[NOVO]` Preset **A Comunidade** (botão com **confirmação dupla**) que carrega facções, projetos e zonas:
   - **Facções e projetos:**
     - **Irmandade do Aço** — Acabar com a ameaça do Instituto e seus Sintéticos
     - **Ferrovia** — Libertar os Sintéticos
@@ -159,15 +179,15 @@
   - **Zonas do Ermo:** 1. Centro Urbano (`Terminus`) · 2. Ermo (`Outlands`) · 3. Desolação (`Expanse`) *(renomear as regiões existentes, sem mexer nos ids)*
 
 ### Temas
-- [x] **F5-03** `Pip-Boy` *(aprovado)*
-- [x] **F5-04** `New Vegas` *(aprovado)*
-- [ ] **F5-05** `[REVISAR]` **Auditoria de propagação da paleta do tema**: substituir cores fixas (hex, `rgba(24, 255, 98, ...)`, classes Quasar como `amber-8`/`light-green-5`/`positive` e variáveis Sass compiladas `$primary`/`$dark`) por variáveis CSS da paleta ativa (`primary`, `secondary`, `hazard`, `text`) em toda a UI — incluindo hexágonos de ativos (`Hexbox.vue`), barra verde inferior (`app.scss`), trilha de Radiação (`ContaminationTrack.vue`), células de Passagem e Locais no Mapa (`HexMap.vue`, `colours.ts`), caixas de atributos e badges de Relacionamentos (`Relationship.vue`: *Especialista* usando `hazard`, *Vínculo* usando `primary`).
-- [ ] **F5-06** `[AJUSTE]` `Vault-Tec` — reforçar o contraste (azul e amarelo característicos).
-- [ ] **F5-07** `[NOVO]` `Instituto` — base branca com detalhes em vermelho; setores como inspiração:
+- [x] **F6-03** `Pip-Boy` *(aprovado)*
+- [x] **F6-04** `New Vegas` *(aprovado)*
+- [ ] **F6-05** `[REVISAR]` **Auditoria de propagação da paleta do tema**: substituir cores fixas (hex, `rgba(24, 255, 98, ...)`, classes Quasar como `amber-8`/`light-green-5`/`positive` e variáveis Sass compiladas `$primary`/`$dark`) por variáveis CSS da paleta ativa (`primary`, `secondary`, `hazard`, `text`) em toda a UI — incluindo hexágonos de ativos (`Hexbox.vue`), barra verde inferior (`app.scss`), trilha de Radiação (`ContaminationTrack.vue`), células de Passagem e Locais no Mapa (`HexMap.vue`, `colours.ts`), caixas de atributos e badges de Relacionamentos (`Relationship.vue`: *Especialista* usando `hazard`, *Vínculo* usando `primary`).
+- [ ] **F6-06** `[AJUSTE]` `Vault-Tec` — reforçar o contraste (azul e amarelo característicos).
+- [ ] **F6-07** `[NOVO]` `Instituto` — base branca com detalhes em vermelho; setores como inspiração:
   - Preto: *Synth Retention* · Azul: *Advanced Systems* · Verde: *BioScience* · Amarelo: *Engineering* · Laranja: *Robotics and Synth Workers*
-- [ ] **F5-08** `[NOVO]` `Irmandade do Aço`
-- [ ] **F5-09** `[NOVO]` `Ferrovia`
-- [ ] **F5-10** `[NOVO]` `Minutemen`
+- [ ] **F6-08** `[NOVO]` `Irmandade do Aço`
+- [ ] **F6-09** `[NOVO]` `Ferrovia`
+- [ ] **F6-10** `[NOVO]` `Minutemen`
 
 **✅ Pronto quando:** carregar "A Comunidade" cria as 5 facções e as 3 zonas, todos os temas listados estão selecionáveis e trocar a paleta atualiza toda a UI e o Mapa sem sobras de cores fixas.
 
@@ -175,9 +195,9 @@
 
 # 🔮 VERSÃO FUTURA — fora do escopo atual
 
-> As fases **F6** e **F7** não bloqueiam o jogo e só serão tratadas depois que F0–F5 estiverem concluídas.
+> As fases **F7** e **F8** não bloqueiam o jogo e só serão tratadas depois que F0–F6 estiverem concluídas.
 
-## F6 — Oráculos
+## F7 — Oráculos
 
 *Objetivo: 4 grupos colapsáveis. Starforged, Sundered Isles e Ashes **completos e sem alterações**; só Fallout é filtrado e editado. Ver [oráculos.md](oráculos.md).*
 
@@ -185,43 +205,43 @@
 - [ ] **F0-01** Como importar **Sundered Isles** e **Ashes without Number** (PDFs): extração manual, parser/OCR ou digitação? Formato de dados e idioma (inglês original ou PT-BR). — [oráculos.md §6](oráculos.md)
 - [ ] **F0-05** As facções dos oráculos de Fallout mudam conforme o cenário ativo ("A Comunidade")?
 
-### 6A — Correção de pipeline
-- [ ] **F6-01** `[AJUSTE]` Remover `SCIFI_REPLACEMENTS` do pipeline do grupo **Starforged** (deve ficar original) e parar de patchear as tabelas de `Moves`.
-  - ⚠️ Isso faz os geradores do **Mapa** ainda existentes voltarem a mostrar texto Starforged cru. Fazer **depois da F4** (que remove esses geradores).
+### 7A — Correção de pipeline
+- [ ] **F7-01** `[AJUSTE]` Remover `SCIFI_REPLACEMENTS` do pipeline do grupo **Starforged** (deve ficar original) e parar de patchear as tabelas de `Moves`.
+  - ⚠️ Isso faz os geradores do **Mapa** ainda existentes voltarem a mostrar texto Starforged cru. Fazer **depois da F5** (que remove esses geradores).
 
-### 6B — Estrutura
-- [ ] **F6-02** `[AJUSTE]` Reorganizar a tela em **4 títulos colapsáveis**:
+### 7B — Estrutura
+- [ ] **F7-02** `[AJUSTE]` Reorganizar a tela em **4 títulos colapsáveis**:
   1. **Oráculos de Fallout** *(primeiro)* — compilação filtrada + criações próprias + subseção `Personalizado`.
   2. **Oráculos de Starforged**
   3. **Oráculos de Sundered Isles**
   4. **Oráculos de Ashes without Number**
-- [ ] **F6-03** `[REMOVER]` Componente órfão `OSpace` e chaves i18n sem uso.
-- [ ] **F6-04** `[AJUSTE]` Mover textos fixos de `OFallout4.vue`/`OWasteforged.vue` para o i18n.
+- [ ] **F7-03** `[REMOVER]` Componente órfão `OSpace` e chaves i18n sem uso.
+- [ ] **F7-04** `[AJUSTE]` Mover textos fixos de `OFallout4.vue`/`OWasteforged.vue` para o i18n.
 
-### 6C — Conteúdo importado (depende de F0-01)
-- [ ] **F6-05** `[NOVO]` Importar **Sundered Isles** completo, sem alteração (fonte: PDF).
-- [ ] **F6-06** `[NOVO]` Importar **Ashes without Number** completo, sem alteração (fonte: PDF). O conteúdo atual `ashes-inspired` vira base do grupo Fallout.
-- [ ] **F6-07** `[REVISAR]` Garantir que o grupo **Starforged** esteja completo e sem edição (incluindo `Character_Creation`, hoje em inglês).
+### 7C — Conteúdo importado (depende de F0-01)
+- [ ] **F7-05** `[NOVO]` Importar **Sundered Isles** completo, sem alteração (fonte: PDF).
+- [ ] **F7-06** `[NOVO]` Importar **Ashes without Number** completo, sem alteração (fonte: PDF). O conteúdo atual `ashes-inspired` vira base do grupo Fallout.
+- [ ] **F7-07** `[REVISAR]` Garantir que o grupo **Starforged** esteja completo e sem edição (incluindo `Character_Creation`, hoje em inglês).
 
-### 6D — Oráculos de Fallout (filtragem e criação)
-- [ ] **F6-08** `[REVISAR]` Filtrar o que serve de Starforged, Sundered Isles e Ashes e copiar para o grupo Fallout, limpando o vocabulário espacial **só na cópia** ([oráculos.md §3.1](oráculos.md)).
-- [ ] **F6-09** `[AJUSTE]` Reescrever as tabelas FO4: facções (Gunners, Forjados, Atom Cats…), inimigos comuns (Radscorpions, Mirelurks, Yao Guai, cães…), eventos vagos e consolidar as linhas "Inimigos" do Caos ([§3.3](oráculos.md)).
-- [ ] **F6-10** `[NOVO]` Tabelas novas com sentido para o cenário: caravanas e comboios, ruínas, abrigos e bunkers, Vault-Tec, locais e perigos ambientais.
-- [ ] **F6-11** `[BUG]` Pequenos erros das tabelas FO4: hint de Eventos (20 vs 18 linhas), marcador de `Parque`, "Descoberta: role duas vezes" sem expansão ([B7/B8](oráculos.md)).
-- [ ] **F6-12** `[NOVO]` Teste automatizado de cobertura 1–100 das tabelas FO4 e das subtabelas Wasteforged.
+### 7D — Oráculos de Fallout (filtragem e criação)
+- [ ] **F7-08** `[REVISAR]` Filtrar o que serve de Starforged, Sundered Isles e Ashes e copiar para o grupo Fallout, limpando o vocabulário espacial **só na cópia** ([oráculos.md §3.1](oráculos.md)).
+- [ ] **F7-09** `[AJUSTE]` Reescrever as tabelas FO4: facções (Gunners, Forjados, Atom Cats…), inimigos comuns (Radscorpions, Mirelurks, Yao Guai, cães…), eventos vagos e consolidar as linhas "Inimigos" do Caos ([§3.3](oráculos.md)).
+- [ ] **F7-10** `[NOVO]` Tabelas novas com sentido para o cenário: caravanas e comboios, ruínas, abrigos e bunkers, Vault-Tec, locais e perigos ambientais.
+- [ ] **F7-11** `[BUG]` Pequenos erros das tabelas FO4: hint de Eventos (20 vs 18 linhas), marcador de `Parque`, "Descoberta: role duas vezes" sem expansão ([B7/B8](oráculos.md)).
+- [ ] **F7-12** `[NOVO]` Teste automatizado de cobertura 1–100 das tabelas FO4 e das subtabelas Wasteforged.
 
-### 6E — Opcionais (qualidade de vida)
-- [ ] **F6-13** `[NOVO]` Busca global entre os grupos e histórico de rolagens persistido.
+### 7E — Opcionais (qualidade de vida)
+- [ ] **F7-13** `[NOVO]` Busca global entre os grupos e histórico de rolagens persistido.
 
 **✅ Pronto quando:** os 4 grupos aparecem, Starforged/SI/Ashes são idênticos aos livros, Fallout é o primeiro e tem tabelas próprias de consulta (lugar, caravana, ruína, vault, criatura, evento). O Mapa **não** usa mais esses oráculos.
 
 ---
 
-## F7 — Expansões Futuras
+## F8 — Expansões Futuras
 
-- [ ] **F7-01** `[NOVO]` **Far Harbor** e **Nuka-World**: facções, inimigos (ex.: Gatorclaw, Fog Crawler, Operators, Gunners) e oráculos desses DLCs.
-- [ ] **F7-02** `[REVISAR]` Dívida técnica de baixa prioridade listada em [oráculos.md §5](oráculos.md) e [MAPA.md §6](MAPA.md) (parte do MAPA.md já é obsoleta após a F5).
-- [ ] **F7-03** `[NOVO]` Avaliar ícones de **FONV** ([FONV - Icons](file:///home/caio/Documentos/github/wasteforged/FONV%20-%20Icons)) como segundo conjunto no seletor de ícones do Mapa.
+- [ ] **F8-01** `[NOVO]` **Far Harbor** e **Nuka-World**: facções, inimigos (ex.: Gatorclaw, Fog Crawler, Operators, Gunners) e oráculos desses DLCs.
+- [ ] **F8-02** `[REVISAR]` Dívida técnica de baixa prioridade listada em [oráculos.md §5](oráculos.md) e [MAPA.md §6](MAPA.md) (parte do MAPA.md já é obsoleta após a F5).
+- [ ] **F8-03** `[NOVO]` Avaliar ícones de **FONV** ([FONV - Icons](file:///home/caio/Documentos/github/wasteforged/FONV%20-%20Icons)) como segundo conjunto no seletor de ícones do Mapa.
 
 ---
 

@@ -1,246 +1,50 @@
 <template>
   <div>
-    <!-- Quick Actions -->
-    <div class="row full-width q-gutter-xs items-center q-mb-sm">
-      <q-space />
-      <q-toggle icon="mdi-cog" v-model="showControls" :label="$t('sector.moveControls')" />
-    </div>
-
-    <!-- Individual Item Add / Generate -->
-    <div class="row full-width q-gutter-xs justify-between items-center q-mb-sm">
-      <q-select
-        class="col-grow"
-        :label="$t('common.add')"
-        v-model="addSelect"
-        :options="addOpts"
-        map-options
-        emit-value
-        dense
-        outlined
-      />
+    <div class="row items-center justify-between q-mb-sm">
+      <div class="text-subtitle2 sf-header text-grey-4">
+        {{ $t('sector.annotations') }} ({{ annotationsList.length }})
+      </div>
       <q-btn
-        class="col-shrink"
-        icon="mdi-dice-6"
+        outline
+        dense
+        no-caps
+        size="sm"
         color="primary"
-        flat
-        dense
-        :disable="!addSelect"
-        @click="addGenerated"
-      >
-        <q-tooltip>{{ $t('sector.generateViaOracle') }}</q-tooltip>
-      </q-btn>
-      <q-btn
-        class="col-shrink"
-        icon="add"
-        flat
-        dense
-        :disable="!addSelect"
-        @click="addBlank"
-      >
-        <q-tooltip>{{ $t('sector.addBlank') }}</q-tooltip>
-      </q-btn>
-    </div>
-
-    <div v-if="show(ESectorOpts.Stars)">
-      <s-star
-        class="q-mt-sm"
-        v-for="(item, i) in cell.stars"
-        :key="i"
-        v-model="cell.stars[i]"
-        @delete="campaign.removeObject(ESectorOpts.Stars, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveStar(i, { sector: sectorID, cell: cellID }, $event)"
+        icon="add_circle"
+        :label="$t('sector.addAnnotation')"
+        @click="addAnnotation"
       />
     </div>
 
-    <div v-if="show(ESectorOpts.Planets)">
-      <s-planet
-        class="q-mt-sm"
-        v-for="(item, i) in cell.planets"
-        :key="i"
-        v-model="cell.planets[i]"
-        :region="sectorRegion"
-        @delete="campaign.removeObject(ESectorOpts.Planets, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.movePlanet(i, { sector: sectorID, cell: cellID }, $event)"
-      />
+    <div v-if="annotationsList.length === 0" class="text-caption text-grey-5 text-center q-py-sm">
+      {{ $t('sector.noAnnotations') }}
     </div>
 
-    <div v-if="show(ESectorOpts.Settlements)">
-      <s-settlement
-        class="q-mt-sm"
-        v-for="(item, i) in cell.settlements"
-        :key="i"
-        v-model="cell.settlements[i]"
-        :region="sectorRegion"
-        @delete="campaign.removeObject(ESectorOpts.Settlements, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveSettlement(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.Ships)">
-      <s-starship
-        class="q-mt-sm"
-        v-for="(item, i) in cell.ships"
-        :key="i"
-        v-model="cell.ships[i]"
-        :region="sectorRegion"
-        @delete="campaign.removeObject(ESectorOpts.Ships, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveStarship(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.NPCs)">
-      <s-NPC
-        class="q-mt-sm"
-        v-for="(item, i) in cell.npcs"
-        :key="i"
-        v-model="cell.npcs[i]"
-        :sector-id="sectorID"
-        :cell-id="cellID"
-        :npc-index="i"
-        @delete="campaign.removeObject(ESectorOpts.NPCs, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveNPC(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.Creatures)">
-      <s-creature
-        class="q-mt-sm"
-        v-for="(item, i) in cell.creatures"
-        :key="i"
-        v-model="cell.creatures[i]"
-        @delete="campaign.removeObject(ESectorOpts.Creatures, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveCreature(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.Derelicts)">
-      <s-derelict
-        class="q-mt-sm"
-        v-for="(item, i) in cell.derelicts"
-        :key="i"
-        v-model="cell.derelicts[i]"
-        @delete="campaign.removeObject(ESectorOpts.Derelicts, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveDerelict(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.Vaults)">
-      <s-vault
-        class="q-mt-sm"
-        v-for="(item, i) in cell.vaults"
-        :key="i"
-        v-model="cell.vaults[i]"
-        @delete="campaign.removeObject(ESectorOpts.Vaults, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveVault(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <div v-if="show(ESectorOpts.Sightings)">
-      <s-sighting
-        class="q-mt-sm"
-        v-for="(item, i) in cell.sightings"
-        :key="i"
-        v-model="cell.sightings[i]"
-        :region="sectorRegion"
-        @delete="campaign.removeObject(ESectorOpts.Sightings, sectorID, cellID, i)"
-        :controls="showControls"
-        @move="campaign.moveSighting(i, { sector: sectorID, cell: cellID }, $event)"
-      />
-    </div>
-
-    <!-- Mission Hooks -->
-    <div v-if="hooksList.length > 0" class="q-mt-md">
-      <div class="text-overline text-primary">{{ $t('sector.missionHooks') }} ({{ hooksList.length }})</div>
-      <q-card v-for="(hook, hIdx) in hooksList" :key="hook.id || hIdx" class="card-bg q-mb-sm" flat bordered>
-        <q-card-section class="q-pa-sm q-gutter-y-xs">
-          <div class="row items-center q-gutter-xs no-wrap">
-            <i-input class="col" :label="$t('common.title')" v-model="hook.title" />
-            <q-btn flat dense icon="mdi-dice-6" color="primary" @click="rerollHook(hIdx)">
-              <q-tooltip>{{ $t('sector.rerollCard') }}</q-tooltip>
-            </q-btn>
-            <q-btn v-if="config.data.edit" flat dense icon="delete" @click="removeHook(hIdx)" />
-          </div>
-          <i-input :label="$t('common.description')" v-model="hook.description" autogrow />
-          <div class="row items-center justify-between">
-            <q-badge v-if="hook.convertedToVow" color="positive" text-color="dark" :label="$t('sector.convertedVowBadge')" />
-            <q-space />
-            <q-btn
-              outline
-              dense
-              size="sm"
-              color="primary"
-              icon="mdi-sword-cross"
-              :label="$t('sector.convertToVow')"
-              @click="convertHookToVow(hook)"
-            />
-          </div>
-        </q-card-section>
-      </q-card>
-    </div>
+    <cell-annotation
+      v-for="(ann, idx) in annotationsList"
+      :key="ann.id"
+      v-model="annotationsList[idx]"
+      :initial-open="expandedIds.has(ann.id)"
+      :is-first="idx === 0"
+      :is-last="idx === annotationsList.length - 1"
+      @move-up="campaign.reorderAnnotation(sectorID, cellID, idx, idx - 1)"
+      @move-down="campaign.reorderAnnotation(sectorID, cellID, idx, idx + 1)"
+      @move="campaign.moveAnnotation(ann.id, { sector: sectorID, cell: cellID }, $event)"
+      @delete="campaign.removeAnnotation(sectorID, cellID, idx)"
+    />
   </div>
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, ref } from 'vue';
-import { v4 as uuid } from 'uuid';
-import { useQuasar } from 'quasar';
-
-import { ECellStatus, ESectorItem, ESectorOpts, ICellHook } from '../models';
-
+import { ICellAnnotation } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
-import { useConfig } from 'src/store/config';
-import { enumOptions, translateKey } from 'src/i18n';
-import { resolveBaseRegion } from 'src/lib/config';
-import { NewProgressTrack } from 'src/lib/tracks';
-
-import {
-  NewStar,
-  NewPlanet,
-  NewSettlement,
-  NewShip,
-  NewNPC,
-  NewCreature,
-  NewDerelict,
-  NewVault,
-  NewSighting,
-} from 'src/lib/sector';
-import {
-  generateCreature,
-  generateDerelict,
-  generateMissionHook,
-  generateNPC,
-  generatePlanet,
-  generateSettlement,
-  generateSighting,
-  generateStar,
-  generateStarship,
-  generateVault,
-} from 'src/lib/generators';
-
-import SPlanet from './SPlanet.vue';
-import SSettlement from './SSettlement.vue';
-import SStar from './SStar.vue';
-import SStarship from './SStarship.vue';
-import SNPC from './SNPC.vue';
-import SCreature from './SCreature.vue';
-import SDerelict from './SDerelict.vue';
-import SVault from './SVault.vue';
-import SSighting from './SSighting.vue';
-import IInput from '../Widgets/IInput.vue';
-
-const HOOK_OPTION = 'Hook';
+import { NewAnnotation } from 'src/lib/sector';
+import CellAnnotation from './CellAnnotation.vue';
 
 export default defineComponent({
-  components: { SStar, SPlanet, SSettlement, SStarship, SNPC, SCreature, SDerelict, SVault, SSighting, IInput },
   name: 'Cell',
+  components: { CellAnnotation },
   props: {
     sectorID: {
       type: Number,
@@ -253,165 +57,24 @@ export default defineComponent({
   },
   setup(props) {
     const campaign = useCampaign();
-    const config = useConfig();
-    const $q = useQuasar();
+    const expandedIds = ref<Set<string>>(new Set());
 
     const cell = computed(() => campaign.data.sectors[props.sectorID].cells[props.cellID]);
-    const sectorRegion = computed(() => resolveBaseRegion(config.data, campaign.data.sectors[props.sectorID].region));
-    const hooksList = computed((): ICellHook[] => cell.value.hooks || []);
+    const annotationsList = computed((): ICellAnnotation[] => {
+      return Array.isArray(cell.value?.annotations) ? cell.value.annotations : [];
+    });
 
-    const ensureLocationStatus = () => {
-      if (cell.value.stat === ECellStatus.Empty || cell.value.stat === ECellStatus.Passage) {
-        cell.value.stat = ECellStatus.Location;
-      }
+    const addAnnotation = () => {
+      const ann = NewAnnotation();
+      expandedIds.value.add(ann.id);
+      campaign.addAnnotation(props.sectorID, props.cellID, ann);
     };
 
-    const ensureHooksArray = (): ICellHook[] => {
-      if (!cell.value.hooks) {
-        cell.value.hooks = [];
-      }
-      return cell.value.hooks;
-    };
-
-    const addSelect = ref('');
-    const addOpts = computed(() => [
-      { label: translateKey('common.select'), value: '' },
-      ...enumOptions(Object.values(ESectorItem), 'enums.sectorItem'),
-      { label: translateKey('sector.missionHook'), value: HOOK_OPTION },
-    ]);
-
-    const addBlank = () => {
-      if (!addSelect.value) return;
-      ensureLocationStatus();
-      switch (addSelect.value) {
-        case ESectorItem.Star:
-          cell.value.stars.unshift(NewStar());
-          break;
-        case ESectorItem.Planet:
-          cell.value.planets.unshift(NewPlanet());
-          break;
-        case ESectorItem.Settlement:
-          cell.value.settlements.unshift(NewSettlement());
-          break;
-        case ESectorItem.Ship:
-          cell.value.ships.unshift(NewShip());
-          break;
-        case ESectorItem.Person:
-          cell.value.npcs.unshift(NewNPC());
-          break;
-        case ESectorItem.Creature:
-          cell.value.creatures.unshift(NewCreature());
-          break;
-        case ESectorItem.Derelict:
-          cell.value.derelicts.unshift(NewDerelict());
-          break;
-        case ESectorItem.Vault:
-          cell.value.vaults.unshift(NewVault());
-          break;
-        case ESectorItem.Sighting:
-          cell.value.sightings.unshift(NewSighting());
-          break;
-        case HOOK_OPTION:
-          ensureHooksArray().unshift({
-            id: uuid(),
-            title: translateKey('sector.missionHook'),
-            description: '',
-            convertedToVow: false,
-          });
-          break;
-        default:
-          break;
-      }
-    };
-
-    const addGenerated = () => {
-      const reg = sectorRegion.value;
-      ensureLocationStatus();
-      switch (addSelect.value) {
-        case ESectorItem.Star:
-          cell.value.stars.unshift(generateStar());
-          break;
-        case ESectorItem.Planet:
-          cell.value.planets.unshift(generatePlanet(reg));
-          break;
-        case ESectorItem.Settlement:
-          cell.value.settlements.unshift(generateSettlement(reg));
-          break;
-        case ESectorItem.Ship:
-          cell.value.ships.unshift(generateStarship(reg));
-          break;
-        case ESectorItem.Person:
-          cell.value.npcs.unshift(generateNPC());
-          break;
-        case ESectorItem.Creature:
-          cell.value.creatures.unshift(generateCreature());
-          break;
-        case ESectorItem.Derelict:
-          cell.value.derelicts.unshift(generateDerelict());
-          break;
-        case ESectorItem.Vault:
-          cell.value.vaults.unshift(generateVault());
-          break;
-        case ESectorItem.Sighting:
-          cell.value.sightings.unshift(generateSighting(reg));
-          break;
-        case HOOK_OPTION:
-          ensureHooksArray().unshift(generateMissionHook(reg));
-          break;
-        default:
-          break;
-      }
-    };
-
-    const rerollHook = (index: number) => {
-      const next = generateMissionHook(sectorRegion.value);
-      const target = ensureHooksArray()[index];
-      if (target) {
-        target.title = next.title;
-        target.description = next.description;
-      }
-    };
-
-    const removeHook = (index: number) => {
-      ensureHooksArray().splice(index, 1);
-    };
-
-    const convertHookToVow = (hook: ICellHook) => {
-      const vow = NewProgressTrack();
-      vow.name = hook.title || translateKey('sector.missionHook');
-      vow.notes = hook.description || '';
-      campaign.data.character.vows.unshift(vow);
-      hook.convertedToVow = true;
-      $q.notify({
-        message: translateKey('sector.vowCreated', { name: vow.name }),
-        color: 'positive',
-        timeout: 1800,
-      });
-    };
-
-    const show = (type: ESectorOpts): boolean => {
-      return cell.value[type] && cell.value[type].length > 0;
-    };
-
-    const showControls = ref(false);
     return {
-      config,
       campaign,
-      cell,
-      sectorRegion,
-      hooksList,
-
-      ESectorItem,
-      ESectorOpts,
-      addSelect,
-      addOpts,
-      addBlank,
-      addGenerated,
-      rerollHook,
-      removeHook,
-      convertHookToVow,
-      show,
-      showControls,
+      expandedIds,
+      annotationsList,
+      addAnnotation,
     };
   },
 });

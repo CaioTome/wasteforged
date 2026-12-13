@@ -28,7 +28,6 @@ export const useConfig = defineStore({
               width: 800,
               hexSize: 20,
               animations: false,
-              starfield: false,
               topoGrid: true,
             };
           }

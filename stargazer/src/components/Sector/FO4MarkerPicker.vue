@@ -21,6 +21,7 @@
             </template>
           </q-input>
           <q-btn-toggle
+            v-if="showStatusToggle"
             v-model="discoveredLocal"
             dense
             no-caps
@@ -57,8 +58,12 @@
             :class="{ active: !markerId }"
             @click="selectMarker('')"
           >
-            <q-icon name="mdi-auto-fix" size="28px" color="primary" />
-            <span class="fo4-marker-label">{{ $t('sector.markerAuto') }}</span>
+            <img
+              :src="defaultIconUrl"
+              :alt="$t('sector.markerDefault')"
+              class="pip-icon fo4-marker-img"
+            />
+            <span class="fo4-marker-label">{{ $t('sector.markerDefault') }}</span>
           </button>
 
           <button
@@ -85,7 +90,7 @@
 <script lang="ts">
 import { computed, defineComponent, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { FO4_MAP_MARKERS, FO4MarkerCategory, IFO4MapMarker } from 'src/lib/fo4Icons';
+import { FO4_MAP_MARKERS, FO4MarkerCategory, getFo4MarkerUrl, IFO4MapMarker } from 'src/lib/fo4Icons';
 
 type CategoryFilter = 'all' | FO4MarkerCategory;
 
@@ -101,6 +106,10 @@ export default defineComponent({
       default: '',
     },
     discovered: {
+      type: Boolean,
+      default: true,
+    },
+    showStatusToggle: {
       type: Boolean,
       default: true,
     },
@@ -163,11 +172,14 @@ export default defineComponent({
       open.value = false;
     };
 
+    const defaultIconUrl = computed(() => getFo4MarkerUrl('waypoint', discoveredLocal.value) || '');
+
     return {
       open,
       search,
       activeCategory,
       discoveredLocal,
+      defaultIconUrl,
       categoryOpts,
       filteredMarkers,
       markerLabel,

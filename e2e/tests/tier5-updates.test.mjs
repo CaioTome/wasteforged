@@ -175,22 +175,6 @@ test('T5-03: Factions & Relationships Generator, NameInput & Sector System Gener
     assert.equal(await sess.page.locator('.hexmap svg text.search-label').count(), 0, 'HexMap must not render object search labels');
     assert.equal(await sess.page.locator('.hexmap svg text').count(), 1, 'HexMap must only render the single cell label');
 
-    // Open a second cell, generate a Planet via Oracle without naming the cell, verify no label is added to HexMap
-    await sess.page.mouse.click(hexBox.x + 200, hexBox.y + 80);
-    await sess.page.waitForTimeout(100);
-    await sess.page.mouse.click(hexBox.x + 200, hexBox.y + 80);
-    const secondDlg = sess.page.locator('.q-dialog:visible').last();
-    await secondDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await secondDlg.locator('.q-select').nth(1).click();
-    const addMenu = sess.page.locator('.q-menu:visible').last();
-    await addMenu.waitFor({ state: 'visible', timeout: 5000 });
-    await addMenu.locator('.q-item').filter({ hasText: /local|terreno|bioma|planet|planeta/i }).first().click();
-    await secondDlg.locator('button:has(i.mdi-dice-6)').first().click();
-    await sess.page.waitForTimeout(200);
-    await secondDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
-    await secondDlg.waitFor({ state: 'hidden', timeout: 5000 });
-    assert.equal(await sess.page.locator('.hexmap svg text').count(), 1, 'Generated object in unnamed cell must not add a label on HexMap');
-
     // Disable "Mostrar Nomes das Células" and verify all map text labels disappear
     await sess.page.locator('button:has(i.mdi-cog)').first().click();
     const cfgDlg = sess.page.locator('.q-dialog:visible').last();
@@ -322,7 +306,7 @@ test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInpu
     const campTitles = headerFonts.filter((h) => /Fac[çc][õo]es|Relacionamentos/i.test(h.text));
     assert.equal(campTitles.length, 2, `Expected 2 campaign section titles (no Truths), got: ${JSON.stringify(headerFonts)}`);
 
-    // 2 & 3. Sector: edit item without collapsing cell + OracleFieldInput (empty=dice -> filled=list -> clear=dice + free text)
+    // 2. Sector: create an annotation and edit it in the list below map without collapsing the cell
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
     const hexBox = await sess.page.locator('.hexmap').boundingBox();
@@ -332,50 +316,32 @@ test('T5-06: Improvements (Pip-Boy Headers, Sector No-Collapse & OracleFieldInpu
     await sess.page.mouse.click(hexBox.x + 80, hexBox.y + 80);
     const cellDlg = sess.page.locator('.q-dialog:visible').last();
     await cellDlg.waitFor({ state: 'visible', timeout: 5000 });
-    await cellDlg.locator('.q-select').first().click();
-    await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /^Local/i }).first().click();
-    await cellDlg.locator('.q-select').nth(1).click();
-    await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /enclave|assentamento/i }).first().click();
-    await cellDlg.locator('button:has(.q-icon:text-is("add"))').first().click();
+    await cellDlg.locator('button', { hasText: /Nova Anota/i }).first().click();
+    await sess.page.waitForTimeout(200);
+    await cellDlg.locator('.cell-annotation-body input').first().fill('Porto Inicial');
+    await sess.page.waitForTimeout(600);
     await cellDlg.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDlg.waitFor({ state: 'hidden', timeout: 5000 });
 
-    // Open cell in list below map and open Settlement card
+    // Open cell in list below map and open Annotation card
     const cellExp = sess.page.locator('.q-page .q-expansion-item .q-expansion-item').first();
     await cellExp.locator('.q-item').first().click();
-    const settCard = cellExp.locator('.q-expansion-item').first();
-    await settCard.locator('.q-item').first().click();
-    await settCard.locator('.q-expansion-item__content input').first().waitFor({ state: 'visible', timeout: 5000 });
+    const annCard = cellExp.locator('.cell-annotation-card').first();
+    await annCard.locator('.cell-annotation-header').first().click();
+    await annCard.locator('.cell-annotation-body input').first().waitFor({ state: 'visible', timeout: 5000 });
 
-    // Edit Settlement name and wait past debounce (500ms) -> cell & card must stay open!
-    const settNameInput = settCard.locator('.q-expansion-item__content input').first();
-    await settNameInput.fill('Porto Horizonte');
+    // Edit Annotation title and wait past debounce (500ms) -> cell & card must stay open!
+    const annTitleInput = annCard.locator('.cell-annotation-body input').first();
+    await annTitleInput.fill('Porto Horizonte');
     await sess.page.waitForTimeout(700);
     assert.equal(await cellExp.locator('.q-expansion-item__content').first().isVisible(), true, 'Cell must stay open after editing');
-    assert.equal(await settCard.locator('.q-expansion-item__content').first().isVisible(), true, 'Settlement card must stay open after editing');
-
-    // Population field: empty shows dice -> roll switches to list -> pick option -> type free text -> clear restores dice
-    const popField = settCard.locator('.q-field').filter({ hasText: /Popula[çc][ãa]o|Population/i }).first();
-    await popField.locator('button:has(i.mdi-dice-6)').waitFor({ state: 'visible', timeout: 5000 });
-    await popField.locator('button:has(i.mdi-dice-6)').click();
-    await popField.locator('button:has(i.mdi-format-list-bulleted)').waitFor({ state: 'visible', timeout: 5000 });
-    await popField.locator('button:has(i.mdi-format-list-bulleted)').click();
-    const oracleMenu = sess.page.locator('.q-menu:visible').last();
-    await oracleMenu.waitFor({ state: 'visible', timeout: 5000 });
-    await oracleMenu.locator('.q-item').last().click();
-    await sess.page.waitForTimeout(150);
-    const popInput = popField.locator('input');
-    await popInput.fill('Bilhões');
-    await sess.page.waitForTimeout(700);
-    const savedCustomPop = await waitForIdb(
+    assert.equal(await annCard.locator('.cell-annotation-body').first().isVisible(), true, 'Annotation card must stay open after editing');
+    const savedCustomAnn = await waitForIdb(
       sess.page,
       'campaign',
-      (r) => Object.values(r[0]?.sectors?.[0]?.cells || {}).some((c) => c.settlements?.[0]?.population === 'Bilhões')
+      (r) => Object.values(r[0]?.sectors?.[0]?.cells || {}).some((c) => c.annotations?.[0]?.title === 'Porto Horizonte')
     );
-    assert.ok(savedCustomPop.length > 0, 'Custom free-text population must persist');
-    await popInput.fill('');
-    await sess.page.waitForTimeout(700);
-    await popField.locator('button:has(i.mdi-dice-6)').waitFor({ state: 'visible', timeout: 5000 });
+    assert.ok(savedCustomAnn.length > 0, 'Custom annotation title must persist');
 
     // 6. Fallout 4 Region name roll (no sci-fi Sector_Name)
     const sectorNameField = sess.page.locator('.q-page .q-field').filter({ hasText: /Nome da Região|Nome do Mapa|Nome do Setor/i }).first();
@@ -800,6 +766,270 @@ test('T5-10: F3 Mecânicas — Reputação (Fama/Infâmia), migração legada e 
     await sess.page.waitForTimeout(250);
     const repairText = await sess.page.locator('#moves').innerText();
     assert.match(repairText, /Sacrificar Recursos \(sucata\)/i);
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});
+
+test('T5-11: F4 DATA e Rolador — 2 linhas no Rolador, remoção Rádio do Ermo, Missões/Progresso colapsáveis e sub-progressos', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/challenges');
+
+    // 1. Roller has 2 separate q-btn-toggle rows (5 stats + 3 tracks)
+    await sess.page.locator('.pip-telemetry-bar button', { hasText: /ROLADOR/i }).first().click();
+    await sess.page.waitForTimeout(250);
+    const statBtns = sess.page.locator('.roller .roller-toggle-stats button');
+    const trackBtns = sess.page.locator('.roller .roller-toggle-tracks button');
+    assert.equal(await statBtns.count(), 5, 'Row 1 of roller must have 5 attributes');
+    assert.equal(await trackBtns.count(), 3, 'Row 2 of roller must have 3 tracks');
+    await sess.page.locator('.roller button:has(.q-icon:text-is("expand_more"))').click();
+    await sess.page.waitForTimeout(200);
+
+    // 2. DATA: Rádio do Ermo button removed; Propósitos -> Missões, Missões -> Progresso
+    const dataText = await sess.page.locator('.q-page').innerText();
+    assert.doesNotMatch(dataText, /Rádio do Ermo/i, 'Rádio do Ermo button must be removed (F4-02)');
+    assert.match(dataText, /Missões/i, 'Vows section must be named Missões (F4-03)');
+    assert.match(dataText, /Progresso/i, 'Progress section must be named Progresso (F4-03)');
+    assert.doesNotMatch(dataText, /Propósitos/i, 'Old label Propósitos must not appear in DATA');
+
+    // 3. Existing Mission & Progress cards start collapsed by default
+    const vowsSection = sess.page.locator('#vows');
+    const firstVowCard = vowsSection.locator('.progress-track-card').first();
+    assert.equal(
+      await firstVowCard.locator('textarea, input').first().isVisible(),
+      false,
+      'Existing Mission card should start collapsed (F4-04)'
+    );
+
+    // 4. Adding a new Mission opens it automatically and allows nested Progress subtracks
+    await vowsSection.locator('button:has(.q-icon:text-is("add_circle"))').first().click();
+    await sess.page.waitForTimeout(250);
+    const newMissionCard = vowsSection.locator('.progress-track-card').first();
+    const titleInput = newMissionCard.locator('textarea, input').first();
+    assert.equal(await titleInput.isVisible(), true, 'Newly created Mission card should open automatically');
+    await titleInput.fill('Destruir a Irmandade do Aço');
+    await sess.page.waitForTimeout(200);
+
+    // Add a nested subtrack inside the Mission
+    await newMissionCard.locator('button', { hasText: /Adicionar Progresso/i }).first().click();
+    await sess.page.waitForTimeout(250);
+    const subCard = newMissionCard.locator('.subtracks-section .progress-track-card').first();
+    const subTitleInput = subCard.locator('textarea, input').first();
+    assert.equal(await subTitleInput.isVisible(), true, 'Newly created nested Progress should open automatically');
+    await subTitleInput.fill('Chegar ao aeroporto de Boston');
+    await sess.page.waitForTimeout(250);
+
+    const saved = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) =>
+        r[0]?.character?.vows?.[0]?.name === 'Destruir a Irmandade do Aço' &&
+        r[0]?.character?.vows?.[0]?.subtracks?.[0]?.name === 'Chegar ao aeroporto de Boston'
+    );
+    assert.equal(saved[0].character.vows[0].subtracks.length, 1);
+
+    // Collapse and check header badges (title, difficulty, 0/10, 1 prog.)
+    await newMissionCard.locator('.progress-track-header').first().click();
+    await sess.page.waitForTimeout(250);
+    const headerText = await newMissionCard.locator('.progress-track-header').first().innerText();
+    assert.match(headerText, /Destruir a Irmandade do Aço/i);
+    assert.match(headerText, /0\/10/);
+    assert.match(headerText, /1 prog\./i);
+
+    assertNoConsoleOrPageErrors(sess);
+  } finally {
+    await sess.close();
+  }
+});
+
+test('T5-12: F5 Mapa (Anotações) — criar/editar/colapsar/mover/excluir anotação, conhecido/desconhecido e save antigo', async () => {
+  const { browser, url } = await ensureSpaAndBrowser();
+  const sess = await openIsolatedPage(browser, url);
+  try {
+    await skipIntroAndWaitReady(sess.page, '#/sector');
+
+    // 1. No filter dropdown (ESectorOpts removed) and no star/planet/ship text
+    const sectorPageTxt = await sess.page.locator('.q-page').innerText();
+    assert.doesNotMatch(sectorPageTxt, /\bFiltros\b/i, 'Type filters (ESectorOpts) must be removed (F5-08)');
+
+    // 2. Click a hex twice to create Passage -> open dialog; click another hex to prepare destination
+    const hexA = sess.page.locator('.hexmap svg polygon.hex.h-3-2').first();
+    await hexA.click({ force: true });
+    await sess.page.waitForTimeout(150);
+    await hexA.click({ force: true });
+    await sess.page.waitForTimeout(300);
+
+    const dialog = sess.page.locator('.q-dialog:visible').last();
+    await dialog.waitFor({ state: 'visible', timeout: 5000 });
+
+    // Check Conhecido / Desconhecido toggle (F5-06)
+    const dialogTxt = await dialog.innerText();
+    assert.match(dialogTxt, /Conhecido/i, 'Known marker label must be shown (F5-06)');
+    assert.match(dialogTxt, /Desconhecido/i, 'Unknown marker label must be shown (F5-06)');
+    assert.doesNotMatch(dialogTxt, /Rumor|Descoberto|Controles de Movimento/i);
+
+    // Toggle Desconhecido
+    await dialog.locator('button', { hasText: /Desconhecido/i }).first().click();
+    await sess.page.waitForTimeout(200);
+    const afterUnknown = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) => r[0]?.sectors?.[0]?.cells?.['h-3-2']?.markerDiscovered === false
+    );
+    assert.equal(afterUnknown[0].sectors[0].cells['h-3-2'].markerDiscovered, false);
+
+    // Toggle back to Conhecido
+    await dialog.locator('button', { hasText: /Conhecido/i }).first().click();
+    await sess.page.waitForTimeout(200);
+
+    // Create an annotation (opens expanded automatically)
+    await dialog.locator('button', { hasText: /Nova Anotação/i }).first().click();
+    await sess.page.waitForTimeout(250);
+    const annCard = dialog.locator('.cell-annotation-card').first();
+    const annInputs = annCard.locator('.cell-annotation-body input, .cell-annotation-body textarea');
+    assert.equal(await annInputs.first().isVisible(), true, 'New annotation should open expanded (F5-03)');
+    await annInputs.nth(0).fill('Posto Red Rocket');
+    await annInputs.nth(1).fill('Dogmeat encontrado perto das bombas de combustível.');
+    await sess.page.waitForTimeout(300);
+
+    await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) =>
+        r[0]?.sectors?.[0]?.cells?.['h-3-2']?.annotations?.[0]?.title === 'Posto Red Rocket' &&
+        r[0]?.sectors?.[0]?.cells?.['h-3-2']?.annotations?.[0]?.text.includes('Dogmeat')
+    );
+
+    // Collapse the annotation
+    await annCard.locator('.cell-annotation-header').first().click();
+    await annCard.locator('.cell-annotation-body').first().waitFor({ state: 'hidden', timeout: 3000 });
+    assert.equal(
+      await annCard.locator('.cell-annotation-body').first().isVisible(),
+      false,
+      'Annotation body should collapse when header is clicked'
+    );
+
+    // Close dialog and create a second location hex h-5-2 to move the annotation into
+    await dialog.locator('button:has(.q-icon:text-is("close"))').first().click();
+    await sess.page.waitForTimeout(250);
+
+    const hexB = sess.page.locator('.hexmap svg polygon.hex.h-5-2').first();
+    await hexB.click({ force: true });
+    await sess.page.waitForTimeout(150);
+    await hexB.click({ force: true });
+    await sess.page.waitForTimeout(300);
+    const dialogB = sess.page.locator('.q-dialog:visible').last();
+    // Create an annotation in h-5-2 so it becomes a Location
+    await dialogB.locator('button', { hasText: /Nova Anotação/i }).first().click();
+    await sess.page.waitForTimeout(200);
+    await dialogB.locator('.cell-annotation-body input').first().fill('Sanctuary Hills');
+    await sess.page.waitForTimeout(600);
+    await dialogB.locator('button:has(.q-icon:text-is("close"))').first().click();
+    await sess.page.waitForTimeout(250);
+
+    // Search for "Dogmeat" (annotation text) and verify h-3-2 matches
+    const searchInput = sess.page.locator('.q-page input').nth(2);
+    await searchInput.fill('Dogmeat');
+    await sess.page.waitForTimeout(650);
+    const pageAfterSearch = await sess.page.locator('.q-page').innerText();
+    assert.match(pageAfterSearch, /Posto Red Rocket/i, 'Search should match annotation text');
+    await searchInput.fill('');
+    await sess.page.waitForTimeout(600);
+
+    // Reopen h-3-2 and move annotation to h-5-2
+    await hexA.click({ force: true });
+    await sess.page.waitForTimeout(300);
+    const dialogA2 = sess.page.locator('.q-dialog:visible').last();
+    await dialogA2.locator('.cell-annotation-card button:has(i.mdi-transfer-right)').first().click();
+    await sess.page.waitForTimeout(250);
+    const moveDialog = sess.page.locator('.q-dialog:visible').last();
+    // Select destination hex Sanctuary Hills in LocationSelect (2nd q-select)
+    await moveDialog.locator('.q-select').nth(1).click();
+    await sess.page.waitForTimeout(200);
+    await sess.page.locator('.q-menu .q-item', { hasText: /Sanctuary Hills/i }).first().click();
+    await sess.page.waitForTimeout(150);
+    await moveDialog.locator('button:has(i.mdi-transfer-right)').first().click();
+    await sess.page.waitForTimeout(300);
+
+    const afterMove = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) =>
+        (r[0]?.sectors?.[0]?.cells?.['h-3-2']?.annotations || []).length === 0 &&
+        (r[0]?.sectors?.[0]?.cells?.['h-5-2']?.annotations || []).some((a) => a.title === 'Posto Red Rocket')
+    );
+    assert.equal(afterMove[0].sectors[0].cells['h-3-2'].annotations.length, 0);
+    assert.equal(afterMove[0].sectors[0].cells['h-5-2'].annotations.length, 2);
+
+    // Close h-3-2, open h-5-2 and delete the moved annotation
+    await dialogA2.locator('button:has(.q-icon:text-is("close"))').first().click();
+    await dialogA2.waitFor({ state: 'hidden', timeout: 5000 });
+    await hexB.click({ force: true });
+    const dialogB2 = sess.page.locator('.q-dialog:visible').last();
+    await dialogB2.waitFor({ state: 'visible', timeout: 5000 });
+    await dialogB2.locator('.cell-annotation-card button:has(.q-icon:text-is("delete"))').first().click();
+    await sess.page.waitForTimeout(250);
+    const afterDel = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) => (r[0]?.sectors?.[0]?.cells?.['h-5-2']?.annotations || []).length === 1
+    );
+    assert.equal(afterDel[0].sectors[0].cells['h-5-2'].annotations.length, 1);
+
+    // 3. Legacy save with typed Starforged fields (stars, planets, settlements, npcs, notes) opens without error
+    await sess.page.evaluate(async () => {
+      await new Promise((resolve, reject) => {
+        const req = indexedDB.open('WasteforgedDB');
+        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+          const db = req.result;
+          const tx = db.transaction('campaign', 'readwrite');
+          const store = tx.objectStore('campaign');
+          const getAll = store.getAll();
+          getAll.onsuccess = () => {
+            const cam = getAll.result[0];
+            cam.sectors[0].cells['h-4-3'] = {
+              id: 'h-4-3',
+              stat: 'location',
+              name: 'Diamond City Antiga',
+              notes: 'Nota legada do hexágono',
+              factions: [],
+              stars: [{ name: 'Sol Vermelho', description: 'Estrela' }],
+              planets: [{ name: 'Planeta X', type: 'Desert', description: '', atmosphere: '', settlements: '', observed: '', feature: '', life: '', notes: '' }],
+              settlements: [{ name: 'Diamond City', location: 'Planetside', population: 'Thousands', firstLook: '', initialContact: '', authority: '', projects: '', trouble: '', notes: '' }],
+              derelicts: [],
+              ships: [],
+              npcs: [],
+              creatures: [],
+              vaults: [],
+              sightings: [],
+              hooks: [{ id: 'hk-1', title: 'Gancho velho', description: 'Desc' }],
+            };
+            store.put(cam);
+          };
+          tx.oncomplete = () => resolve(true);
+        };
+      });
+    });
+
+    await sess.page.reload({ waitUntil: 'domcontentloaded' });
+    await skipIntroAndWaitReady(sess.page, '#/sector');
+    const legacyText = await sess.page.locator('.q-page').innerText();
+    assert.match(legacyText, /Diamond City Antiga/i, 'Legacy hex should load without error');
+
+    const normalized = await waitForIdb(
+      sess.page,
+      'campaign',
+      (r) =>
+        Array.isArray(r[0]?.sectors?.[0]?.cells?.['h-4-3']?.annotations) &&
+        r[0]?.sectors?.[0]?.cells?.['h-4-3']?.annotations?.[0]?.text === 'Nota legada do hexágono' &&
+        r[0]?.sectors?.[0]?.cells?.['h-4-3']?.planets === undefined
+    );
+    assert.equal(normalized[0].sectors[0].cells['h-4-3'].annotations[0].text, 'Nota legada do hexágono');
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

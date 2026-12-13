@@ -1,4 +1,4 @@
-import { IClock, WeirdnessMode } from 'src/components/models';
+import { WeirdnessMode } from 'src/components/models';
 import rawStructures from 'src/data/wasteforged-structures.json';
 import { d } from 'src/lib/roll';
 
@@ -200,39 +200,5 @@ export function resolveTag(ref: string, depth = 0, ctx?: IStructureContext): IRe
   return {
     text: sanitizeResolvedValue(output),
     weirdness,
-  };
-}
-
-const PRE_WAR_ECHOES = [
-  'Uma gravação chiando anuncia um desconto pré-guerra de 50% em abrigos subterrâneos que nunca abriram.',
-  'Uma velha balada de jazz/rock dos anos 50 ecoa entre estática, interrompida por um alerta automático de tempestade.',
-  'Sinal automático repetindo em loop: "Mantenham a calma, permaneçam em áreas ventiladas e aguardem o resgate oficial."',
-  'Um operador anônimo assobia uma melodia desconhecida e alerta: "Cuidado com as luzes na rodovia esta noite."',
-  'Código morse curto seguido de uma propaganda alegre sobre bebidas radioativas e férias na costa.',
-  'Transmissão militar criptografada que decai em ruído branco — mas revela coordenadas parciais de um comboio.',
-];
-
-export function tuneWastelandRadio(clocks: IClock[], ctx?: IStructureContext): {
-  rumor: string;
-  clockLine: string;
-  echo: string;
-  formattedHtml: string;
-} {
-  const rumorRes = resolveTag('[ironsworn-base/assentamentos-e-faccoes#rumores]', 1, ctx);
-  const activeClocks = (clocks || []).filter((c) => !c.complete && c.filled < c.segments);
-  let clockLine = 'Nenhum Relógio de Campanha ativo — novas facções disputam o silêncio das estradas.';
-  if (activeClocks.length > 0) {
-    const pickedClock = activeClocks[Math.floor(Math.random() * activeClocks.length)];
-    clockLine = `Relógio "${pickedClock.name || 'Sem Nome'}" (${pickedClock.filled}/${pickedClock.segments} segmentos)`;
-  }
-  const echo = PRE_WAR_ECHOES[Math.floor(Math.random() * PRE_WAR_ECHOES.length)];
-
-  const formattedHtml = `<div class="note oracle"><b>[📻 Rádio do Ermo]</b><br/>• <b>Rumor:</b> ${rumorRes.text}<br/>• <b>Pulso Regional:</b> ${clockLine}<br/>• <b>Eco da Frequência:</b> <i>${echo}</i></div>`;
-
-  return {
-    rumor: rumorRes.text,
-    clockLine,
-    echo,
-    formattedHtml,
   };
 }

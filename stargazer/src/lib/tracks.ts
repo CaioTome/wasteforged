@@ -31,6 +31,7 @@ export const Difficulty: { [index: number]: IDiff } = {
 
 export const NewProgressTrack = (name?: string): IProgressTrack => {
   return {
+    id: uuid(),
     name: name ? name : '',
     difficulty: 1,
     boxes: Array(10).fill(0) as number[],

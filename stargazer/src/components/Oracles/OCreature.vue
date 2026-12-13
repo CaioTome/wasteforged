@@ -30,7 +30,7 @@ import { EEnv, ICreature } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 
-import { NewCreature } from 'src/lib/sector';
+import { formatOracleAsAnnotation, NewCreature } from 'src/lib/sector';
 import * as oracle from 'src/lib/oracles';
 import { enumOptions } from 'src/i18n';
 
@@ -86,11 +86,14 @@ export default defineComponent({
         roll.Form();
         roll.First();
       },
-      Save: (args: { sector: number; cell: number }) => {
+      Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as ICreature;
         const c = useCampaign();
-        c.data.sectors[args.sector].cells[args.cell].creatures.unshift(storeCopy);
-        c.ensureCellLocation(args.sector, args.cell);
+        c.addAnnotation(
+          args.sector,
+          String(args.cell),
+          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'cave')
+        );
       },
     };
     return {

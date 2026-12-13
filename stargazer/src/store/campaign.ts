@@ -1,24 +1,45 @@
 import { defineStore } from 'pinia';
-import {
-  ECellStatus,
-  ESectorOpts,
-  ICampaign,
-  ICreature,
-  IDerelict,
-  INPC,
-  IPlanet,
-  ISettlement,
-  ISighting,
-  IStar,
-  IStarship,
-  IVault,
-} from 'components/models';
+import { ECellStatus, ICampaign, ICellAnnotation, ISectorCell } from 'components/models';
 import { NewCampaign, NewCombatState, NewJournal, NewWealthTrack } from 'src/lib/campaign';
+import { NewAnnotation } from 'src/lib/sector';
 import { NewContaminationTrack, NewScrapLedger, normalizeFactionReputation } from 'src/lib/wasteforgedHelpers';
+import { translateKey } from 'src/i18n';
 import { useConfig } from './config';
 import { exportFile } from 'quasar';
 import { db } from 'src/lib/db';
 import { now } from 'src/lib/util';
+
+const LEGACY_CELL_KEYS = [
+  'factions',
+  'notes',
+  'stars',
+  'planets',
+  'settlements',
+  'derelicts',
+  'ships',
+  'npcs',
+  'creatures',
+  'vaults',
+  'sightings',
+  'hooks',
+  'zoneOverride',
+];
+
+const normalizeSectorCell = (rawCell: ISectorCell): void => {
+  const record = rawCell as unknown as Record<string, unknown>;
+  if (!Array.isArray(rawCell.annotations)) {
+    rawCell.annotations = [];
+  }
+  const legacyNotes = typeof record.notes === 'string' ? record.notes.trim() : '';
+  if (legacyNotes) {
+    rawCell.annotations.push(NewAnnotation(translateKey('common.notes'), legacyNotes));
+  }
+  LEGACY_CELL_KEYS.forEach((k) => {
+    if (k in record) {
+      delete record[k];
+    }
+  });
+};
 
 export const useCampaign = defineStore({
   id: 'campaign',
@@ -30,89 +51,74 @@ export const useCampaign = defineStore({
   },
 
   actions: {
-    /* This is a problem to be solved another day
-    moveItem<T>(
-      obj: T,
-      type: ESectorOpts,
-      index: number,
-      from: { sector: number; cell: string },
-      to: { sector: number; cell: string }
-    ) {
-      this.data.sectors[to.sector].cells[to.cell][type].unshift(obj as unknown as T);
-      this.data.sectors[from.sector].cells[from.cell][type].splice(index, 1);
-    },
-    */
     ensureCellLocation(sector: number, cell: string | number) {
       const target = this.data.sectors[sector]?.cells[cell];
       if (target && target.stat !== ECellStatus.Location) {
         target.stat = ECellStatus.Location;
       }
     },
-    moveSighting(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(
-        JSON.stringify(this.data.sectors[from.sector].cells[from.cell].sightings[index])
-      ) as ISighting;
-      this.data.sectors[to.sector].cells[to.cell].sightings.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].sightings.splice(index, 1);
-    },
-    moveStar(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].stars[index])) as IStar;
-      this.data.sectors[to.sector].cells[to.cell].stars.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].stars.splice(index, 1);
-    },
-    movePlanet(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].planets[index])) as IPlanet;
-      this.data.sectors[to.sector].cells[to.cell].planets.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].planets.splice(index, 1);
-    },
-    moveSettlement(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(
-        JSON.stringify(this.data.sectors[from.sector].cells[from.cell].settlements[index])
-      ) as ISettlement;
-      this.data.sectors[to.sector].cells[to.cell].settlements.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].settlements.splice(index, 1);
-    },
-    moveStarship(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].ships[index])) as IStarship;
-      this.data.sectors[to.sector].cells[to.cell].ships.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].ships.splice(index, 1);
-    },
-    moveNPC(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].npcs[index])) as INPC;
-      this.data.sectors[to.sector].cells[to.cell].npcs.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].npcs.splice(index, 1);
-    },
-    moveCreature(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(
-        JSON.stringify(this.data.sectors[from.sector].cells[from.cell].creatures[index])
-      ) as ICreature;
-      this.data.sectors[to.sector].cells[to.cell].creatures.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].creatures.splice(index, 1);
-    },
-    moveDerelict(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(
-        JSON.stringify(this.data.sectors[from.sector].cells[from.cell].derelicts[index])
-      ) as IDerelict;
-      this.data.sectors[to.sector].cells[to.cell].derelicts.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].derelicts.splice(index, 1);
-    },
-    moveVault(index: number, from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
-      const o = JSON.parse(JSON.stringify(this.data.sectors[from.sector].cells[from.cell].vaults[index])) as IVault;
-      this.data.sectors[to.sector].cells[to.cell].vaults.unshift(o);
-      this.ensureCellLocation(to.sector, to.cell);
-      this.data.sectors[from.sector].cells[from.cell].vaults.splice(index, 1);
+
+    ensureCellAnnotations(sector: number, cell: string): ICellAnnotation[] {
+      const target = this.data.sectors[sector]?.cells[cell];
+      if (!target) return [];
+      if (!Array.isArray(target.annotations)) {
+        target.annotations = [];
+      }
+      return target.annotations;
     },
 
-    removeObject(type: ESectorOpts, sector: number, cell: string, index: number) {
-      this.data.sectors[sector].cells[cell][type].splice(index, 1);
+    addAnnotation(sector: number, cell: string, annotation: ICellAnnotation) {
+      const list = this.ensureCellAnnotations(sector, cell);
+      list.unshift(annotation);
+      this.ensureCellLocation(sector, cell);
+    },
+
+    removeAnnotation(sector: number, cell: string, index: number) {
+      const list = this.ensureCellAnnotations(sector, cell);
+      if (index >= 0 && index < list.length) {
+        list.splice(index, 1);
+      }
+    },
+
+    reorderAnnotation(sector: number, cell: string, fromIndex: number, toIndex: number) {
+      const list = this.ensureCellAnnotations(sector, cell);
+      if (fromIndex < 0 || fromIndex >= list.length || toIndex < 0 || toIndex >= list.length || fromIndex === toIndex) {
+        return;
+      }
+      const [item] = list.splice(fromIndex, 1);
+      list.splice(toIndex, 0, item);
+    },
+
+    moveAnnotation(
+      annotationId: string,
+      from: { sector: number; cell: string },
+      to: { sector: number; cell: string }
+    ) {
+      if (!to.cell || to.cell === '__no-data__') return;
+      if (from.sector === to.sector && from.cell === to.cell) return;
+      const sourceList = this.ensureCellAnnotations(from.sector, from.cell);
+      const targetCell = this.data.sectors[to.sector]?.cells[to.cell];
+      if (!targetCell) return;
+      const idx = sourceList.findIndex((a) => a.id === annotationId);
+      if (idx === -1) return;
+      const copy = JSON.parse(JSON.stringify(sourceList[idx])) as ICellAnnotation;
+      if (!Array.isArray(targetCell.annotations)) {
+        targetCell.annotations = [];
+      }
+      targetCell.annotations.unshift(copy);
+      this.ensureCellLocation(to.sector, to.cell);
+      sourceList.splice(idx, 1);
+    },
+
+    movePowerArmor(from: { sector: number; cell: string }, to: { sector: number; cell: string }) {
+      if (!to.cell || to.cell === '__no-data__') return;
+      if (from.sector === to.sector && from.cell === to.cell) return;
+      const sourceCell = this.data.sectors[from.sector]?.cells[from.cell];
+      const targetCell = this.data.sectors[to.sector]?.cells[to.cell];
+      if (!sourceCell || !targetCell) return;
+      sourceCell.powerArmor = false;
+      targetCell.powerArmor = true;
+      this.ensureCellLocation(to.sector, to.cell);
     },
 
     appendToJournal(index: number, text: string) {
@@ -249,6 +255,12 @@ export const useCampaign = defineStore({
               if ('standing' in f) {
                 delete (f as unknown as Record<string, unknown>).standing;
               }
+            });
+          }
+          if (Array.isArray(campaign.sectors)) {
+            campaign.sectors.forEach((sec) => {
+              if (!sec.cells) sec.cells = {};
+              Object.values(sec.cells).forEach((cell) => normalizeSectorCell(cell));
             });
           }
           this.data = campaign;

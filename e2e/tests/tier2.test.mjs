@@ -1266,7 +1266,7 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
     }
   });
 
-  test('T2-F9-05: SStarship.vue faction None sentinel vs PT-BR display', async () => {
+  test('T2-F9-05: Sector cell annotation creation & PT-BR display (F5)', async () => {
     requireBrowserEnv();
     const sess = await openIsolatedPage(browser, srv.url);
     try {
@@ -1282,28 +1282,22 @@ describe('Tier 2 Browser E2E (F8–F11)', () => {
       await sess.page.mouse.click(hexBox.x + 80, hexBox.y + 80);
       await sess.page.waitForTimeout(200);
 
-      const dlg = sess.page.locator('.q-dialog');
-      // Add Starship/Convoy via Cell's Add select (2nd q-select in dialog)
-      await dlg.locator('.q-select').nth(1).click();
-      await sess.page.waitForTimeout(150);
-      await sess.page.locator('.q-menu:visible .q-item').filter({ hasText: /comboio|ve[íi]culo|nave|ship/i }).first().click();
-      await sess.page.waitForTimeout(100);
-      await dlg.locator('button:has(.q-icon:text-is("add"))').click();
+      const dlg = sess.page.locator('.q-dialog:visible').last();
+      await dlg.locator('button', { hasText: /Nova Anotação/i }).first().click();
       await sess.page.waitForTimeout(200);
+      await dlg.locator('.cell-annotation-body input').first().fill('Comboio do Ermo');
+      await sess.page.waitForTimeout(600);
 
-      // Expand Starship card
-      await dlg.locator('.q-expansion-item .q-item').first().click();
-      await sess.page.waitForTimeout(200);
       const dlgText = await dlg.innerText();
-      assert.doesNotMatch(dlgText, /\bNone\b/, 'Unassigned faction display in PT-BR must not leak English "None"');
-      assert.match(dlgText, /Nenhum|Nenhuma/i);
+      assert.doesNotMatch(dlgText, /\bNone\b|\bRumor\b/, 'PT-BR dialog must not leak English "None" or old "Rumor"');
+      assert.match(dlgText, /Conhecido|Anotações/i);
 
-      await sess.page.waitForTimeout(1100);
+      await sess.page.waitForTimeout(1800);
       const campaigns = await readIdbStore(sess.page, 'campaign');
       const cells = Object.values(campaigns[0].sectors[0].cells);
-      const ship = cells.flatMap((c) => c.ships || [])[0];
-      assert.ok(ship);
-      assert.equal(ship.factionId, '', 'Unassigned starship factionId in DB must remain empty string');
+      const ann = cells.flatMap((c) => c.annotations || [])[0];
+      assert.ok(ann);
+      assert.equal(ann.title, 'Comboio do Ermo');
       assertCleanPageErrors(sess);
     } finally {
       await sess.close();

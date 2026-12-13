@@ -67,7 +67,7 @@ import { ESLocation, EDerelictType, EDerelictZone, IDerelict } from '../models';
 
 import { useCampaign } from 'src/store/campaign';
 
-import { NewDerelict } from 'src/lib/sector';
+import { formatOracleAsAnnotation, NewDerelict } from 'src/lib/sector';
 import * as oracle from 'src/lib/oracles';
 import { enumOptions } from 'src/i18n';
 
@@ -143,11 +143,14 @@ export default defineComponent({
         roll.Cond();
         roll.OuterFirst();
       },
-      Save: (args: { sector: number; cell: number }) => {
+      Save: (args: { sector: number; cell: string | number }) => {
         const storeCopy = JSON.parse(JSON.stringify(data.value)) as IDerelict;
         const c = useCampaign();
-        c.data.sectors[args.sector].cells[args.cell].derelicts.unshift(storeCopy);
-        c.ensureCellLocation(args.sector, args.cell);
+        c.addAnnotation(
+          args.sector,
+          String(args.cell),
+          formatOracleAsAnnotation(storeCopy.name, storeCopy as unknown as Record<string, unknown>, 'factory')
+        );
       },
     };
     return {

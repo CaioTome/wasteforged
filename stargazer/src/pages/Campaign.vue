@@ -44,9 +44,6 @@
         </q-item-section>
         <q-item-section side>
           <div class="row items-center q-gutter-xs">
-            <q-btn icon="mdi-account-arrow-left" flat dense @click.stop="showNpcImport = true">
-              <q-tooltip>{{ $t('relationships.importNpc') }}</q-tooltip>
-            </q-btn>
             <q-btn icon="mdi-dice-6" color="primary" flat dense @click.stop="generateAndAddRelationship">
               <q-tooltip>{{ $t('relationships.generate') }}</q-tooltip>
             </q-btn>
@@ -97,80 +94,31 @@
       </div>
     </q-expansion-item>
 
-    <!-- Import NPC from Sector Dialog -->
-    <q-dialog v-model="showNpcImport" :maximized="$q.screen.lt.sm">
-      <q-card class="card-bg" style="width: 560px; max-width: 95vw">
-        <q-card-section class="row items-center justify-between bg-secondary q-py-sm">
-          <div class="text-h6 sf-header">{{ $t('relationships.importNpc') }}</div>
-          <q-btn flat dense icon="close" @click="showNpcImport = false" />
-        </q-card-section>
-        <q-card-section style="max-height: 65vh; overflow-y: auto">
-          <div v-if="sectorNpcs.length === 0" class="text-center text-grey-5 q-py-md">
-            {{ $t('relationships.noSectorNpcs') }}
-          </div>
-          <q-list v-else separator>
-            <q-item v-for="(item, idx) in sectorNpcs" :key="idx">
-              <q-item-section>
-                <q-item-label class="text-weight-bold">{{ item.npc.name || $t('relationships.unnamed') }}</q-item-label>
-                <q-item-label caption>
-                  {{ item.npc.role ? `${item.npc.role} — ` : '' }}{{ item.locationLabel }}
-                </q-item-label>
-              </q-item-section>
-              <q-item-section side>
-                <q-btn
-                  outline
-                  dense
-                  size="sm"
-                  color="primary"
-                  :disable="isNpcImported(item)"
-                  :label="isNpcImported(item) ? $t('relationships.alreadyImported') : $t('common.add')"
-                  @click="importNpc(item)"
-                />
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </q-card-section>
-      </q-card>
-    </q-dialog>
   </q-page>
 </template>
 
 <script lang="ts">
 import { computed, defineComponent, ref } from 'vue';
-import { v4 as uuid } from 'uuid';
-import { useQuasar } from 'quasar';
 
-import { INPC, IRelationship } from 'src/components/models';
+import { IRelationship } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
 
 import { NewFaction, NewRelationship } from 'src/lib/campaign';
 import { generateFaction, generateRelationship } from 'src/lib/generators';
-import { deepCopy } from 'src/lib/util';
-import { translateKey } from 'src/i18n';
 
 import Faction from 'src/components/Faction.vue';
 import FactionReputation from 'src/components/FactionReputation.vue';
 import Relationship from 'src/components/Relationship.vue';
-
-interface SectorNpcOption {
-  sectorIndex: number;
-  cellId: string;
-  npcIndex: number;
-  locationLabel: string;
-  npc: INPC;
-}
 
 export default defineComponent({
   name: 'CampaignPage',
   components: { Faction, FactionReputation, Relationship },
   setup() {
     const campaign = useCampaign();
-    const $q = useQuasar();
 
     const factionsOpen = ref(false);
     const relationshipsOpen = ref(false);
     const reputationOpen = ref(false);
-    const showNpcImport = ref(false);
     const expandedFactionIds = ref<Set<string>>(new Set());
     const expandedRelationshipIds = ref<Set<string>>(new Set());
 
@@ -217,85 +165,20 @@ export default defineComponent({
       ensureRelationships().splice(index, 1);
     };
 
-    const sectorNpcs = computed((): SectorNpcOption[] => {
-      const out: SectorNpcOption[] = [];
-      campaign.data.sectors.forEach((sec, sectorIndex) => {
-        Object.values(sec.cells || {}).forEach((cell) => {
-          (cell.npcs || []).forEach((npc, npcIndex) => {
-            const loc = cell.name && cell.name !== cell.id ? `${sec.name} / ${cell.name}` : sec.name;
-            out.push({
-              sectorIndex,
-              cellId: cell.id,
-              npcIndex,
-              locationLabel: loc,
-              npc,
-            });
-          });
-        });
-      });
-      return out;
-    });
-
-    const isNpcImported = (item: SectorNpcOption): boolean => {
-      return relationshipsList.value.some(
-        (r) =>
-          (r.sourceNpcRef &&
-            r.sourceNpcRef.sector === item.sectorIndex &&
-            r.sourceNpcRef.cell === item.cellId &&
-            r.sourceNpcRef.npcIndex === item.npcIndex) ||
-          (item.npc.name.trim() !== '' && r.name.trim().toLowerCase() === item.npc.name.trim().toLowerCase())
-      );
-    };
-
-    const importNpc = (item: SectorNpcOption) => {
-      if (isNpcImported(item)) return;
-      const track = deepCopy(item.npc.track);
-      track.name = item.npc.name;
-      const noteParts = [item.npc.disposition, item.npc.goal, item.npc.notes].filter((s) => s && s.trim());
-      const newId = uuid();
-      expandedRelationshipIds.value.add(newId);
-      ensureRelationships().unshift({
-        id: newId,
-        name: item.npc.name,
-        location: item.locationLabel,
-        role: item.npc.role,
-        role2: '',
-        bond: Boolean(item.npc.bond),
-        specialist: false,
-        track,
-        notes: noteParts.join(' — '),
-        sourceNpcRef: {
-          sector: item.sectorIndex,
-          cell: item.cellId,
-          npcIndex: item.npcIndex,
-        },
-      });
-      relationshipsOpen.value = true;
-      $q.notify({
-        message: translateKey('relationships.importedNotify', { name: item.npc.name || translateKey('relationships.unnamed') }),
-        color: 'positive',
-        timeout: 1500,
-      });
-    };
-
     return {
       campaign,
       factionsOpen,
       relationshipsOpen,
       reputationOpen,
-      showNpcImport,
       expandedFactionIds,
       expandedRelationshipIds,
       relationshipsList,
-      sectorNpcs,
       addFaction,
       generateAndAddFaction,
       removeFaction,
       addRelationship,
       generateAndAddRelationship,
       removeRelationship,
-      isNpcImported,
-      importNpc,
     };
   },
 });

@@ -114,6 +114,16 @@
               />
             </template>
           </q-btn>
+          <q-btn
+            v-if="selectedCell.powerArmor"
+            dense
+            outline
+            size="sm"
+            color="primary"
+            icon="mdi-transfer-right"
+            :label="$t('sector.movePowerArmor')"
+            @click="showMovePowerArmor = true"
+          />
         </div>
       </q-card-section>
 
@@ -131,6 +141,18 @@
     @update:marker-id="onSelectMarker"
     @update:discovered="onToggleDiscovered"
   />
+
+  <q-dialog v-model="showMovePowerArmor">
+    <q-card class="card-bg" style="width: 420px; max-width: 94vw">
+      <q-card-section class="row items-center justify-between bg-secondary q-py-xs q-px-sm">
+        <div class="text-h6 sf-header">{{ $t('sector.movePowerArmor') }}</div>
+        <q-btn flat dense icon="close" @click="showMovePowerArmor = false" />
+      </q-card-section>
+      <q-card-section class="q-pa-sm">
+        <location-select icon="mdi-transfer-right" @selected="onMovePowerArmor" />
+      </q-card-section>
+    </q-card>
+  </q-dialog>
 </template>
 
 <script lang="ts">
@@ -141,7 +163,7 @@ import { ECellStatus, ISearchResults, ISectorCell } from '../models';
 import { useCampaign } from 'src/store/campaign';
 import { useConfig } from 'src/store/config';
 
-import { hasCellContent, NewCell, resolveCellMarkerUrl } from 'src/lib/sector';
+import { CellLabel, hasCellContent, NewCell, resolveCellMarkerUrl } from 'src/lib/sector';
 import { enumOptions } from 'src/i18n';
 import { Svg, SVG } from '@svgdotjs/svg.js';
 import { extendHex, defineGrid } from 'honeycomb-grid';
@@ -149,9 +171,10 @@ import { icon } from 'src/lib/icons';
 
 import Cell from './Cell.vue';
 import FO4MarkerPicker from './FO4MarkerPicker.vue';
+import LocationSelect from 'src/components/Widgets/LocationSelect.vue';
 
 export default defineComponent({
-  components: { Cell, FO4MarkerPicker },
+  components: { Cell, FO4MarkerPicker, LocationSelect },
   name: 'HexMap',
   props: {
     searchResults: {
@@ -164,6 +187,7 @@ export default defineComponent({
     const config = useConfig();
     const showDialog = ref(false);
     const showMarkerPicker = ref(false);
+    const showMovePowerArmor = ref(false);
     const selectedID = ref('');
     const cellStatusOpts = computed(() => enumOptions(Object.values(ECellStatus), 'enums.cellStatus'));
     const powerArmorIconUrl = icon.powerArmor();
@@ -203,6 +227,12 @@ export default defineComponent({
       if (selectedCell.value.powerArmor && selectedCell.value.stat === ECellStatus.Empty) {
         selectedCell.value.stat = ECellStatus.Location;
       }
+    };
+
+    const onMovePowerArmor = (target: { sector: number; cell: string }) => {
+      if (!selectedID.value || !target?.cell || target.cell === '__no-data__') return;
+      campaign.movePowerArmor({ sector: config.data.sector, cell: selectedID.value }, target);
+      showMovePowerArmor.value = false;
     };
 
     const hexmap = ref(null);
@@ -418,13 +448,14 @@ export default defineComponent({
 
       Object.keys(cells).forEach((id) => {
         const c = cells[id];
-        const customName = c.name?.trim();
-        if (!customName || customName === id) return;
+        const { label } = CellLabel(c, id);
+        const displayLabel = label?.trim();
+        if (!displayLabel || displayLabel === id) return;
 
         const { x, y } = getXY(id);
 
         SVG()
-          .text(customName)
+          .text(displayLabel)
           .addClass('label')
           .addTo(labels)
           .font({ fill: 'var(--pip-phosphor)', weight: 'bold', size: config.data.map.hexSize * 0.75 })
@@ -635,6 +666,7 @@ export default defineComponent({
       click,
       showDialog,
       showMarkerPicker,
+      showMovePowerArmor,
       selectedID,
       selectedCell,
       selectedCellMarkerUrl,
@@ -643,6 +675,7 @@ export default defineComponent({
       onSelectMarker,
       onToggleDiscovered,
       togglePowerArmor,
+      onMovePowerArmor,
       ECellStatus,
       cellStatusOpts,
     };

@@ -338,6 +338,8 @@ test('T4-01: Nova Campanha Solo em PT-BR (Sessão Zero Completa)', async () => {
     await sess.page.locator('#vows').waitFor({ state: 'visible', timeout: 5000 });
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
+    await vowTrack.locator('.progress-track-header').first().click();
+    await sess.page.waitForTimeout(350);
     await vowTrack.locator('textarea, input').first().fill('Encontrar a Frota Perdida');
     await vowTrack.locator('.q-btn-toggle button').nth(2).click(); // Formidable (3)
 
@@ -456,30 +458,25 @@ test('T4-02: Exploração de Setor & Geração Procedural via Oráculos em PT-BR
     await sess.page.locator('.hexmap svg image.ship').first().waitFor({ state: 'visible', timeout: 5000 });
     await sess.page.locator('.hexmap svg image.icon').first().waitFor({ state: 'visible', timeout: 5000 });
 
-    // 4. Filter by locais/planets & search by planet name
-    const filtersSelect = sess.page.locator('.q-page .q-select').nth(2);
-    await selectQuasarOption(sess.page, filtersSelect, /locais|bioma|planet|planeta/i, 1);
-    await sess.page.keyboard.press('Escape');
+    // 4. Search by planet name (saved as Annotation in F5)
     const searchInput = sess.page.locator('.q-page .q-input').nth(2).locator('input');
     await searchInput.fill(planetName);
     await sess.page.waitForTimeout(650);
 
     assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes(planetName.toLowerCase()));
 
-    // Verify canonical English enums in StargazerDB
+    // Verify canonical English enums & annotations in WasteforgedDB
     const rows = await waitForIdb(
       sess.page,
       'campaign',
       (r) =>
         r[0]?.sectors?.[0]?.region === 'Expanse' &&
-        r[0]?.sectors?.[0]?.cells?.['h-2-2']?.planets?.length === 1 &&
-        r[0]?.sectors?.[0]?.cells?.['h-2-2']?.settlements?.length === 1 &&
-        r[0]?.sectors?.[0]?.cells?.['h-2-2']?.npcs?.length === 1
+        (r[0]?.sectors?.[0]?.cells?.['h-2-2']?.annotations?.length || 0) === 3
     );
     const sector = rows[0].sectors[0];
     assert.equal(sector.region, 'Expanse');
     assert.equal(sector.cells['h-2-2'].stat, 'location');
-    assert.equal(sector.cells['h-2-2'].planets[0].type, 'Vital');
+    assert.ok(sector.cells['h-2-2'].annotations.some((a) => a.title === planetName));
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -604,6 +601,8 @@ test('T4-04: Sobrevivência, Impactos, Propósitos e Persistência Entre Rotas (
     await skipIntroAndWaitReady(sess.page, '#/challenges');
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
+    await vowTrack.locator('.progress-track-header').first().click();
+    await sess.page.waitForTimeout(350);
     await vowTrack.locator('textarea, input').first().fill('Proteger o Enclave');
     await vowTrack.locator('.row.justify-evenly button').first().click();
     await sess.page.waitForTimeout(1300);
@@ -643,6 +642,8 @@ test('T4-05: Ciclo de Relógio (Ask the Oracle) & Conclusão de Juramento (Progr
 
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
+    await vowTrack.locator('.progress-track-header').first().click();
+    await sess.page.waitForTimeout(350);
     await vowTrack.locator('textarea, input').first().fill('Juramento da Estrela');
     await vowTrack.locator('.q-btn-toggle button').nth(1).click(); // Dangerous (2 boxes per Mark)
 
@@ -661,7 +662,7 @@ test('T4-05: Ciclo de Relógio (Ask the Oracle) & Conclusão de Juramento (Progr
     // Link 4-segment Clock (Almost Certain) and roll until complete (4/4)
     await vowTrack.locator('button:has(.q-icon[class*="mdi-clock-time-two"])').click();
     await selectQuasarOption(sess.page, vowTrack.locator('.q-select').first(), /^(new|novo)$/i, 0);
-    await vowTrack.locator('button:has(.q-icon:text-is("add_circle"))').click();
+    await vowTrack.locator('button:has(.q-icon:text-is("add_circle"))').first().click();
 
     const linkedClock = vowTrack.locator('.row:has(> .col-shrink > .clock-outline)').first();
     await linkedClock.locator('input').first().fill('Presságio');
@@ -764,8 +765,7 @@ test('T4-06: Migração de Save Legado (Pré-i18n) + Backup/Restore JSON em PT-B
     const exportedJson = await readDownloadText(dl);
     const parsedExport = JSON.parse(exportedJson);
     assert.equal(parsedExport[0].sectors[0].region, 'Terminus');
-    assert.equal(parsedExport[0].sectors[0].cells['h-1-1'].planets[0].type, 'Desert');
-    assert.equal(parsedExport[0].sectors[0].cells['h-1-1'].settlements[0].location, 'Orbital');
+    assert.ok(Array.isArray(parsedExport[0].sectors[0].cells['h-1-1'].annotations));
     assert.equal(parsedExport[0].character.impacts.Misfortunes[0].name, 'Wounded');
 
     await closeLeftDrawerIfOpen(sess.page);
@@ -798,13 +798,11 @@ test('T4-06: Migração de Save Legado (Pré-i18n) + Backup/Restore JSON em PT-B
     assert.equal(restored[0].journal[0].title, 'Log Legado');
     assert.equal(restored[0].truths.cataclysm, 'The sun burned out.');
 
-    // Verify Sector renders cleanly in PT-BR after restore (only cell name on map; planet inside cell accordion)
+    // Verify Sector renders cleanly in PT-BR after restore (legacy typed cards discarded per F0-02/F5-02)
     await sess.page.locator('a[href="#/sector"]').click();
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
     assert.ok((await sess.page.locator('.q-page').first().innerText()).includes('Dust Station'));
     assert.equal(await sess.page.locator('.hexmap svg text.search-label').count(), 0);
-    await ensureExpansionOpen(sess.page.locator('.q-page .q-expansion-item .q-expansion-item').first());
-    assert.ok((await sess.page.locator('.q-page').first().innerText()).toLowerCase().includes('aridia'));
 
     assertNoConsoleOrPageErrors(sess);
   } finally {

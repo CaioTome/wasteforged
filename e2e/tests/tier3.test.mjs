@@ -582,13 +582,12 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
     const rows = await waitForIdb(
       sess.page,
       'campaign',
-      (r) => (r[0]?.sectors?.[0]?.cells?.['h-2-2']?.planets?.length || 0) > 0
+      (r) => (r[0]?.sectors?.[0]?.cells?.['h-2-2']?.annotations?.length || 0) > 0
     );
-    const savedPlanet = rows[0].sectors[0].cells['h-2-2'].planets[0];
-    assert.equal(savedPlanet.type, 'Vital', 'DB must store canonical English enum "Vital"');
-    assert.equal(savedPlanet.name, planetName);
+    const savedAnnotation = rows[0].sectors[0].cells['h-2-2'].annotations[0];
+    assert.equal(savedAnnotation.title, planetName);
 
-    // Verify HexMap FO4 SVG icon and SPlanet card below map
+    // Verify HexMap FO4 SVG icon and annotation below map
     const mapIconHref = await sess.page
       .locator('.hexmap svg image.icon')
       .first()
@@ -606,21 +605,11 @@ test('T3-06: OPlanet Vital planet roll -> save to Sector cell -> view on HexMap 
 });
 
 // T3-07
-test('T3-07: OFaction Dominion oracle roll -> Save -> assign to SStarship in Sector', async () => {
+test('T3-07: OFaction Dominion oracle roll -> Save -> persisted in Campaign Factions', async () => {
   const { browser, url } = await ensureSpaAndBrowser();
   const sess = await openIsolatedPage(browser, url);
   try {
-    await skipIntroAndWaitReady(sess.page, '#/');
-    await sess.page.locator('a[href="#/sector"]').click();
-    await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
-
-    // Create location cell h-2-2 and add a Ship
-    const cellDialog = await createLocationCell(sess.page, 'h-2-2');
-    const addSelect = cellDialog.locator('.q-select').nth(1);
-    await selectQuasarOption(sess.page, addSelect, /comboio|ve[íi]culo|nave|ship/i, 3);
-    await cellDialog.locator('button:has(.q-icon:text-is("add"))').click();
-    await cellDialog.locator('button:has(.q-icon:text-is("close"))').first().click();
-    await cellDialog.waitFor({ state: 'hidden', timeout: 5000 });
+    await skipIntroAndWaitReady(sess.page, '#/campaign');
 
     await ensureRightDrawerOpen(sess.page);
     await ensureExpansionOpen(sess.page.locator('#oracles'));
@@ -654,31 +643,6 @@ test('T3-07: OFaction Dominion oracle roll -> Save -> assign to SStarship in Sec
     );
     const savedFaction = rowsAfterFaction[0].factions.find((f) => f.name === factionName);
     assert.ok(savedFaction?.id, 'Saved faction must have an ID');
-
-    // Expand Sector -> Cell -> SStarship card in Sector results & assign faction
-    const sectorExpansion = sess.page.locator('.q-page .column .q-expansion-item').first();
-    const sectorContent = await ensureExpansionOpen(sectorExpansion);
-    const cellExpansion = sectorContent.locator('.q-expansion-item').first();
-    const cellContent = await ensureExpansionOpen(cellExpansion);
-    const shipExpansion = cellContent
-      .locator('.q-expansion-item')
-      .filter({ has: sess.page.locator('.starship-header') })
-      .first();
-    const shipContent = await ensureExpansionOpen(shipExpansion);
-    const shipFactionSelect = shipContent.locator('.q-select').first();
-    await selectQuasarOption(sess.page, shipFactionSelect, new RegExp(factionName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'));
-
-    const rowsAssigned = await waitForIdb(
-      sess.page,
-      'campaign',
-      (r) => r[0]?.sectors?.[0]?.cells?.['h-2-2']?.ships?.[0]?.factionId === savedFaction.id
-    );
-    assert.equal(rowsAssigned[0].sectors[0].cells['h-2-2'].ships[0].factionId, savedFaction.id);
-
-    // Verify faction assignment remains intact
-    assert.ok((await shipFactionSelect.innerText()).includes(factionName));
-    const rowsSaved = await readIdbStore(sess.page, 'campaign');
-    assert.equal(rowsSaved[0].sectors[0].cells['h-2-2'].ships[0].factionId, savedFaction.id);
 
     assertNoConsoleOrPageErrors(sess);
   } finally {
@@ -744,10 +708,12 @@ test('T3-09: Challenges Progress Track + Linked Clock (Ask_the_Oracle) in PT-BR'
   try {
     await skipIntroAndWaitReady(sess.page, '#/challenges');
 
-    // First ProgressTrack (Vow 0)
+    // First ProgressTrack (Vow 0) — starts collapsed (F4-04), expand first
     await ensureExpansionOpen(sess.page.locator('#vows'));
     const vowTrack = sess.page.locator('#vows .card-bg').first();
     await vowTrack.waitFor({ state: 'visible', timeout: 5000 });
+    await vowTrack.locator('.progress-track-header').first().click();
+    await sess.page.waitForTimeout(350);
 
     // Select difficulty 2 (Dangerous / Perigoso)
     await vowTrack.locator('.q-btn-toggle button').nth(1).click();
@@ -767,7 +733,7 @@ test('T3-09: Challenges Progress Track + Linked Clock (Ask_the_Oracle) in PT-BR'
     await vowTrack.locator('button:has(.q-icon[class*="mdi-clock-time-two"])').click();
     const clockSelect = vowTrack.locator('.q-select').first();
     await selectQuasarOption(sess.page, clockSelect, /^(new|novo)$/i, 0);
-    await vowTrack.locator('button:has(.q-icon:text-is("add_circle"))').click();
+    await vowTrack.locator('button:has(.q-icon:text-is("add_circle"))').first().click();
 
     // Set Advance to Almost Certain (index 0) and roll until filled > 0
     const linkedClock = vowTrack.locator('.row:has(> .col-shrink > .clock-outline)').first();
@@ -959,23 +925,12 @@ test('T3-11: OSpace / HexMap Sighting + Sector Search with accents in PT-BR', as
     await sess.page.locator('.hexmap svg').waitFor({ state: 'visible', timeout: 5000 });
 
     const cellDialog = await createLocationCell(sess.page, 'h-2-2');
-    const addSelect = cellDialog.locator('.q-select').nth(1);
-    await selectQuasarOption(sess.page, addSelect, /enclave|assentamento|settlement/i, 2);
-    await cellDialog.locator('button:has(.q-icon:text-is("add"))').click();
-
-    // Expand the settlement inside Cell dialog & name it "Estação Órion"
-    const settExpansion = cellDialog.locator('.q-expansion-item').first();
-    const settContent = await ensureExpansionOpen(settExpansion);
-    await settContent.locator('input').first().fill('Estação Órion');
+    await cellDialog.locator('button', { hasText: /Nova Anotação/i }).first().click();
+    await sess.page.waitForTimeout(200);
+    await cellDialog.locator('.cell-annotation-body input').first().fill('Estação Órion');
     await sess.page.waitForTimeout(600);
     await cellDialog.locator('button:has(.q-icon:text-is("close"))').first().click();
     await cellDialog.waitFor({ state: 'hidden', timeout: 5000 });
-
-    // Filter by settlements/enclaves and search for accented "Órion"
-    const filtersSelect = sess.page.locator('.q-page .q-select').nth(2);
-    await selectQuasarOption(sess.page, filtersSelect, /enclave|settlement|assentamento/i, 2);
-    // Close multi-select menu
-    await sess.page.keyboard.press('Escape');
 
     const searchInput = sess.page.locator('.q-page .q-input').nth(2).locator('input');
     await searchInput.fill('Órion');

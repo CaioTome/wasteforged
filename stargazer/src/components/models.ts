@@ -105,11 +105,9 @@ export interface IConfig {
     width: number;
     hexSize: number;
     animations: boolean;
-    starfield: boolean;
     topoGrid?: boolean;
     showLabels?: boolean;
     defaultPassage?: boolean;
-    filters?: ESectorOpts[];
   };
 }
 
@@ -180,11 +178,13 @@ export interface IDiff {
 }
 
 export interface IProgressTrack {
+  id?: string;
   name: string;
   difficulty: number;
   boxes: number[];
   clocks: string[];
   notes?: string;
+  subtracks?: IProgressTrack[];
 }
 
 export interface ILegacyBox {
@@ -322,25 +322,11 @@ export interface ITruths {
   [index: string]: string;
 }
 
-// Stars
-export interface IStar {
-  name: string;
-  description: string;
-}
-
-// Space sightings
-export interface ISighting {
-  name: string;
-  notes: string;
-}
-
 // SearchResults as follows:
-// [sector][cell][objectType]number[] <- object indices
+// [sector][cell] -> matched annotation IDs (empty array if hex name matched)
 export interface ISearchResults {
   [index: number]: {
-    [index: string]: {
-      [index: string]: number[];
-    };
+    [index: string]: string[];
   };
 }
 
@@ -352,57 +338,21 @@ export enum ECellStatus {
   Location = 'location',
 }
 
-export enum ESectorItem {
-  Star = 'Star',
-  Planet = 'Planet',
-  Settlement = 'Settlement',
-  Ship = 'Ship',
-  Person = 'Person',
-  Creature = 'Creature',
-  Derelict = 'Derelict',
-  Vault = 'Vault',
-  Sighting = 'Sighting',
-}
-
-export enum ESectorOpts { // values need to match the keys in ISectorCell
-  Stars = 'stars',
-  Planets = 'planets',
-  Settlements = 'settlements',
-  Ships = 'ships',
-  NPCs = 'npcs',
-  Creatures = 'creatures',
-  Derelicts = 'derelicts',
-  Vaults = 'vaults',
-  Sightings = 'sightings',
-}
-
-export interface ICellHook {
+export interface ICellAnnotation {
   id: string;
   title: string;
-  description: string;
-  convertedToVow?: boolean;
+  icon?: string;
+  text: string;
 }
 
 export interface ISectorCell {
   id: string;
   stat: ECellStatus;
   name: string;
-  factions: string[];
-  notes: string;
-  stars: IStar[];
-  planets: IPlanet[];
-  settlements: ISettlement[];
-  derelicts: IDerelict[]; // Deep space derelicts
-  ships: IStarship[];
-  npcs: INPC[];
-  creatures: ICreature[];
-  vaults: IVault[];
-  sightings: ISighting[];
-  hooks?: ICellHook[];
+  annotations: ICellAnnotation[];
   markerId?: string;
   markerDiscovered?: boolean;
   powerArmor?: boolean;
-  zoneOverride?: ERegion;
 }
 
 export interface ISector {
