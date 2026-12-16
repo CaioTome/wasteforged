@@ -221,7 +221,7 @@ export default defineComponent({
   &:hover,
   &.active {
     border-color: var(--pip-phosphor);
-    background: rgba(24, 255, 98, 0.12);
+    background: var(--pip-glow-soft);
     box-shadow: 0 0 8px var(--pip-glow);
   }
 }

@@ -40,6 +40,12 @@ export const useConfig = defineStore({
           if (this.data.wealthTrack === undefined) {
             this.data.wealthTrack = true;
           }
+          if (this.data.radiationTrack === undefined) {
+            this.data.radiationTrack = true;
+          }
+          if (this.data.attributeProgression === undefined) {
+            this.data.attributeProgression = false;
+          }
           if (this.data.crtMode === undefined) {
             this.data.crtMode = true;
           }

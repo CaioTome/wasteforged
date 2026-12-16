@@ -171,7 +171,7 @@ export default defineComponent({
   border: 1px solid rgba(255, 255, 255, 0.12);
 
   &--target {
-    border: 2px solid $primary;
+    border: 2px solid var(--pip-phosphor, #18ff62);
   }
 }
 </style>

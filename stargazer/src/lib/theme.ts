@@ -1,4 +1,4 @@
-import { setCssVar } from 'quasar';
+import { Dark, setCssVar } from 'quasar';
 import { IThemeConfig } from 'src/components/models';
 
 export const THEME_PRESETS: Record<string, Omit<IThemeConfig, 'preset'>> = {
@@ -19,20 +19,44 @@ export const THEME_PRESETS: Record<string, Omit<IThemeConfig, 'preset'>> = {
     hazard: '#ff6f3c',
   },
   vaultTecBlue: {
-    primary: '#2effd5',
-    secondary: '#0b2d2b',
-    dark: '#040c0d',
-    card: '#09191a',
-    text: '#d4fff6',
-    hazard: '#ffeb3b',
+    primary: '#4dc3ff',
+    secondary: '#123c73',
+    dark: '#051329',
+    card: '#0a1f42',
+    text: '#e6f4ff',
+    hazard: '#ffd52e',
   },
   instituteWhite: {
-    primary: '#e6fff2',
-    secondary: '#1d2b24',
-    dark: '#080c0a',
-    card: '#111a16',
-    text: '#f0fff7',
-    hazard: '#76ff03',
+    primary: '#c62828',
+    secondary: '#e2e8f0',
+    dark: '#f5f7fa',
+    card: '#ffffff',
+    text: '#111827',
+    hazard: '#ea580c',
+  },
+  brotherhoodSteel: {
+    primary: '#ff8f33',
+    secondary: '#2b303a',
+    dark: '#0e1116',
+    card: '#171c24',
+    text: '#e5e9f0',
+    hazard: '#ef4444',
+  },
+  railroad: {
+    primary: '#e05a47',
+    secondary: '#2d2320',
+    dark: '#100c0b',
+    card: '#1b1513',
+    text: '#f5e6d3',
+    hazard: '#f59e0b',
+  },
+  minutemen: {
+    primary: '#60a5fa',
+    secondary: '#1e3a5f',
+    dark: '#07111f',
+    card: '#0e1e36',
+    text: '#f3ead8',
+    hazard: '#eab308',
   },
 };
 
@@ -100,11 +124,17 @@ export function applyTheme(theme?: IThemeConfig): void {
   const t = { ...defaultTheme(), ...(theme || {}) };
   setCssVar('primary', t.primary);
   setCssVar('secondary', t.secondary);
+  setCssVar('positive', t.primary);
   setCssVar('dark', t.dark);
   setCssVar('dark-page', t.dark);
 
+  const [dr, dg, db] = parseHexRgb(t.dark);
+  const darkLuminance = (0.2126 * dr + 0.7152 * dg + 0.0722 * db) / 255;
+  Dark.set(darkLuminance < 0.5);
+
   if (typeof document !== 'undefined') {
     const [r, g, b] = parseHexRgb(t.primary);
+    const [sr, sg, sb] = parseHexRgb(t.secondary);
     const mid = rgbToHex(r * 0.72, g * 0.72, b * 0.72);
     const dim = rgbToHex(r * 0.32, g * 0.32, b * 0.32);
     const root = document.documentElement.style;
@@ -112,6 +142,7 @@ export function applyTheme(theme?: IThemeConfig): void {
     root.setProperty('--sf-card-bg', t.card);
     root.setProperty('--sf-text-color', t.text);
     root.setProperty('--sf-dark-bg', t.dark);
+    root.setProperty('--wf-primary-color', t.primary);
     root.setProperty('--wf-hazard-color', t.hazard || '#b8ff29');
 
     root.setProperty('--pip-bg-deep', t.dark);
@@ -119,6 +150,10 @@ export function applyTheme(theme?: IThemeConfig): void {
     root.setProperty('--pip-phosphor', t.primary);
     root.setProperty('--pip-phosphor-mid', mid);
     root.setProperty('--pip-phosphor-dim', dim);
+    root.setProperty('--pip-secondary-tint', `rgba(${sr}, ${sg}, ${sb}, 0.35)`);
+    root.setProperty('--pip-cell-location', `rgba(${r}, ${g}, ${b}, 0.16)`);
+    root.setProperty('--pip-cell-rumor', `rgba(${r}, ${g}, ${b}, 0.06)`);
+    root.setProperty('--pip-cell-passage', `rgba(${r}, ${g}, ${b}, 0.08)`);
     root.setProperty('--pip-glow', `rgba(${r}, ${g}, ${b}, 0.34)`);
     root.setProperty('--pip-glow-soft', `rgba(${r}, ${g}, ${b}, 0.14)`);
     root.setProperty('--pip-border', `rgba(${r}, ${g}, ${b}, 0.42)`);

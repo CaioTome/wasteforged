@@ -2,7 +2,7 @@
   <div class="q-pa-sm card-bg rounded-borders wf-tactical-card">
     <div class="row items-center justify-between q-gutter-xs q-mb-xs">
       <div class="row items-center q-gutter-xs">
-        <q-icon name="mdi-radioactive" color="light-green-5" size="sm" />
+        <q-icon name="mdi-radioactive" color="primary" size="sm" />
         <span class="text-h5 sf-header">{{ $t('character.contamination') }}</span>
         <q-badge class="wf-mono" :color="data.blocks >= 4 ? 'negative' : 'secondary'" text-color="white">
           {{ data.blocks }}/5 X
@@ -106,7 +106,7 @@ import { computed, defineComponent, PropType, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useQuasar } from 'quasar';
 
-import { IContaminationTrack, IStats } from 'src/components/models';
+import { IContaminationTrack, StatKey } from 'src/components/models';
 import { useCampaign } from 'src/store/campaign';
 import { boxIcon } from 'src/lib/tracks';
 import { moveRoll } from 'src/lib/roll';
@@ -180,7 +180,7 @@ export default defineComponent({
       updateValue();
     };
 
-    const rollCollapse = (statKey: keyof IStats, statLabel: string) => {
+    const rollCollapse = (statKey: StatKey, statLabel: string) => {
       const char = campaign.data.character;
       const r = moveRoll(char.stats[statKey], 0, char.tracks.momentum.value);
       const outcome =

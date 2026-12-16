@@ -7,8 +7,12 @@
       <div class="row items-center q-gutter-xs col">
         <q-icon :name="expanded ? 'expand_less' : 'expand_more'" size="xs" />
         <span class="text-h6 sf-header ellipsis">{{ data.name || $t('relationships.unnamed') }}</span>
-        <q-badge v-if="data.bond" color="positive" text-color="dark" :label="$t('relationships.bond')" />
-        <q-badge v-if="data.specialist" color="amber-8" text-color="dark" :label="$t('relationships.specialist')" />
+        <q-badge v-if="data.bond" color="primary" text-color="dark" :label="$t('relationships.bond')" />
+        <q-badge
+          v-if="data.specialist"
+          :style="{ backgroundColor: 'var(--wf-hazard-color)', color: 'var(--pip-bg-deep)' }"
+          :label="$t('relationships.specialist')"
+        />
       </div>
       <div class="row items-center q-gutter-xs col-shrink">
         <q-btn v-if="config.data.edit" flat dense icon="delete" @click.stop="$emit('delete')" />

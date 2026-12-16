@@ -202,11 +202,15 @@
     <q-separator />
 
     <!-- Stats -->
-    <stats class="q-mt-md" v-model="campaign.data.character.stats" />
+    <stats
+      class="q-mt-md"
+      v-model="campaign.data.character.stats"
+      v-model:progression="campaign.data.character.statProgression"
+    />
 
     <!-- Contamination Track -->
     <contamination-track
-      v-if="campaign.data.character.contamination"
+      v-if="config.data.radiationTrack && campaign.data.character.contamination"
       class="q-mt-md"
       v-model="campaign.data.character.contamination"
     />

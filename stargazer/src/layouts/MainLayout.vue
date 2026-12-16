@@ -290,6 +290,22 @@
           </div>
         </q-expansion-item>
 
+        <q-expansion-item icon="mdi-earth" :label="$t('nav.scenario')">
+          <div class="q-pa-sm q-gutter-sm">
+            <div class="text-caption text-grey-4">{{ $t('nav.commonwealthDesc') }}</div>
+            <q-btn
+              outline
+              dense
+              no-caps
+              color="primary"
+              icon="mdi-flag-variant"
+              :label="commonwealthArmed ? $t('nav.confirmCommonwealth') : $t('nav.loadCommonwealth')"
+              class="full-width"
+              @click="handleCommonwealthClick"
+            />
+          </div>
+        </q-expansion-item>
+
         <q-separator size="lg" />
 
         <q-item>
@@ -307,6 +323,18 @@
         <q-item>
           <q-item-section avatar>
             <q-toggle v-model="config.data.wealthTrack" :label="$t('nav.wealthTrack')" />
+          </q-item-section>
+        </q-item>
+
+        <q-item>
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.radiationTrack" :label="$t('nav.radiationTrack')" />
+          </q-item-section>
+        </q-item>
+
+        <q-item>
+          <q-item-section avatar>
+            <q-toggle v-model="config.data.attributeProgression" :label="$t('nav.attributeProgression')" />
           </q-item-section>
         </q-item>
 
@@ -439,6 +467,29 @@
     </div>
 
     <q-page-container>
+      <q-banner
+        v-if="showMigrationNotice"
+        dense
+        class="bg-secondary text-primary q-ma-sm rounded-borders"
+        style="border: 1px solid var(--pip-border)"
+      >
+        <template #avatar>
+          <q-icon name="mdi-alert-outline" color="warning" />
+        </template>
+        <span class="text-caption">
+          Este repositório será tornado <b>privado na próxima semana</b>. Se você usa o app,
+          <b>exporte seu personagem</b> (Configurações → Exportar Dados) e continue jogando no
+          <a
+            href="https://caiotome.github.io/pip-boy/"
+            target="_blank"
+            rel="noopener"
+            class="text-primary text-bold"
+          >Pip-Boy Online</a>.
+        </span>
+        <template #action>
+          <q-btn flat dense size="sm" icon="close" @click="showMigrationNotice = false" />
+        </template>
+      </q-banner>
       <router-view v-slot="{ Component }">
         <keep-alive>
           <component :is="Component" />
@@ -452,7 +503,7 @@
         <div class="row items-center q-gutter-x-sm no-wrap pip-telemetry-items">
           <span class="pip-telemetry-chip">
             {{ $t('nav.telemetry.hp') }} <b>{{ telemetryHp }}</b>
-            <span v-if="telemetryRadBlocks > 0" class="pip-rad-badge q-ml-xs">
+            <span v-if="config.data.radiationTrack && telemetryRadBlocks > 0" class="pip-rad-badge q-ml-xs">
               {{ $t('nav.telemetry.rad') }} {{ telemetryRadBlocks }}X
             </span>
           </span>
@@ -669,6 +720,8 @@ import { useRoute } from 'vue-router';
 
 import { ERegion, IThemeConfig } from 'src/components/models';
 import { defaultTheme, THEME_PRESETS } from 'src/lib/theme';
+import { defaultRegions } from 'src/lib/config';
+import { NewFaction } from 'src/lib/campaign';
 import { getAbstractWealthValue, getEffectiveContaminationBlocks } from 'src/lib/wasteforgedHelpers';
 import {
   activeRightSection,
@@ -913,6 +966,9 @@ export default defineComponent({
       { label: t('nav.themePresets.mojaveAmber'), value: 'mojaveAmber' },
       { label: t('nav.themePresets.vaultTecBlue'), value: 'vaultTecBlue' },
       { label: t('nav.themePresets.instituteWhite'), value: 'instituteWhite' },
+      { label: t('nav.themePresets.brotherhoodSteel'), value: 'brotherhoodSteel' },
+      { label: t('nav.themePresets.railroad'), value: 'railroad' },
+      { label: t('nav.themePresets.minutemen'), value: 'minutemen' },
       { label: t('nav.themePresets.custom'), value: 'custom' },
     ]);
 
@@ -963,6 +1019,107 @@ export default defineComponent({
       const target = config.data.regions[index];
       if (!target || target.locked) return;
       config.data.regions.splice(index, 1);
+    };
+
+    const showMigrationNotice = ref(true);
+
+    const commonwealthArmed = ref(false);
+    let commonwealthTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const applyCommonwealthPreset = () => {
+      if (!config.data.regions || config.data.regions.length === 0) {
+        config.data.regions = defaultRegions();
+      }
+      const regionNames: Record<ERegion, string> = {
+        [ERegion.Terminus]: t('nav.commonwealthRegions.terminus'),
+        [ERegion.Outlands]: t('nav.commonwealthRegions.outlands'),
+        [ERegion.Expanse]: t('nav.commonwealthRegions.expanse'),
+      };
+      for (const reg of config.data.regions) {
+        if (regionNames[reg.baseRegion]) {
+          reg.name = regionNames[reg.baseRegion];
+        }
+      }
+
+      const presetFactions: Array<{ name: string; projects: string; colour: string }> = [
+        {
+          name: t('nav.commonwealthFactions.bos.name'),
+          projects: t('nav.commonwealthFactions.bos.project'),
+          colour: 'amber',
+        },
+        {
+          name: t('nav.commonwealthFactions.railroad.name'),
+          projects: t('nav.commonwealthFactions.railroad.project'),
+          colour: 'red',
+        },
+        {
+          name: t('nav.commonwealthFactions.institute.name'),
+          projects: t('nav.commonwealthFactions.institute.project'),
+          colour: 'blue',
+        },
+        {
+          name: t('nav.commonwealthFactions.minutemen.name'),
+          projects: t('nav.commonwealthFactions.minutemen.project'),
+          colour: 'light-blue',
+        },
+        {
+          name: t('nav.commonwealthFactions.raiders.name'),
+          projects: t('nav.commonwealthFactions.raiders.project'),
+          colour: 'deep-orange',
+        },
+      ];
+
+      if (
+        campaign.data.factions.length === 1 &&
+        !campaign.data.factions[0].name.trim() &&
+        !campaign.data.factions[0].projects.trim()
+      ) {
+        campaign.data.factions = [];
+      }
+
+      for (const pf of presetFactions) {
+        const existing = campaign.data.factions.find(
+          (f) => f.name.trim().toLowerCase() === pf.name.trim().toLowerCase()
+        );
+        if (existing) {
+          existing.projects = pf.projects;
+        } else {
+          const nf = NewFaction();
+          nf.name = pf.name;
+          nf.projects = pf.projects;
+          nf.colour = pf.colour;
+          campaign.data.factions.push(nf);
+        }
+      }
+
+      $q.notify({
+        message: t('nav.commonwealthLoaded'),
+        color: 'primary',
+        position: 'top',
+        timeout: 3000,
+      });
+    };
+
+    const handleCommonwealthClick = () => {
+      if (!commonwealthArmed.value) {
+        commonwealthArmed.value = true;
+        if (commonwealthTimer) clearTimeout(commonwealthTimer);
+        commonwealthTimer = setTimeout(() => {
+          commonwealthArmed.value = false;
+        }, 5000);
+        return;
+      }
+      commonwealthArmed.value = false;
+      if (commonwealthTimer) clearTimeout(commonwealthTimer);
+
+      $q.dialog({
+        title: t('nav.loadCommonwealth'),
+        message: t('nav.commonwealthDialogMsg'),
+        cancel: true,
+        persistent: true,
+      }).onOk(() => {
+        applyCommonwealthPreset();
+      });
     };
 
     return {
@@ -1035,6 +1192,9 @@ export default defineComponent({
       baseRegionOptions,
       addRegion,
       removeRegion,
+      commonwealthArmed,
+      handleCommonwealthClick,
+      showMigrationNotice,
     };
   },
 });

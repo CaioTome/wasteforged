@@ -104,12 +104,12 @@ export default defineComponent({
 <style lang="sass" scoped>
 .clock-outline
   cursor: pointer
-  background: $secondary
+  background: var(--q-secondary, #0c2e16)
   padding: 5px
   margin: auto
   clip-path: circle(50%)
 
 .clock-icon-bgk
   clip-path: circle(50%)
-  background-color: $secondary
+  background-color: var(--q-secondary, #0c2e16)
 </style>

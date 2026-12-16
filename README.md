@@ -1,5 +1,9 @@
 # Wasteforged — Crônicas do Ermo
 
+> ⚠️ **AVISO DE MIGRAÇÃO:** Este repositório (`wasteforged`) será tornado **privado na próxima semana**.
+> Se você utiliza esta aplicação, acesse a nova versão limpa online em **[Pip-Boy Online](https://caiotome.github.io/pip-boy/)** (repositório: [CaioTome/pip-boy](https://github.com/CaioTome/pip-boy)).
+> Antes de migrar, **exporte seu personagem/campanha** no menu **Configurações → Exportar Dados (`.json`)** e importe o arquivo no Pip-Boy Online para continuar jogando sem perder seu progresso.
+
 Aplicação web offline-first (PWA) e coleção modular de regras, ativos, Estruturas e oráculos para **Wasteforged**, um RPG solo, cooperativo ou guiado de sobrevivência pós-apocalíptica construído sobre ***Ironsworn: Starforged*** e ***Sundered Isles*** (Shawn Tomkin — **CC BY 4.0**) e uma adaptação do **Stargazer** + **Dataforged**.
 
 ---

@@ -336,16 +336,16 @@ export default defineComponent({
           switch (c.stat) {
             case ECellStatus.Location:
               if (c.markerDiscovered === false) {
-                cell.fill('rgba(24, 255, 98, 0.06)');
+                cell.fill('var(--pip-cell-rumor, rgba(24, 255, 98, 0.06))');
                 cell.addClass('hex-rumor');
               } else {
-                cell.fill('rgba(24, 255, 98, 0.16)');
+                cell.fill('var(--pip-cell-location, rgba(24, 255, 98, 0.16))');
                 cell.addClass('hex-location');
               }
               break;
 
             case ECellStatus.Passage:
-              cell.fill('rgba(18, 184, 71, 0.08)');
+              cell.fill('var(--pip-cell-passage, rgba(24, 255, 98, 0.08))');
               cell.addClass('hex-passage');
               break;
 

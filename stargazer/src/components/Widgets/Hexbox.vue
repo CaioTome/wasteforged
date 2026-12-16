@@ -41,14 +41,14 @@ export default defineComponent({
 .box polygon.hex
   transition: fill 0.3s ease
   fill: #D8DEE9
-  stroke: $dark
+  stroke: var(--pip-bg-deep, #040c06)
   stroke-width: 2
 
 .box polygon.checked
   transition: fill 0.3s ease
-  fill: $primary
+  fill: var(--pip-phosphor, #18ff62)
 
 .box > polygon.filler
-  fill: $accent
+  fill: var(--wf-hazard-color, #b8ff29)
   scale: 0.5
 </style>

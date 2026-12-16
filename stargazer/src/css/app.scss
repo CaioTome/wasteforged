@@ -156,7 +156,7 @@ svg image.ship {
 .q-field--standout.q-field--dark .q-field__control,
 .q-field--outlined.q-field--dark .q-field__control {
   border-radius: 2px;
-  background: rgba(12, 46, 22, 0.35);
+  background: var(--pip-secondary-tint, rgba(12, 46, 22, 0.35));
 }
 
 .q-field--standout.q-field--dark .q-field__control:before,
@@ -166,7 +166,7 @@ svg image.ship {
 
 .q-field--standout.q-field--highlighted .q-field__control,
 .q-field--outlined.q-field--focused .q-field__control {
-  background: rgba(24, 255, 98, 0.12) !important;
+  background: var(--pip-glow-soft) !important;
   box-shadow: 0 0 8px var(--pip-glow-soft);
 }
 

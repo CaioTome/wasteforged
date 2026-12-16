@@ -95,6 +95,8 @@ export interface IConfig {
   journalTab?: boolean;
   skipBoot?: boolean;
   wealthTrack?: boolean;
+  radiationTrack?: boolean;
+  attributeProgression?: boolean;
   crtMode?: boolean;
   weirdnessMode?: WeirdnessMode;
   locale?: AppLocale;
@@ -116,6 +118,13 @@ export interface ICustomOracle extends IOracle {
 }
 
 // Stats and Tracks
+export type StatKey = 'edge' | 'heart' | 'iron' | 'shadow' | 'wits';
+
+export interface IStatProgress {
+  units: number;
+  marked: boolean;
+}
+
 export interface IStats {
   edge: number;
   heart: number;
@@ -294,6 +303,7 @@ export interface ICharacter {
   location: string;
   locationSector?: number;
   stats: IStats;
+  statProgression?: Partial<Record<StatKey, IStatProgress>>;
   tracks: ITracks;
   impacts: IImpacts;
   legacies: {

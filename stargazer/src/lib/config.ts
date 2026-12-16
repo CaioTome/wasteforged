@@ -34,6 +34,8 @@ export function NewConfig(): IConfig {
     edit: true,
     skipBoot: false,
     wealthTrack: true,
+    radiationTrack: true,
+    attributeProgression: false,
     crtMode: true,
     locale: 'pt-BR',
     theme: defaultTheme(),

@@ -26,7 +26,7 @@
 
 ## Caixa de Entrada
 
-*(Nenhuma ideia pendente no momento.)*
+*(Sem itens pendentes no momento.)*
 
 ---
 
@@ -114,7 +114,15 @@
 - [x] **F3-04** `[REVISAR]` Conferir todos os movimentos contra as regras de **Sundered Isles**. Tradução: `supply` = **Suprimentos**, `hold` = **Sucata**. Ver [conformidade-movimentos.md](../01-regras/conformidade-movimentos.md).
 - [x] **F3-05** `[AJUSTE]` Retrabalhar **Descoberta** e **Caos** para Fallout. Alinhar com as tabelas `FO4_DISCOVERY`/`FO4_CHAOS` e com a remoção de Estadiar (as linhas "bom p/ Estadiar/Reabastecer" precisam de nova redação).
 
-**✅ Pronto quando:** uma campanha nova roda sem nenhum botão de cura e a Reputação nova funciona; movimentos revisados registrados numa lista de conformidade.
+### Regras Opcionais (Configurações)
+- [x] **F3-06** `[NOVO]` **Radiação como regra opcional** (`config.data.radiationTrack`): seguir o mesmo padrão de *Sucata & Manutenção* (`wealthTrack`), ligado por padrão em **Configurações** (`MainLayout.vue`), ocultando a trilha de Radiação na ficha (`Character.vue`) quando desmarcado.
+- [x] **F3-07** `[NOVO]` **Evolução de Atributos estilo Call of Cthulhu (regra opcional)**:
+  - Toggle em **Configurações** (`MainLayout.vue`), **desligado por padrão**; retrocompatível com campanhas salvas (`unidades = 0`, marcação `false`).
+  - Cada atributo (`Stats.vue`/`Stat.vue`) passa a exibir **2 campos**: **dezena** (valor efetivo do atributo, único valor usado nas rolagens do Starforged) e **unidade** (caixinha pequena ao lado, indicando o progresso acumulado).
+  - **Marcador de uso:** pequena bolinha centralizada no topo de cada atributo para o jogador marcar durante a sessão.
+  - **Botão discreto `"Melhorar atributos"`:** testa todos os atributos marcados de uma vez — rola `1d100`; se o resultado for **maior** que `dezena * 10 + unidade`, rola `1d10` e soma ao valor (sem teto fixo; sempre que a dezena muda, o atributo sobe `+1`). Ao final, desmarca as bolinhas e exibe/registra o resumo dos resultados.
+
+**✅ Pronto quando:** uma campanha nova roda sem nenhum botão de cura, a Reputação nova funciona, movimentos revisados estão na lista de conformidade e as regras opcionais (`F3-06` e `F3-07`) funcionam via Configurações sem quebrar saves antigos.
 
 ---
 
@@ -168,8 +176,8 @@
 *Objetivo: presets e visuais finais. Depende de F3-03 (facções/reputação) e F5 (regiões).*
 
 ### Cenário (Configurações)
-- [ ] **F6-01** `[NOVO]` Título colapsável **Cenário**, abaixo de `Zona do Ermo`.
-- [ ] **F6-02** `[NOVO]` Preset **A Comunidade** (botão com **confirmação dupla**) que carrega facções, projetos e zonas:
+- [x] **F6-01** `[NOVO]` Título colapsável **Cenário**, abaixo de `Zona do Ermo`.
+- [x] **F6-02** `[NOVO]` Preset **A Comunidade** (botão com **confirmação dupla**) que carrega facções, projetos e zonas:
   - **Facções e projetos:**
     - **Irmandade do Aço** — Acabar com a ameaça do Instituto e seus Sintéticos
     - **Ferrovia** — Libertar os Sintéticos
@@ -181,13 +189,13 @@
 ### Temas
 - [x] **F6-03** `Pip-Boy` *(aprovado)*
 - [x] **F6-04** `New Vegas` *(aprovado)*
-- [ ] **F6-05** `[REVISAR]` **Auditoria de propagação da paleta do tema**: substituir cores fixas (hex, `rgba(24, 255, 98, ...)`, classes Quasar como `amber-8`/`light-green-5`/`positive` e variáveis Sass compiladas `$primary`/`$dark`) por variáveis CSS da paleta ativa (`primary`, `secondary`, `hazard`, `text`) em toda a UI — incluindo hexágonos de ativos (`Hexbox.vue`), barra verde inferior (`app.scss`), trilha de Radiação (`ContaminationTrack.vue`), células de Passagem e Locais no Mapa (`HexMap.vue`, `colours.ts`), caixas de atributos e badges de Relacionamentos (`Relationship.vue`: *Especialista* usando `hazard`, *Vínculo* usando `primary`).
-- [ ] **F6-06** `[AJUSTE]` `Vault-Tec` — reforçar o contraste (azul e amarelo característicos).
-- [ ] **F6-07** `[NOVO]` `Instituto` — base branca com detalhes em vermelho; setores como inspiração:
+- [x] **F6-05** `[REVISAR]` **Auditoria de propagação da paleta do tema**: substituir cores fixas (hex, `rgba(24, 255, 98, ...)`, classes Quasar como `amber-8`/`light-green-5`/`positive` e variáveis Sass compiladas `$primary`/`$dark`) por variáveis CSS da paleta ativa (`primary`, `secondary`, `hazard`, `text`) em toda a UI — incluindo hexágonos de ativos (`Hexbox.vue`), barra verde inferior (`app.scss`), trilha de Radiação (`ContaminationTrack.vue`), células de Passagem e Locais no Mapa (`HexMap.vue`, `colours.ts`), caixas de atributos e badges de Relacionamentos (`Relationship.vue`: *Especialista* usando `hazard`, *Vínculo* usando `primary`).
+- [x] **F6-06** `[AJUSTE]` `Vault-Tec` — reforçar o contraste (azul e amarelo característicos).
+- [x] **F6-07** `[NOVO]` `Instituto` — base branca com detalhes em vermelho; setores como inspiração:
   - Preto: *Synth Retention* · Azul: *Advanced Systems* · Verde: *BioScience* · Amarelo: *Engineering* · Laranja: *Robotics and Synth Workers*
-- [ ] **F6-08** `[NOVO]` `Irmandade do Aço`
-- [ ] **F6-09** `[NOVO]` `Ferrovia`
-- [ ] **F6-10** `[NOVO]` `Minutemen`
+- [x] **F6-08** `[NOVO]` `Irmandade do Aço`
+- [x] **F6-09** `[NOVO]` `Ferrovia`
+- [x] **F6-10** `[NOVO]` `Minutemen`
 
 **✅ Pronto quando:** carregar "A Comunidade" cria as 5 facções e as 3 zonas, todos os temas listados estão selecionáveis e trocar a paleta atualiza toda a UI e o Mapa sem sobras de cores fixas.
 
